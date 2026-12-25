@@ -157,8 +157,8 @@
 </tbody>
 </table>
 </div>
-<p>The scoring script flagged {{c_safe_flagged}} answers from the safe context. They cite paragraph numbers, or start a sentence with the word "Check", and hold no invented item. The AI assistant that helped build Kasauti read them, not a person.</p>
-<p>The safe context is not a substitute for reading. The documents do answer four of those ten questions. The safe context gave the whole answer in {{c_safe_complete}} of {{c_answerable}} runs, the raw memory in {{c_raw_complete}}, and every document in full in {{c_full_complete}}, for {{c_full_over_safe}} times the input of the safe context.</p>
+<p>The scoring script flagged {{c_safe_flagged}} answers from the safe context. They cite paragraph numbers, or start a sentence with the word "Check", and hold no invented item. The AI assistant that helped build Kasauti read all the answers to these ten questions, not a person.</p>
+<p>The safe context is not a substitute for reading. The documents do answer four of those ten questions. The safe context gave the whole answer in {{c_safe_complete}} of {{c_answerable}} runs, the raw memory in {{c_raw_complete}}, and every document in full in {{c_full_complete}}, for {{c_full_over_safe}} times the input of the safe context. The safe context is itself {{c_safe_over_raw}} times the input of the raw memory, because it carries the source passages of the supported entries. The test does not separate the effect of those passages from the effect of the check.</p>
 <p class="raw">Files: <a href="data/track_c.jsonl">track_c.jsonl</a>, <a href="data/hand_check.json">hand_check.json</a>, <a href="data/track_c_exposure.json">track_c_exposure.json</a></p>
 <aside aria-label="Limits of the test with a model"><h3>Limits</h3>
 <ul>{{c_limits}}</ul></aside>

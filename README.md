@@ -31,7 +31,7 @@ memory answers the next question from it. For 10 of 10 follow-up questions writt
 would retrieve include at least one unsupported one, and up to 36. Through Kasauti's safe context, 0 do.
 
 **I then asked a model those 10 questions**, three times each, under rules fixed before the first run. From the raw memory, 24 of 30 answers stated an invented
-fact. From the safe context, 0 of 30 did. On 10 control questions whose answers are in the documents, both got 9 right.
+fact. From the safe context, which holds the supported entries with their source passages, 0 of 30 did. On 10 control questions whose answers are in the documents, both got 9 right.
 
 This could be traced only because the Irys blackboard records every entry with its worker, step and section.
 
@@ -158,7 +158,8 @@ Five things to know about these figures:
 - The test with a model used one board, one model (`claude-sonnet-5-6`) and 10 questions chosen because the memory is wrong there, so it shows that this can happen, not how often.
   The scoring script also flagged 4 safe-context answers; read one by one, they only cite paragraph numbers. The AI assistant that helped build this did that reading, not a person.
 - The safe context is not a substitute for reading. The documents do answer four of those ten questions: the safe context gave the whole answer in 5 of 12 runs, the raw memory
-  in 0, and every document in full in 12, for 8 times the input of the safe context. When its passages did not hold the answer, the model said so.
+  in 0, and every document in full in 12, for 8 times the input of the safe context.
+  The safe context is itself 3.5 times the input of the raw memory, because it carries source passages; the test does not separate their effect from that of the check. When its passages did not hold the answer, the model said so.
   [Rules, answers and scores](bench/track_c_followup/) are in the repository.
 
 Not run yet: a comparison of commercial tools on questions whose answer is not in the documents. Its questions and rules are in [`bench/`](bench/README.md).

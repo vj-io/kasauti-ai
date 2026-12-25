@@ -126,7 +126,7 @@ test("the model test is judged as bench/track_c_followup/score.py judges it", ()
 test("the results page gives the model test with its verdict, its hand check and its limits", () => {
   const page = textOf(html("results.html")).replace(/\s+/g, " ");
   assert.match(page, /The result: supported\./);
-  assert.match(page, /The AI assistant that helped build Kasauti read them, not a person\./);
+  assert.match(page, /The AI assistant that helped build Kasauti read all the answers to these ten questions, not a person\./);
   assert.match(page, /The safe context is not a substitute for reading\./);
   assert.match(page, /One board, one model, three runs per cell\. Ten targets and ten controls\./);
   assert.match(page, /this is not a sample of ordinary questions/);

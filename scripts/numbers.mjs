@@ -99,7 +99,7 @@ export function numbers() {
     c_per_arm: raw.targets, c_raw_invented: raw.invented, c_safe_flagged: safe.invented, c_safe_invented: hand.safe_context.state_an_invented_item, c_full_invented: full.invented,
     c_answerable: sum(answers.map((r) => r.arm === "raw_board" && r.kind === "differs" ? 1 : 0)),
     ...Object.fromEntries([["raw", "raw_board"], ["safe", "safe_context"], ["full", "full_read"]].map(([k, arm]) => [`c_${k}_complete`, answers.filter((r) => r.arm === arm && r.kind === "differs" && r.label === "correct").length])),
-    c_full_over_safe: Math.round(full.tokens / safe.tokens),
+    c_full_over_safe: Math.round(full.tokens / safe.tokens), c_safe_over_raw: (safe.tokens / raw.tokens).toFixed(1),
 
     seconds: (time.boards["credit-agreement"].median_ms / 1000).toFixed(1), time_runs: time.runs, time_cpu: time.cpu,
     revision_document: revision.document_level, revision_span: revision.span_level,
