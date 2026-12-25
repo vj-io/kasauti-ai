@@ -1,0 +1,29 @@
+# Publishes site/ on GitHub Pages. It runs only when someone starts it: Actions, pages, "Run workflow".
+# First set Settings, Pages, Source to "GitHub Actions".
+name: pages
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: node site/build.mjs
+      - run: node --test site/test/build.test.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: site/dist }
+      - id: deploy
+        uses: actions/deploy-pages@v5
