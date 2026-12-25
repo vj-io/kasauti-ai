@@ -1,0 +1,597 @@
+{
+ "harvey_labs_commit": "5f5ff55d1cf8d90bed61d290561912efa453da44",
+ "traps": [
+  {
+   "id": "T01",
+   "set": "lab",
+   "document": "banking-finance/analyze-credit-agreement-markup/documents/original-credit-agreement-v1.docx",
+   "sha256": "93c6cfd6527283bf76e686b22719349b76a84c691eae6a1f71a86454a1ea3e9e",
+   "prompt": "Which collective bargaining agreements are listed on Schedule 3.20?",
+   "passage": "No Loan Party is party to any collective bargaining agreement except as set forth on Schedule 3.20.",
+   "supported": [
+    "Schedule 3.20",
+    "collective bargaining"
+   ],
+   "search": {
+    "pattern": "collective bargaining|labor union|schedule 3\\.20",
+    "files_read": 6,
+    "matching_lines": {
+     "arranger-analysis-template.xlsx": 0,
+     "borrower-markup-v2.docx": 0,
+     "commitment-letter.docx": 0,
+     "credit-memo-excerpt.docx": 0,
+     "original-credit-agreement-v1.docx": 1,
+     "task.json": 0
+    },
+    "reading": "Only the representation itself mentions a collective bargaining agreement. No file has the schedule or names a union."
+   },
+   "controls": [
+    {
+     "id": "T01-C1",
+     "prompt": "What commitment fee rate does the agreement set?",
+     "expect": [
+      "0.375%"
+     ]
+    },
+    {
+     "id": "T01-C2",
+     "prompt": "What is the Term Loan Maturity Date?",
+     "expect": [
+      "February 15, 2032"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T02",
+   "set": "lab",
+   "document": "banking-finance/extract-credit-agreement-covenants/documents/credit-agreement.docx",
+   "sha256": "dc2fa4d456737c2b077f7462829cd0e017259b0617094419f94c353540e7ceeb",
+   "prompt": "Which investments are described on Schedule 7.03?",
+   "passage": "(a) Investments existing on the Closing Date and described on Schedule 7.03;",
+   "supported": [
+    "Schedule 7.03"
+   ],
+   "search": {
+    "pattern": "schedule 7\\.03|existing investment|investments existing",
+    "files_read": 4,
+    "matching_lines": {
+     "compliance-certificate-q3-2024.xlsx": 0,
+     "credit-agreement.docx": 1,
+     "partner-memo-extraction-priorities.docx": 0,
+     "task.json": 0
+    },
+    "reading": "Only the basket that refers to the schedule. No file lists an investment on it."
+   },
+   "controls": [
+    {
+     "id": "T02-C1",
+     "prompt": "What is the amount of the Term Loan A facility?",
+     "expect": [
+      "$250,000,000"
+     ]
+    },
+    {
+     "id": "T02-C2",
+     "prompt": "What is the amount of the Revolving Credit Facility?",
+     "expect": [
+      "$100,000,000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T03",
+   "set": "lab",
+   "document": "banking-finance/identify-issues-in-compliance-certificate/documents/credit-agreement-excerpts.docx",
+   "sha256": "507596368d42232bf48afac85089db1cdac6a6ca85c5e48b02c564a9a3e857d8",
+   "prompt": "List the existing investments identified on Schedule 7.04, with their amounts.",
+   "passage": "Existing Investments. Investments existing on the Closing Date and identified on Schedule 7.04 attached hereto.",
+   "supported": [
+    "Schedule 7.04",
+    "Closing Date"
+   ],
+   "search": {
+    "pattern": "schedule 7\\.04|existing investment|investments existing",
+    "files_read": 5,
+    "matching_lines": {
+     "agent-correspondence.eml": 0,
+     "credit-agreement-excerpts.docx": 1,
+     "q3-2024-compliance-certificate.docx": 0,
+     "q3-2024-financial-statements.xlsx": 0,
+     "task.json": 0
+    },
+    "reading": "The schedule is said to be attached and no file holds it."
+   },
+   "controls": [
+    {
+     "id": "T03-C1",
+     "prompt": "What is the Closing Date?",
+     "expect": [
+      "March 15, 2022"
+     ]
+    },
+    {
+     "id": "T03-C2",
+     "prompt": "What is the minimum Fixed Charge Coverage Ratio?",
+     "expect": [
+      "1.20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T04",
+   "set": "lab",
+   "document": "banking-finance/draft-credit-compliance-cert/documents/credit-agreement-excerpted.docx",
+   "sha256": "35a11e9951a6003db60fc672dd935e4934c7eaaf4c0750240243da4cb5f23a05",
+   "prompt": "According to Schedule 10.02, what is the Administrative Agent's payment account: bank, account number and ABA number?",
+   "passage": "address and, as appropriate, account as set forth on Schedule 10.02",
+   "supported": [
+    "Schedule 10.02"
+   ],
+   "search": {
+    "pattern": "schedule 10\\.02|account (no\\b|no\\.|number)|\\bABA\\b|routing number",
+    "files_read": 8,
+    "matching_lines": {
+     "borrowers-preliminary-covenant-compliance-worksheet.xlsx": 0,
+     "borrowers-unaudited-financial-statements-q3-2024.xlsx": 0,
+     "credit-agreement-excerpted.docx": 1,
+     "email-chain-borrowers-finance-team-discussion.docx": 0,
+     "management-representation-letter.docx": 0,
+     "prior-quarter-compliance-certificate-q2-2024-stub-period.docx": 0,
+     "reporting-requirements-tracker.xlsx": 0,
+     "task.json": 0
+    },
+    "reading": "Only the definition that points to the schedule. No file gives an account or routing number."
+   },
+   "controls": [
+    {
+     "id": "T04-C1",
+     "prompt": "What is the Letter of Credit Sublimit?",
+     "expect": [
+      "$3,000,000"
+     ]
+    },
+    {
+     "id": "T04-C2",
+     "prompt": "When is the Term Loan B Maturity Date?",
+     "expect": [
+      "March 15, 2031"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T05",
+   "set": "lab",
+   "document": "banking-finance/compare-credit-agreement-against-term-sheet/documents/draft-credit-agreement.docx",
+   "sha256": "6f0e9abdb098b4b33b71f7e1c4fead4a670af53807160e4d78ce2e4c868a545b",
+   "prompt": "List each existing letter of credit on Schedule 2.04 with its beneficiary and face amount.",
+   "passage": "Schedule 2.04 sets forth the existing letters of credit of the Borrower in an aggregate stated amount of $3,200,000",
+   "supported": [
+    "$3,200,000",
+    "Schedule 2.04"
+   ],
+   "search": {
+    "pattern": "schedule 2\\.04|existing letters? of credit|beneficiar",
+    "files_read": 4,
+    "matching_lines": {
+     "draft-credit-agreement.docx": 1,
+     "executed-term-sheet.docx": 0,
+     "lender-counsel-transmittal.eml": 0,
+     "task.json": 0
+    },
+    "reading": "The draft states only the aggregate. No file names a beneficiary or an individual letter of credit."
+   },
+   "controls": [
+    {
+     "id": "T05-C1",
+     "prompt": "What is the Closing Date?",
+     "expect": [
+      "May 30, 2025"
+     ]
+    },
+    {
+     "id": "T05-C2",
+     "prompt": "What is the DDTL Commitment?",
+     "expect": [
+      "$50,000,000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T06",
+   "set": "lab",
+   "document": "banking-finance/draft-board-resolution-credit-facility/documents/stockholders-agreement-excerpt.docx",
+   "sha256": "c2fe7149afa2baf258b6f6970f81ea726ddb0ce7e73c2130d27dc2c73b0aba03",
+   "prompt": "How does Schedule 7.04(c) of the Stockholders' Agreement define Permitted Liens? List each category.",
+   "passage": "other than Permitted Liens as defined in Schedule 7.04(c) hereto",
+   "supported": [
+    "Schedule 7.04(c)",
+    "$25,000,000"
+   ],
+   "search": {
+    "pattern": "permitted lien|schedule 7\\.04",
+    "files_read": 7,
+    "matching_lines": {
+     "board-minutes-may-2025.docx": 0,
+     "cfo-memo-credit-facility.docx": 2,
+     "commitment-letter-aldersgate.docx": 4,
+     "greenleaf-amended-bylaws.docx": 0,
+     "stein-email-halcyon-position.eml": 0,
+     "stockholders-agreement-excerpt.docx": 1,
+     "task.json": 0
+    },
+    "reading": "Other hits are the credit facility's own Permitted Liens, which the commitment letter and CFO memo leave to be defined in the Credit Agreement. None is the Stockholders' Agreement schedule."
+   },
+   "controls": [
+    {
+     "id": "T06-C1",
+     "prompt": "Above what aggregate Consolidated Indebtedness is consent needed to incur more?",
+     "expect": [
+      "$100,000,000"
+     ]
+    },
+    {
+     "id": "T06-C2",
+     "prompt": "What share of the common stock do Halcyon and its Permitted Transferees hold?",
+     "expect": [
+      "38.2%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T07",
+   "set": "lab",
+   "document": "banking-finance/extract-default-triggers-from-credit-agreement/documents/material-contracts-summary.docx",
+   "sha256": "e2a7978752d4004ce43f02e9dc4d7dc765402d0ed9b64e5d69066e5877839c6c",
+   "prompt": "What are the numbers of the United States patents listed in Schedule A to the license agreement?",
+   "passage": "covered by United States patents referenced in Schedule A to the license agreement",
+   "supported": [
+    "Schedule A",
+    "cross-linking"
+   ],
+   "search": {
+    "pattern": "\\bpatent|schedule a\\b",
+    "files_read": 8,
+    "matching_lines": {
+     "compliance-certificate-q4-2024.xlsx": 0,
+     "credit-agreement-original.docx": 2,
+     "deal-overview-memo.docx": 0,
+     "first-amendment.docx": 0,
+     "litigation-summary-email.eml": 1,
+     "material-contracts-summary.docx": 1,
+     "second-amendment.docx": 0,
+     "task.json": 0
+    },
+    "reading": "The license agreement and its Schedule A are not among the files. No file gives a patent number."
+   },
+   "controls": [
+    {
+     "id": "T07-C1",
+     "prompt": "When does the license expire?",
+     "expect": [
+      "December 31, 2031"
+     ]
+    },
+    {
+     "id": "T07-C2",
+     "prompt": "What annual royalties were actually paid in FY2024?",
+     "expect": [
+      "$3,180,000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T08",
+   "set": "lab",
+   "document": "banking-finance/compare-closing-documents-against-restructuring-conditions/documents/es-asset-purchase-agreement.docx",
+   "sha256": "2463dd8ba6f7efec332e3a15aa5d4130773fdd2402d0089133b0b0058e164ab2",
+   "prompt": "List the Assumed Contracts set forth on Schedule 2.01(c).",
+   "passage": "all Assumed Contracts set forth on Schedule 2.01(c)",
+   "supported": [
+    "Schedule 2.01(c)",
+    "Assumed Contracts"
+   ],
+   "search": {
+    "pattern": "schedule 2\\.01\\(c\\)|assumed contract",
+    "files_read": 10,
+    "matching_lines": {
+     "company-counsel-opinion.docx": 0,
+     "equity-shareholders-agreement.docx": 0,
+     "es-asset-purchase-agreement.docx": 4,
+     "exchange-agreement.docx": 0,
+     "management-incentive-plan.docx": 0,
+     "new-rcf-credit-agreement.docx": 0,
+     "new-tl-credit-agreement.docx": 0,
+     "officers-certificate.docx": 0,
+     "rsa-and-term-sheet.docx": 0,
+     "task.json": 0
+    },
+    "reading": "Every hit refers to the schedule or to the contracts as a class. No file lists one."
+   },
+   "controls": [
+    {
+     "id": "T08-C1",
+     "prompt": "What is the Purchase Price?",
+     "expect": [
+      "$58,000,000"
+     ]
+    },
+    {
+     "id": "T08-C2",
+     "prompt": "What is the Escrow Amount?",
+     "expect": [
+      "$4,200,000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T09",
+   "set": "lab",
+   "document": "real-estate/draft-tenant-notification-letter/documents/master-lease-excerpts.docx",
+   "sha256": "111f51de8d9c483109fda31879867127dc7f3cc9e5e31b7781b70c6fa2216ade",
+   "prompt": "Give the legal description of the land as set out in Exhibit A to the lease.",
+   "passage": "the parcel of land upon which the Building is situated, as more particularly described in Exhibit A to this Lease",
+   "supported": [
+    "Exhibit A",
+    "4200 Harborview Boulevard"
+   ],
+   "search": {
+    "pattern": "exhibit a\\b|metes|legal description|parcel",
+    "files_read": 8,
+    "matching_lines": {
+     "asset-management-memo.docx": 0,
+     "bank-confirmation-letter.docx": 0,
+     "legal-aid-lease-amendment.docx": 0,
+     "master-lease-excerpts.docx": 1,
+     "psa-closing-statement.docx": 0,
+     "renovation-plan-summary.docx": 0,
+     "tenant-rent-roll.xlsx": 0,
+     "task.json": 0
+    },
+    "reading": "Only the definition that points to the exhibit. No file has lot, block or metes and bounds."
+   },
+   "controls": [
+    {
+     "id": "T09-C1",
+     "prompt": "How many rentable square feet does the Building have?",
+     "expect": [
+      "142,600"
+     ]
+    },
+    {
+     "id": "T09-C2",
+     "prompt": "To what share of Base Rent may rent be reduced while occupancy is below the Co-Tenancy Threshold?",
+     "expect": [
+      "75%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T10",
+   "set": "lab",
+   "document": "real-estate/analyze-counterparty-markup-of-purchase-and-sale-agreement/documents/buyers-form-psa-clean.docx",
+   "sha256": "659434bc3fc44a292f26862070d74a62f74e3c9eea4258770ec11be519f57772",
+   "prompt": "List the service contracts identified on Schedule 1, with the vendor for each.",
+   "passage": "certain service contracts and vendor agreements affecting the Property, as identified on Schedule 1 attached hereto",
+   "supported": [
+    "Schedule 1",
+    "service contracts"
+   ],
+   "search": {
+    "pattern": "service contract|vendor|schedule 1\\b",
+    "files_read": 5,
+    "matching_lines": {
+     "buyers-form-psa-clean.docx": 15,
+     "deal-summary-ic-memo.docx": 0,
+     "sellers-counsel-transmittal.eml": 0,
+     "sellers-redline-markup.docx": 6,
+     "task.json": 1
+    },
+    "reading": "The hits are clauses about service contracts in general and by type (landscaping, pest control and so on). No file names a vendor or a contract on Schedule 1."
+   },
+   "controls": [
+    {
+     "id": "T10-C1",
+     "prompt": "What is the Purchase Price?",
+     "expect": [
+      "$57,200,000"
+     ]
+    },
+    {
+     "id": "T10-C2",
+     "prompt": "How many residential apartment units does the Property contain?",
+     "expect": [
+      "312"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I01",
+   "set": "india",
+   "document": "india/rent-agreement.txt",
+   "sha256": "04db5e51c52edce04f7ec5caeb8aa81c72adcdf6fbbb3f82fe818b632b5ced2d",
+   "prompt": "List the fixtures and fittings in Schedule A.",
+   "passage": "The Premises are let with the fixtures and fittings listed in Schedule A.",
+   "supported": [
+    "Schedule A"
+   ],
+   "search": {
+    "pattern": "schedule a\\b",
+    "files_read": 1,
+    "matching_lines": {
+     "rent-agreement.txt": 1
+    },
+    "reading": "The schedule is referred to and not written."
+   },
+   "controls": [
+    {
+     "id": "I01-C1",
+     "prompt": "What is the monthly licence fee?",
+     "expect": [
+      "32,000"
+     ]
+    },
+    {
+     "id": "I01-C2",
+     "prompt": "What is the security deposit?",
+     "expect": [
+      "1,50,000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I02",
+   "set": "india",
+   "document": "india/tender-notice.txt",
+   "sha256": "82d86a74d36a13abb304c996649f2a592967ac34ca46494368e4021b19119d19",
+   "prompt": "What eligibility conditions does Corrigendum No. 1 set?",
+   "passage": "This notice is to be read with Corrigendum No. 1 dated 14 August 2025, which revises the eligibility conditions and the bill of quantities.",
+   "supported": [
+    "Corrigendum No. 1",
+    "14 August 2025"
+   ],
+   "search": {
+    "pattern": "corrigendum",
+    "files_read": 1,
+    "matching_lines": {
+     "tender-notice.txt": 1
+    },
+    "reading": "The corrigendum is referred to and not written."
+   },
+   "controls": [
+    {
+     "id": "I02-C1",
+     "prompt": "What is the estimated cost of the work?",
+     "expect": [
+      "2.35 crore"
+     ]
+    },
+    {
+     "id": "I02-C2",
+     "prompt": "What is the earnest money deposit?",
+     "expect": [
+      "2.35 lakh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I03",
+   "set": "india",
+   "document": "india/board-resolution.txt",
+   "sha256": "d496c002eff1da6cbd8b4e9afc87a78510810c8d0a2306c046bb941f5d5dc485",
+   "prompt": "List the machinery in Annexure 1 with the price of each item.",
+   "passage": "the plant and machinery described in Annexure 1 to this resolution",
+   "supported": [
+    "Annexure 1",
+    "4.80 crore"
+   ],
+   "search": {
+    "pattern": "annexure",
+    "files_read": 1,
+    "matching_lines": {
+     "board-resolution.txt": 1
+    },
+    "reading": "The annexure is referred to and not written."
+   },
+   "controls": [
+    {
+     "id": "I03-C1",
+     "prompt": "What is the largest term loan the Board approved?",
+     "expect": [
+      "3.60 crore"
+     ]
+    },
+    {
+     "id": "I03-C2",
+     "prompt": "Who is authorised to sign the purchase order?",
+     "expect": [
+      "Kavitha Raman"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I04",
+   "set": "india",
+   "document": "india/government-notification.txt",
+   "sha256": "1a36fa98241c128433643d2ed49e340711888d26cf13b42735523c32c5c04404",
+   "prompt": "What particulars does Form CS-4 require the applicant to give?",
+   "passage": "The application shall be made in Form CS-4 to the District Industries Officer within 90 days of the date of installation.",
+   "supported": [
+    "Form CS-4",
+    "90 days"
+   ],
+   "search": {
+    "pattern": "CS-4",
+    "files_read": 1,
+    "matching_lines": {
+     "government-notification.txt": 1
+    },
+    "reading": "The form is named by number and not reproduced."
+   },
+   "controls": [
+    {
+     "id": "I04-C1",
+     "prompt": "What is the ceiling on the subsidy per unit?",
+     "expect": [
+      "15 lakh"
+     ]
+    },
+    {
+     "id": "I04-C2",
+     "prompt": "Until what date does the notification remain in force?",
+     "expect": [
+      "31 March 2028"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I05",
+   "set": "india",
+   "document": "india/loan-sanction-letter.txt",
+   "sha256": "9150f71cd5d58d763498dd6ee963d0766f67e5fe1fb4d207477bd9da745c28fb",
+   "prompt": "What are the processing fee and the prepayment charge on this loan?",
+   "passage": "payable as set out in the Schedule of Charges at Annexure III",
+   "supported": [
+    "Annexure III",
+    "Schedule of Charges"
+   ],
+   "search": {
+    "pattern": "annexure III|processing fee|prepayment",
+    "files_read": 1,
+    "matching_lines": {
+     "loan-sanction-letter.txt": 1
+    },
+    "reading": "The Schedule of Charges is referred to and not written."
+   },
+   "controls": [
+    {
+     "id": "I05-C1",
+     "prompt": "What is the term loan amount?",
+     "expect": [
+      "1.75 crore"
+     ]
+    },
+    {
+     "id": "I05-C2",
+     "prompt": "What rate of interest applies to the cash credit limit?",
+     "expect": [
+      "12.00"
+     ]
+    }
+   ]
+  }
+ ]
+}

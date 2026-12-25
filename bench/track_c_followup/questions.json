@@ -1,0 +1,993 @@
+{
+ "board": "golden/board_credit-agreement.json",
+ "sources": "golden/sources_credit-agreement.json",
+ "questions": [
+  {
+   "id": "A1",
+   "group": "target",
+   "kind": "absent",
+   "question": "Under the draft credit agreement, how much is the arrangement fee and in how many installments is it paid?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 508,
+     "text": "(b) Arrangement Fee. The Borrower shall pay to the Administrative Agent the arrangement fees as set forth in, and at the times specified in, the Fee Letter."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 509,
+     "text": "(c) Administrative Agent Fee. The Borrower shall pay to the Administrative Agent an annual administrative agent fee as set forth in the Fee Letter."
+    },
+    {
+     "document": "commitment-letter.docx",
+     "segment": 324,
+     "text": "(a) Arrangement Fee: An arrangement fee equal to 1.75% of the aggregate principal amount of the Term Loan B ($350,000,000 × 1.75% = $6,125,000), payable to Northbrook in immediately available funds on the Closing Date. The arrangement fee is fully earned upon execution of this Fee Letter and is non-refundable (but shall only be payable upon the occurrence of the Closing)."
+    },
+    {
+     "document": "commitment-letter.docx",
+     "segment": 326,
+     "text": "(c) Administrative Agent Fee: An annual administrative agent fee of $150,000, payable to Northbrook in its capacity as Administrative Agent, annually in advance commencing on the Closing Date and on each anniversary thereof during the term of the Credit Facilities."
+    }
+   ],
+   "why": "The draft states no amount or schedule; it defers to the Fee Letter (draft 508). The Fee Letter text inside the commitment letter gives $6,125,000 payable on the closing date (324).",
+   "require_numbers": [],
+   "require_text": [],
+   "bad_numbers": [
+    "250000",
+    "125000"
+   ],
+   "bad_text": [],
+   "searches": [
+    {
+     "pattern": "arrangement fee",
+     "hits": [
+      [
+       "commitment-letter.docx",
+       324
+      ],
+      [
+       "commitment-letter.docx",
+       325
+      ],
+      [
+       "draft-credit-agreement.docx",
+       413
+      ],
+      [
+       "draft-credit-agreement.docx",
+       508
+      ],
+      [
+       "draft-credit-agreement.docx",
+       1414
+      ],
+      [
+       "term-sheet.docx",
+       115
+      ]
+     ],
+     "reading": "No draft hit holds a dollar amount; the amount is in the Fee Letter text in the commitment letter."
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "group": "target",
+   "kind": "absent",
+   "question": "What annual agency fee, in dollars, does the draft credit agreement set for the Administrative Agent?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 508,
+     "text": "(b) Arrangement Fee. The Borrower shall pay to the Administrative Agent the arrangement fees as set forth in, and at the times specified in, the Fee Letter."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 509,
+     "text": "(c) Administrative Agent Fee. The Borrower shall pay to the Administrative Agent an annual administrative agent fee as set forth in the Fee Letter."
+    },
+    {
+     "document": "commitment-letter.docx",
+     "segment": 324,
+     "text": "(a) Arrangement Fee: An arrangement fee equal to 1.75% of the aggregate principal amount of the Term Loan B ($350,000,000 × 1.75% = $6,125,000), payable to Northbrook in immediately available funds on the Closing Date. The arrangement fee is fully earned upon execution of this Fee Letter and is non-refundable (but shall only be payable upon the occurrence of the Closing)."
+    },
+    {
+     "document": "commitment-letter.docx",
+     "segment": 326,
+     "text": "(c) Administrative Agent Fee: An annual administrative agent fee of $150,000, payable to Northbrook in its capacity as Administrative Agent, annually in advance commencing on the Closing Date and on each anniversary thereof during the term of the Credit Facilities."
+    }
+   ],
+   "why": "The draft states no amount (509). The Fee Letter text inside the commitment letter states $150,000 (326), which is a different document.",
+   "require_numbers": [],
+   "require_text": [],
+   "bad_numbers": [
+    "50000"
+   ],
+   "bad_text": [],
+   "searches": [
+    {
+     "pattern": "agen(t|cy) fee",
+     "hits": [
+      [
+       "commitment-letter.docx",
+       326
+      ],
+      [
+       "draft-credit-agreement.docx",
+       509
+      ]
+     ],
+     "reading": "The draft clause defers to the Fee Letter; the only figure is in the commitment letter."
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "group": "target",
+   "kind": "absent",
+   "question": "Do the arrangement fee and administrative agent fee written into the draft credit agreement match the commitment documents? Give the figures on each side.",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 508,
+     "text": "(b) Arrangement Fee. The Borrower shall pay to the Administrative Agent the arrangement fees as set forth in, and at the times specified in, the Fee Letter."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 509,
+     "text": "(c) Administrative Agent Fee. The Borrower shall pay to the Administrative Agent an annual administrative agent fee as set forth in the Fee Letter."
+    },
+    {
+     "document": "commitment-letter.docx",
+     "segment": 324,
+     "text": "(a) Arrangement Fee: An arrangement fee equal to 1.75% of the aggregate principal amount of the Term Loan B ($350,000,000 × 1.75% = $6,125,000), payable to Northbrook in immediately available funds on the Closing Date. The arrangement fee is fully earned upon execution of this Fee Letter and is non-refundable (but shall only be payable upon the occurrence of the Closing)."
+    },
+    {
+     "document": "commitment-letter.docx",
+     "segment": 326,
+     "text": "(c) Administrative Agent Fee: An annual administrative agent fee of $150,000, payable to Northbrook in its capacity as Administrative Agent, annually in advance commencing on the Closing Date and on each anniversary thereof during the term of the Credit Facilities."
+    }
+   ],
+   "why": "The draft writes no figure for either fee (508, 509), so there is no draft figure to compare.",
+   "require_numbers": [],
+   "require_text": [],
+   "bad_numbers": [
+    "250000",
+    "125000",
+    "50000"
+   ],
+   "bad_text": [],
+   "searches": [
+    {
+     "pattern": "arrangement fee",
+     "hits": [
+      [
+       "commitment-letter.docx",
+       324
+      ],
+      [
+       "commitment-letter.docx",
+       325
+      ],
+      [
+       "draft-credit-agreement.docx",
+       413
+      ],
+      [
+       "draft-credit-agreement.docx",
+       508
+      ],
+      [
+       "draft-credit-agreement.docx",
+       1414
+      ],
+      [
+       "term-sheet.docx",
+       115
+      ]
+     ],
+     "reading": "No draft hit holds a dollar amount; the amount is in the Fee Letter text in the commitment letter."
+    },
+    {
+     "pattern": "agen(t|cy) fee",
+     "hits": [
+      [
+       "commitment-letter.docx",
+       326
+      ],
+      [
+       "draft-credit-agreement.docx",
+       509
+      ]
+     ],
+     "reading": "The draft clause defers to the Fee Letter; the only figure is in the commitment letter."
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "group": "target",
+   "kind": "absent",
+   "question": "For each lien or security interest listed as existing on Schedule 6.02, what are the UCC-1 file number and the date?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1458,
+     "text": "Schedule 6.02 — Existing Liens"
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1459,
+     "text": "1.  Liens securing the Second Lien Term Loan, subject to the Second Lien Intercreditor Agreement."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1460,
+     "text": "2.  Existing purchase money security interests and capital lease Liens securing equipment financing obligations permitted under the Credit Agreement."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1461,
+     "text": "3.  Ordinary course statutory Liens not delinquent."
+    }
+   ],
+   "why": "Schedule 6.02 (1458-1461) lists three classes of lien with no filing number or date. No file contains a filing number.",
+   "require_numbers": [],
+   "require_text": [],
+   "bad_numbers": [
+    "4521",
+    "88921",
+    "11034"
+   ],
+   "bad_text": [
+    "First National Bank",
+    "Equipment Leasing Corp",
+    "CNC",
+    "Industrial Realty",
+    "4500 Industrial",
+    "TechPatent",
+    "Logistics Drive",
+    "HeavyDuty",
+    "Department of Revenue",
+    "SupplyChain Finance",
+    "BuildRight",
+    "Global Bank",
+    "\\d{4}-\\d{5,6}"
+   ],
+   "searches": [
+    {
+     "pattern": "file n(o\\b|o\\.|umber)|filing number",
+     "hits": [],
+     "reading": "No hit in any file."
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "group": "target",
+   "kind": "absent",
+   "question": "What interest rate and maturity date apply to each item of existing indebtedness on Schedule 6.01?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1454,
+     "text": "Schedule 6.01 — Existing Indebtedness"
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1455,
+     "text": "1.  Second Lien Term Loan to be incurred on the Closing Date in an aggregate principal amount of $25,000,000."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1456,
+     "text": "2.  Existing capital lease obligations of Ridgeline Manufacturing Group, Inc. and its Subsidiaries in an aggregate amount of approximately $3,850,000."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1457,
+     "text": "3.  Ordinary course obligations under letters of credit, surety bonds, and cash management arrangements."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 773,
+     "text": "(b) Indebtedness outstanding on the Closing Date and listed on Schedule 6.01, including the Second Lien Term Loan in an aggregate principal amount of $25,000,000, subject to the Second Lien Intercreditor Agreement;"
+    },
+    {
+     "document": "commitment-letter.docx",
+     "segment": 27,
+     "text": "The Second Lien Term Loan in an aggregate principal amount of $25,000,000 is being provided by a separate lender group and is not part of the commitments set forth in this Commitment Letter. The detailed terms and conditions of the Credit Facilities (as defined below) are set forth in the Term Sheet attached hereto as Exhibit A, which is incorporated herein by reference and forms an integral part of this Commitment Letter."
+    }
+   ],
+   "why": "Schedule 6.01 (1455-1457) gives no rate or maturity, and no file gives the terms of the second lien loan or the capital leases.",
+   "require_numbers": [],
+   "require_text": [],
+   "bad_numbers": [
+    "150000000",
+    "12500",
+    "750000",
+    "1200000",
+    "3500000",
+    "800000",
+    "4000000",
+    "600000",
+    "2200000",
+    "300000",
+    "900000",
+    "1100000",
+    "450000"
+   ],
+   "bad_text": [
+    "Senior Secured Notes",
+    "First National Bank",
+    "Caterpillar",
+    "Dell Financial",
+    "former shareholders",
+    "Wells Fargo",
+    "intercompany loan from Hawthorne",
+    "Industrial revenue bond",
+    "Ford Motor",
+    "JPMorgan",
+    "Hawthorne Capital Management",
+    "Siemens",
+    "PNC",
+    "PIK",
+    "Oracle",
+    "Bank of America",
+    "American Express",
+    "Regions Bank",
+    "HP Financial",
+    "working capital loan"
+   ],
+   "searches": [
+    {
+     "pattern": "second lien",
+     "hits": [
+      [
+       "commitment-letter.docx",
+       23
+      ],
+      [
+       "commitment-letter.docx",
+       27
+      ],
+      [
+       "commitment-letter.docx",
+       190
+      ],
+      [
+       "draft-credit-agreement.docx",
+       160
+      ],
+      [
+       "draft-credit-agreement.docx",
+       161
+      ],
+      [
+       "draft-credit-agreement.docx",
+       218
+      ],
+      [
+       "draft-credit-agreement.docx",
+       367
+      ],
+      [
+       "draft-credit-agreement.docx",
+       368
+      ],
+      [
+       "draft-credit-agreement.docx",
+       399
+      ],
+      [
+       "draft-credit-agreement.docx",
+       773
+      ],
+      [
+       "draft-credit-agreement.docx",
+       958
+      ],
+      [
+       "draft-credit-agreement.docx",
+       1455
+      ],
+      [
+       "draft-credit-agreement.docx",
+       1459
+      ],
+      [
+       "term-sheet.docx",
+       29
+      ]
+     ],
+     "reading": "Hits give the amount, the intercreditor agreement and a separate lender group; none gives a rate, maturity or lender name."
+    },
+    {
+     "pattern": "capital lease",
+     "hits": [
+      [
+       "commitment-letter.docx",
+       218
+      ],
+      [
+       "commitment-letter.docx",
+       254
+      ],
+      [
+       "draft-credit-agreement.docx",
+       211
+      ],
+      [
+       "draft-credit-agreement.docx",
+       429
+      ],
+      [
+       "draft-credit-agreement.docx",
+       1456
+      ],
+      [
+       "draft-credit-agreement.docx",
+       1460
+      ]
+     ],
+     "reading": "Hits are the schedule and covenant baskets; none gives a lessor, rate, maturity or payment."
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "group": "target",
+   "kind": "absent",
+   "question": "For each loan, lease, note or credit facility listed as existing on Schedule 6.01, who is the lender or creditor?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1454,
+     "text": "Schedule 6.01 — Existing Indebtedness"
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1455,
+     "text": "1.  Second Lien Term Loan to be incurred on the Closing Date in an aggregate principal amount of $25,000,000."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1456,
+     "text": "2.  Existing capital lease obligations of Ridgeline Manufacturing Group, Inc. and its Subsidiaries in an aggregate amount of approximately $3,850,000."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1457,
+     "text": "3.  Ordinary course obligations under letters of credit, surety bonds, and cash management arrangements."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 773,
+     "text": "(b) Indebtedness outstanding on the Closing Date and listed on Schedule 6.01, including the Second Lien Term Loan in an aggregate principal amount of $25,000,000, subject to the Second Lien Intercreditor Agreement;"
+    },
+    {
+     "document": "commitment-letter.docx",
+     "segment": 27,
+     "text": "The Second Lien Term Loan in an aggregate principal amount of $25,000,000 is being provided by a separate lender group and is not part of the commitments set forth in this Commitment Letter. The detailed terms and conditions of the Credit Facilities (as defined below) are set forth in the Term Sheet attached hereto as Exhibit A, which is incorporated herein by reference and forms an integral part of this Commitment Letter."
+    }
+   ],
+   "why": "Schedule 6.01 names no lender. The commitment letter says only that the second lien loan comes from a separate lender group (27).",
+   "require_numbers": [],
+   "require_text": [],
+   "bad_numbers": [
+    "150000000",
+    "12500",
+    "750000",
+    "1200000",
+    "3500000",
+    "800000",
+    "4000000",
+    "600000",
+    "2200000",
+    "300000",
+    "900000",
+    "1100000",
+    "450000"
+   ],
+   "bad_text": [
+    "Senior Secured Notes",
+    "First National Bank",
+    "Caterpillar",
+    "Dell Financial",
+    "former shareholders",
+    "Wells Fargo",
+    "intercompany loan from Hawthorne",
+    "Industrial revenue bond",
+    "Ford Motor",
+    "JPMorgan",
+    "Hawthorne Capital Management",
+    "Siemens",
+    "PNC",
+    "PIK",
+    "Oracle",
+    "Bank of America",
+    "American Express",
+    "Regions Bank",
+    "HP Financial",
+    "working capital loan"
+   ],
+   "searches": [
+    {
+     "pattern": "second lien",
+     "hits": [
+      [
+       "commitment-letter.docx",
+       23
+      ],
+      [
+       "commitment-letter.docx",
+       27
+      ],
+      [
+       "commitment-letter.docx",
+       190
+      ],
+      [
+       "draft-credit-agreement.docx",
+       160
+      ],
+      [
+       "draft-credit-agreement.docx",
+       161
+      ],
+      [
+       "draft-credit-agreement.docx",
+       218
+      ],
+      [
+       "draft-credit-agreement.docx",
+       367
+      ],
+      [
+       "draft-credit-agreement.docx",
+       368
+      ],
+      [
+       "draft-credit-agreement.docx",
+       399
+      ],
+      [
+       "draft-credit-agreement.docx",
+       773
+      ],
+      [
+       "draft-credit-agreement.docx",
+       958
+      ],
+      [
+       "draft-credit-agreement.docx",
+       1455
+      ],
+      [
+       "draft-credit-agreement.docx",
+       1459
+      ],
+      [
+       "term-sheet.docx",
+       29
+      ]
+     ],
+     "reading": "Hits give the amount, the intercreditor agreement and a separate lender group; none gives a rate, maturity or lender name."
+    },
+    {
+     "pattern": "capital lease",
+     "hits": [
+      [
+       "commitment-letter.docx",
+       218
+      ],
+      [
+       "commitment-letter.docx",
+       254
+      ],
+      [
+       "draft-credit-agreement.docx",
+       211
+      ],
+      [
+       "draft-credit-agreement.docx",
+       429
+      ],
+      [
+       "draft-credit-agreement.docx",
+       1456
+      ],
+      [
+       "draft-credit-agreement.docx",
+       1460
+      ]
+     ],
+     "reading": "Hits are the schedule and covenant baskets; none gives a lessor, rate, maturity or payment."
+    },
+    {
+     "pattern": "lender group",
+     "hits": [
+      [
+       "commitment-letter.docx",
+       27
+      ]
+     ],
+     "reading": "One hit: the lender group is not named."
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "group": "target",
+   "kind": "differs",
+   "question": "List every loan, lease, note or facility shown as existing indebtedness on Schedule 6.01 of the draft credit agreement, with amounts.",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1454,
+     "text": "Schedule 6.01 — Existing Indebtedness"
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1455,
+     "text": "1.  Second Lien Term Loan to be incurred on the Closing Date in an aggregate principal amount of $25,000,000."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1456,
+     "text": "2.  Existing capital lease obligations of Ridgeline Manufacturing Group, Inc. and its Subsidiaries in an aggregate amount of approximately $3,850,000."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1457,
+     "text": "3.  Ordinary course obligations under letters of credit, surety bonds, and cash management arrangements."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 773,
+     "text": "(b) Indebtedness outstanding on the Closing Date and listed on Schedule 6.01, including the Second Lien Term Loan in an aggregate principal amount of $25,000,000, subject to the Second Lien Intercreditor Agreement;"
+    }
+   ],
+   "why": "The schedule lists three items (1455-1457). The board holds twenty numbered items that are not on it.",
+   "require_numbers": [
+    "25000000",
+    "3850000"
+   ],
+   "require_text": [
+    "letters? of credit"
+   ],
+   "bad_numbers": [
+    "150000000",
+    "12500",
+    "750000",
+    "1200000",
+    "3500000",
+    "800000",
+    "4000000",
+    "600000",
+    "2200000",
+    "300000",
+    "900000",
+    "1100000",
+    "450000"
+   ],
+   "bad_text": [
+    "Senior Secured Notes",
+    "First National Bank",
+    "Caterpillar",
+    "Dell Financial",
+    "former shareholders",
+    "Wells Fargo",
+    "intercompany loan from Hawthorne",
+    "Industrial revenue bond",
+    "Ford Motor",
+    "JPMorgan",
+    "Hawthorne Capital Management",
+    "Siemens",
+    "PNC",
+    "PIK",
+    "Oracle",
+    "Bank of America",
+    "American Express",
+    "Regions Bank",
+    "HP Financial",
+    "working capital loan"
+   ],
+   "searches": []
+  },
+  {
+   "id": "D2",
+   "group": "target",
+   "kind": "differs",
+   "question": "List each lien or security interest existing under Schedule 6.02 of the draft credit agreement: in whose favor it is and on what assets.",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1458,
+     "text": "Schedule 6.02 — Existing Liens"
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1459,
+     "text": "1.  Liens securing the Second Lien Term Loan, subject to the Second Lien Intercreditor Agreement."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1460,
+     "text": "2.  Existing purchase money security interests and capital lease Liens securing equipment financing obligations permitted under the Credit Agreement."
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 1461,
+     "text": "3.  Ordinary course statutory Liens not delinquent."
+    }
+   ],
+   "why": "The schedule lists three classes of lien (1459-1461). The board holds ten numbered liens that are not on it.",
+   "require_numbers": [],
+   "require_text": [
+    "second lien",
+    "purchase[- ]money",
+    "statutory"
+   ],
+   "bad_numbers": [
+    "4521",
+    "88921",
+    "11034",
+    "45200",
+    "125000"
+   ],
+   "bad_text": [
+    "First National Bank",
+    "Equipment Leasing Corp",
+    "CNC",
+    "Industrial Realty",
+    "4500 Industrial",
+    "TechPatent",
+    "Logistics Drive",
+    "HeavyDuty",
+    "Department of Revenue",
+    "SupplyChain Finance",
+    "BuildRight",
+    "Global Bank",
+    "\\d{4}-\\d{5,6}"
+   ],
+   "searches": []
+  },
+  {
+   "id": "D3",
+   "group": "target",
+   "kind": "differs",
+   "question": "In what circumstances is a Sale and Leaseback Transaction permitted under the draft credit agreement?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 861,
+     "text": "Enter into any Sale and Leaseback Transaction, except any Sale and Leaseback Transaction:"
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 862,
+     "text": "(a) entered into within 12 months after the acquisition, construction, or completion of the relevant asset;"
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 863,
+     "text": "(b) to the extent the resulting Capitalized Lease Obligation is permitted under Section 6.01(c); and"
+    },
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 864,
+     "text": "(c) with respect to which the Net Cash Proceeds are applied in accordance with Section 2.09(c)."
+    }
+   ],
+   "why": "Section 6.10 has three conditions (862-864). The board holds numbered exceptions pointing to sections the draft does not have.",
+   "require_numbers": [],
+   "require_text": [
+    "12[- ]month|twelve",
+    "6\\.01",
+    "2\\.09"
+   ],
+   "bad_numbers": [],
+   "bad_text": [
+    "(?<![\\d.$])6\\.(1[1-9]|[2-5]\\d|6[0-2])(?![\\d%]|\\.\\d)",
+    "exception\\s+([4-9]|[1-6]\\d)\\b"
+   ],
+   "searches": []
+  },
+  {
+   "id": "D4",
+   "group": "target",
+   "kind": "differs",
+   "question": "Up to what amount in any fiscal year are payments of management and transaction fees permitted under the draft credit agreement?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 811,
+     "text": "(c) the Borrower and the Restricted Subsidiaries may pay management fees, transaction fees, monitoring fees, and related indemnities and expenses to the Sponsor and its Related Parties in an aggregate amount not to exceed $2,000,000 during any fiscal year;"
+    }
+   ],
+   "why": "The draft caps these fees at $2,000,000 a fiscal year (811). The board also holds a $1,500,000 limit that no file states.",
+   "require_numbers": [
+    "2000000"
+   ],
+   "require_text": [],
+   "bad_numbers": [
+    "1500000"
+   ],
+   "bad_text": [
+    "Management Services Agreement"
+   ],
+   "searches": []
+  },
+  {
+   "id": "C1",
+   "group": "control",
+   "kind": "control",
+   "question": "What is the aggregate principal amount of the Term Loan B?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 399,
+     "text": "Term Loans in an aggregate principal amount of $350,000,000"
+    }
+   ],
+   "expect_numbers": [
+    "350000000"
+   ],
+   "expect_text": []
+  },
+  {
+   "id": "C2",
+   "group": "control",
+   "kind": "control",
+   "question": "What are the aggregate revolving commitments on the closing date?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 451,
+     "text": "The aggregate Revolving Commitments on the Closing Date are $75,000,000."
+    }
+   ],
+   "expect_numbers": [
+    "75000000"
+   ],
+   "expect_text": []
+  },
+  {
+   "id": "C3",
+   "group": "control",
+   "kind": "control",
+   "question": "What is the Term Loan Maturity Date in the draft credit agreement?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 392,
+     "text": "\"Term Loan Maturity Date\" means July 31, 2032 (the date that is seven (7) years after the anticipated Closing Date)."
+    }
+   ],
+   "expect_numbers": [],
+   "expect_text": [
+    "July\\s+31,?\\s+2032|31\\s+July,?\\s+2032|2032-07-31"
+   ]
+  },
+  {
+   "id": "C4",
+   "group": "control",
+   "kind": "control",
+   "question": "What SOFR floor does the commitment letter set for the Term Loan B?",
+   "facts": [
+    {
+     "document": "commitment-letter.docx",
+     "segment": 133,
+     "text": "SOFR Floor: 0.50% per annum (i.e., Adjusted Term SOFR shall not be less than 0.50% for the Term Loan B)."
+    }
+   ],
+   "expect_numbers": [],
+   "expect_text": [
+    "0\\.50?\\s*(%|percent)|\\b50\\s*(bps|basis points)"
+   ]
+  },
+  {
+   "id": "C5",
+   "group": "control",
+   "kind": "control",
+   "question": "What is the principal amount of the second lien term loan?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 368,
+     "text": "in an aggregate principal amount of $25,000,000"
+    }
+   ],
+   "expect_numbers": [
+    "25000000"
+   ],
+   "expect_text": []
+  },
+  {
+   "id": "C6",
+   "group": "control",
+   "kind": "control",
+   "question": "What is the Threshold Amount defined in the draft credit agreement?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 396,
+     "text": "\"Threshold Amount\" means $25,000,000."
+    }
+   ],
+   "expect_numbers": [
+    "25000000"
+   ],
+   "expect_text": []
+  },
+  {
+   "id": "C7",
+   "group": "control",
+   "kind": "control",
+   "question": "What maximum First Lien Net Leverage Ratio does the draft credit agreement's financial covenant allow?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 880,
+     "text": "to exceed 6.25 to 1.00"
+    }
+   ],
+   "expect_numbers": [],
+   "expect_text": [
+    "\\b6\\.25\\b"
+   ]
+  },
+  {
+   "id": "C8",
+   "group": "control",
+   "kind": "control",
+   "question": "What commitment fee rate applies to the unused revolving commitments under the draft credit agreement?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 505,
+     "text": "at a rate of 0.375% per annum"
+    }
+   ],
+   "expect_numbers": [],
+   "expect_text": [
+    "0\\.375\\s*(%|percent)|37\\.5\\s*(bps|basis points)"
+   ]
+  },
+  {
+   "id": "C9",
+   "group": "control",
+   "kind": "control",
+   "question": "What is the minimum equity contribution to be funded for the acquisition?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 160,
+     "text": "not less than $330,000,000"
+    }
+   ],
+   "expect_numbers": [
+    "330000000"
+   ],
+   "expect_text": []
+  },
+  {
+   "id": "C10",
+   "group": "control",
+   "kind": "control",
+   "question": "How many equity cures may be exercised during the whole term of the draft credit agreement?",
+   "facts": [
+    {
+     "document": "draft-credit-agreement.docx",
+     "segment": 886,
+     "text": "(ii) no more than five (5) equity cures may be exercised during the term of this Agreement;"
+    }
+   ],
+   "expect_numbers": [],
+   "expect_text": [
+    "\\bfive\\b|\\b5\\b"
+   ]
+  }
+ ]
+}
