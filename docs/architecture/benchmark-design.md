@@ -24,7 +24,7 @@ Three tracks and one cross-tool probe. Tracks A and B make no model calls.
 
 | Tier | Boards | Status |
 |---|---|---|
-| A5 | The five in `examples/` | Done in this package |
+| A5 | The five example boards | Done in this package |
 | A-full | Final boards in the v2.0 release (2,010 tasks) | To do. First confirm the asset layout. |
 
 **Procedure**
@@ -130,7 +130,7 @@ questions; `safe_context` does not, and does not lose control accuracy.
 **What:** the "Explore & Compare" study the organisers ask for, aimed at one sharp behaviour.
 Legal documents often refer to schedules that are not attached. Does the tool say so, or fill them in?
 
-Full protocol and score sheet: `05_gtm/compare-protocol.md`.
+The full protocol and score sheet were not brought into this repository.
 
 **Summary**
 - Ten traps drawn from LAB task documents (MIT). Each is one uploaded document and one question about content the document references but does not contain.
@@ -153,7 +153,7 @@ Full protocol and score sheet: `05_gtm/compare-protocol.md`.
 |---|---|
 | `bench/results/track_a.jsonl`, `track_a_summary.md` | Per-board and aggregate |
 | `bench/results/track_a_precision.csv` | The hand-labelled sample |
-| `bench/track_b_seeded/cases.jsonl`, `results/track_b.jsonl` | Mutations and outcomes |
-| `bench/track_c_followup/questions.json`, `results/track_c.jsonl` | Frozen questions and outcomes |
-| `bench/probe_absent_content/traps.json`, `sheet.csv` | Probe materials and scores |
-| `site/results.html` | One page with all tables |
+| bench/track_b_seeded/cases.jsonl, results/track_b.jsonl | Mutations and outcomes |
+| bench/track_c_followup/questions.json, results/track_c.jsonl | Frozen questions and outcomes |
+| bench/probe_absent_content/traps.json, sheet.csv | Probe materials and scores |
+| site/results.html | One page with all tables |

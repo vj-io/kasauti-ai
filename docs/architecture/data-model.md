@@ -6,7 +6,7 @@ JSON Schema files are in `schemas/`. This page explains them.
 
 ### 1.1 Board (two source formats, one internal type)
 
-**Python swarm snapshot** (`swarm/blackboard_iter_*.json`):
+**Python swarm snapshot** (upstream snapshot files named `blackboard_iter_*.json`, not in this repository):
 
 ```jsonc
 {

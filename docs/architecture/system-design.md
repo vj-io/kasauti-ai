@@ -1,6 +1,6 @@
 # System design: the algorithms
 
-The Python file `06_reference/kasauti_ref/kasauti.py` is the executable specification. Where
+The Python file `reference/kasauti.py` is the executable specification. Where
 this document and that file disagree, **the file wins**, because its output is what the golden
 vectors record. Port it function by function.
 
@@ -235,7 +235,7 @@ A certificate contains:
 4. The flagged list: each entry with its content, cited document, flags, nearest passages.
 5. The trace: each tainted entry with the observations that tainted it.
 6. Hygiene notes: ID collisions, ambiguous links, confidence distribution, quote coverage.
-7. A limits paragraph (fixed text; see `01_research/04_findings-evidence.md`, "Limits").
+7. A limits paragraph (fixed text).
 
 ## 11. Downstream: anchors for change detection (P2)
 

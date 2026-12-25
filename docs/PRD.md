@@ -14,8 +14,7 @@ Stateful agents save what they learn and reuse it. The saved state is treated as
 In the sponsor's stack every verification step runs downstream of the blackboard: it checks that
 board facts reach the deliverable. No step checks that board facts came from the documents.
 
-Evidence, from the sponsor's own published flagship example (details in
-`01_research/04_findings-evidence.md`):
+Evidence, from the sponsor's own published flagship example:
 - 77 observations cite numbers or sections that appear in no source document.
 - On a second published board, three observations cite documents that are not in the task at all.
 - They carry confidence 0.98–1.0.
@@ -65,7 +64,7 @@ Not for (in v0.1): end consumers; non-English documents; scanned PDFs without a 
 
 | ID | Feature | Acceptance |
 |---|---|---|
-| F1 | **Assay.** Anchor each entry; run hard-fact checks; give a verdict. | Reproduces the reference results on the five boards exactly (see `04_execution/test-plan.md`). 2,400 entries in under 3 s. |
+| F1 | **Assay.** Anchor each entry; run hard-fact checks; give a verdict. | Reproduces the reference results on the five boards exactly. The test plan was not brought into this repository. 2,400 entries in under 3 s. |
 | F2 | **Trace.** Mark derived entries that restate an unsupported value or rest only on unsupported entries. | Finds e863, e865, e804, e806, e823 on the flagship board. |
 | F3 | **Certificate.** A JSON and Markdown report: counts, the flagged list, the trace, source excerpts. | One command produces it. A stranger can follow it. |
 | F4 | **Interactive report.** A single self-contained HTML file. | Opens offline. Shows flagged entries beside source text. Shows the contamination path. |
@@ -158,7 +157,7 @@ In code these are `grounded`, `weak`, `unanchored`, `misattributed?`, `ungrounde
 
 ## 9. Risks
 
-See `04_execution/risk-register.md`.
+The risk register was not brought into this repository.
 
 ## 10. Open questions
 
