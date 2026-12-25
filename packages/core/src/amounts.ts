@@ -58,7 +58,7 @@ export function amounts(text: string): Amount[] {
 export function uses(segments: string[]): Map<number, Set<string>> {
   const map = new Map<number, Set<string>>(), add = (value: number, unit: string) => { const set = map.get(value); if (set) set.add(unit); else map.set(value, new Set([unit])); };
   for (const s of segments) {
-    let rest = s;
+    let rest = s.replace(/\b\d{1,2}:\d\d\b/g, " "); // the 30 of 5:30 is not an amount
     for (const a of amounts(s)) { add(a.value, a.unit); rest = rest.replace(a.written, " "); }
     for (const m of rest.matchAll(new RegExp(`${N}(?:\\s?${MAG})?`, "giu"))) add(number(m[1]!) * scale(m[2]), "");
     for (const m of s.matchAll(NUMERIC_DATE)) {

@@ -41,7 +41,7 @@ test("the safe context holds such entries back and says why; the gate only notes
   const safe = safeContext(board, result, sources);
   assert.deepEqual([safe.entries.map((e) => e.index), safe.withheld.heading_only, safe.withheld.examples[0].verdict], [[1], 1, "heading_only"]);
   assert.equal(gate(result).pass, true);
-  assert.match(gate(result).notes.join(" "), /1 observations are filed under a line of the contents page/);
+  assert.match(gate(result).notes.join(" "), /1 observation is filed under a line of the contents page/);
   assert.match(toCertificate(result, board, sources).hygiene.join(" "), /1 of 2 observations are filed under a line/);
 });
 

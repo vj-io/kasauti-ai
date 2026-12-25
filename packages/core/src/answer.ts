@@ -46,7 +46,15 @@ export function checkAnswer(text: string, sources: Sources): AnswerCheck {
       // "2 years" in a document confirms "24 months". One digit occurs everywhere, so it needs its own unit in a document.
       if (units?.has(a.unit)) { absent.delete(`#${formatNumber(a.shown)}`); continue; }
       const loose = a.shown >= 10 || !Number.isInteger(a.shown) || (a.value !== a.shown && "₹$€£".includes(a.unit)); // "Rs 9 lakh" is a long number too
-      if (loose && (!units || units.has(""))) continue; // not there at all, which the assay reports, or there without a unit
+      const about = a.unit === "month" ? `${a.value * 30} day` : a.unit === "day" && a.value % 30 === 0 ? `${a.value / 30} month` : ""; // 90 days, said as three months
+      if (about && use.get(Number(about.split(" ")[0]))?.has(about.split(" ")[1]!)) {
+        notes.push(`The documents say ${about}s, not "${a.written}". That is about the same, not exactly.`);
+        absent.delete(`#${formatNumber(a.shown)}`);
+        continue;
+      }
+      // Without a unit in the documents it may be the same amount. Absent altogether, the assay reports it. With another unit only, it is not this amount.
+      if (loose && (units?.has("") || !known.has(`#${formatNumber(a.shown)}`))) continue;
+      if (a.value !== a.shown && absent.has(`#${formatNumber(a.value)}`)) continue; // "₹1,410 lakh": explained below, by scale
       if (loose || units || values.includes(a.shown) || (a.unit === "%" && known.has(`#${formatNumber(a.value / 100)}`)) || derivable(a.shown, others.filter((v) => v !== a.shown))) notes.push(`No source document says "${a.written}". Check it yourself.`);
       else missing.push(`"${a.written}" does not appear in any source document.`);
     }

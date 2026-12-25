@@ -30,8 +30,8 @@ export function gate(result: AssayResult, policy: GatePolicy = {}): GateResult {
   const fail = (rule: string, actual: number | null, limit: number | null, message: string) => violations.push({ rule, actual, limit, message });
   // An empty check must not read as a pass.
   if (s.observations === uncited) fail("nothing_to_check", 0, null, "No observation names a source document, so nothing was checked. Record findings with the document they come from, then run the gate again.");
-  if (ungrounded > maxUngrounded) fail("maxUngrounded", ungrounded, maxUngrounded, `${ungrounded} unsupported observations (limit ${maxUngrounded}).`);
-  if (tainted > maxTainted) fail("maxTainted", tainted, maxTainted, `${tainted} derived entries rest on unsupported observations (limit ${maxTainted}).`);
+  if (ungrounded > maxUngrounded) fail("maxUngrounded", ungrounded, maxUngrounded, `${ungrounded} unsupported observation${ungrounded === 1 ? "" : "s"} (limit ${maxUngrounded}).`);
+  if (tainted > maxTainted) fail("maxTainted", tainted, maxTainted, `${tainted} derived ${tainted === 1 ? "entry rests" : "entries rest"} on unsupported observations (limit ${maxTainted}).`);
   const unconfirmed = result.entries.filter((r) => r.unconfirmed && r.verdict !== "tainted" && !r.inactive).length;
   if (maxUnconfirmed !== undefined && unconfirmed > maxUnconfirmed) fail("maxUnconfirmed", unconfirmed, maxUnconfirmed, `${unconfirmed} derived entries state a number or section found in no source (limit ${maxUnconfirmed}).`);
   else if (unconfirmed) notes.push(`${unconfirmed} derived ${unconfirmed === 1 ? "entry states" : "entries state"} a number or section found in no source and not computed from the entry's other numbers. The safe context leaves ${unconfirmed === 1 ? "it" : "them"} out. Set maxUnconfirmed to fail on ${unconfirmed === 1 ? "it" : "them"}.`);
@@ -39,9 +39,9 @@ export function gate(result: AssayResult, policy: GatePolicy = {}): GateResult {
   if (retired) notes.push(`${retired} unsupported or tainted ${retired === 1 ? "entry is" : "entries are"} not counted, because the board marks ${retired === 1 ? "it" : "them"} as superseded or retracted.`);
   if (minGroundedPct !== undefined && s.observations_grounded_pct < minGroundedPct) fail("minGroundedPct", s.observations_grounded_pct, minGroundedPct, `${s.observations_grounded_pct}% of observations are supported (minimum ${minGroundedPct}%).`);
   if (failOnIdCollision && s.entries_sharing_an_id > 0) fail("failOnIdCollision", s.entries_sharing_an_id, 0, `${s.entries_sharing_an_id} entries share an ID with another entry.`);
-  if (uncited) notes.push(`${uncited} observations name no document, so they could not be checked.`);
+  if (uncited) notes.push(`${uncited} ${uncited === 1 ? "observation names" : "observations name"} no document, so ${uncited === 1 ? "it" : "they"} could not be checked.`);
   const headings = result.entries.filter((r) => r.heading_only).length;
-  if (headings) notes.push(`${headings} observations are filed under a line of the contents page, where the agent may have seen a heading and no text. The safe context leaves them out.`);
+  if (headings) notes.push(`${headings} ${headings === 1 ? "observation is" : "observations are"} filed under a line of the contents page, where the agent may have seen a heading and no text. The safe context leaves ${headings === 1 ? "it" : "them"} out.`);
   return { pass: violations.length === 0, violations, notes };
 }
 

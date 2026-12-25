@@ -1,4 +1,4 @@
-<!-- typed: 2.06 6.01 6.02 6.14 6.62 61 50,000 150,000 700,000 18 22 24 3.12 40 51 52 56 95 1 500 2 6 -->
+<!-- typed: 2.06 6.01 6.02 6.14 6.62 61 50,000 150,000 700,000 18 22 24 3.12 40 51 52 56 95 1 18.5 30 -->
 <!-- This file is generated. Edit docs/templates/README.md, then run: node scripts/numbers.mjs --write -->
 
 # Kasauti
@@ -83,7 +83,7 @@ npx kasauti gate examples/home-loan/board/state.json
 |---|---|
 | Command line | `kasauti assay`, `gate`, `check`, `report`, `verify`, `lineage`, `anchors`, `cite-check` |
 | MCP server | Beside `blackboard-mcp`, on the same store. `ks_safe_context` gives an agent only the entries its documents support, and says what was withheld. |
-| Claude Code plugin | [`plugin/`](plugin/hooks/hooks.json) checks entries as they are written, through a hook. |
+| Claude Code plugin | [`plugin/`](plugin/hooks/hooks.json) checks entries as they are written, through a hook, and tells the agent at once. |
 | GitHub Action | [`action.yml`](action.yml) fails a job when the memory holds unsupported facts. |
 | Browser | `site/` runs the same code on files that never leave the page. |
 
@@ -95,8 +95,9 @@ It reads `.docx`, `.xlsx`, `.pdf` with a text layer, `.eml`, `.txt` and `.md`. I
 1. **Anchor.** Find the passage of the cited document that shares the most distinctive words and numbers with the entry.
 2. **Check the hard facts.** Does the cited document exist? Is each number and section reference in a source, in any common written form
    (`₹48.5 lakh` and `Rs 48,50,000`, `175 bps` and `1.75%`)? Could a number be arithmetic on others that are?
-3. **Trace.** Mark the conclusions that repeat an unsupported value or rest only on unsupported entries.
-4. **Withhold.** Give the agent the supported entries, and a list of what was left out and why.
+3. **Trace.** Mark the conclusions that repeat an unsupported value, or rest on an unsupported entry through any number of steps.
+4. **Withhold.** Give the agent the supported entries, and a list of what was left out and why. A conclusion with a number that is in no source and
+   cannot be computed from its other numbers is left out too.
 
 | Verdict | Meaning |
 |---|---|
@@ -137,8 +138,10 @@ The questions and rules for both are in [`bench/`](bench/README.md), written bef
 
 - It does not catch an invented statement that has no document, number or section to check. Those are reported as "Weak" or "Unanchored", not as unsupported.
   `check --strict` fails on them too.
-- A number that the documents use for something else can pass. If a brochure has 500 copies, "a fee of Rs 500" may be called supported.
-- In a memory, a number of one digit is not checked. In an answer, `check` tests it when it has a unit, such as "2%" or "Rs 6".
+- A real number in the wrong place can pass. If the margin is 18.5%, "the interest rate is 18.5%" may be called supported.
+- `check` compares the units, currencies and dates of an answer with those in the documents, so "30 months" for "30 days" is not supported. The check of a memory
+  compares numbers only, and it skips numbers of one digit.
+- A sum is recognised only when the numbers it was made from are in the same sentence. Otherwise a correct result that no document states is called unsupported.
 - "Supported" is not "correct". A passage holds the facts and most of the words. A guess that sounds like a standard clause can pass.
 - A conclusion that depends on an unsupported fact without repeating it is not traced.
 - Text in images, scans, footnotes, headers and text boxes is not read.
