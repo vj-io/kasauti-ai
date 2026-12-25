@@ -13,7 +13,7 @@ const SAMPLES: Record<string, { task: Task; claims: string; documents?: string[]
   "rent-answer": { task: "answer", claims: "rent-agreement/answer.md", documents: ["rent-agreement/documents/rent-agreement.txt"] },
 };
 
-const form = byId<HTMLFormElement>("check"), text = byId<HTMLTextAreaElement>("answer"), results = byId("results"), progress = byId("progress"), bar = byId<HTMLProgressElement>("bar");
+const form = byId<HTMLFormElement>("check"), text = byId<HTMLTextAreaElement>("answer-text"), results = byId("results"), progress = byId("progress"), bar = byId<HTMLProgressElement>("bar");
 const inputs = { board: byId<HTMLInputElement>("board-input"), documents: byId<HTMLInputElement>("documents-input") };
 let board: File | null = null, documents = new Map<string, Doc>(), worker: Worker | null = null, turn = 0, addresses: string[] = [];
 
@@ -152,9 +152,9 @@ async function sample(name: string) {
   };
   try {
     const [claims, texts, ...files] = await Promise.all([get(s.claims), s.extracted ? get(s.extracted) : null, ...(s.documents ?? []).map(get)]);
-    const extracted: Record<string, string[]> = texts ? JSON.parse(await texts.text()) : {}, words = await claims.text();
+    const extracted: Record<string, { segments: string[]; sha256: string; bytes: number }> = texts ? JSON.parse(await texts.text()) : {}, words = await claims.text();
     if (mine !== turn) return; // something else was started meanwhile
-    documents = new Map([...files.map((file): [string, Doc] => [file.name, { name: file.name, size: file.size, file }]), ...Object.entries(extracted).map(([n, segments]): [string, Doc] => [n, { name: n, size: 0, segments }])]);
+    documents = new Map([...files.map((file): [string, Doc] => [file.name, { name: file.name, size: file.size, file }]), ...Object.entries(extracted).map(([n, { segments, sha256, bytes }]): [string, Doc] => [n, { name: n, size: bytes, segments, sha256 }])]);
     if (s.task === "memory") board = claims; else text.value = words.trim();
     list();
     form.requestSubmit();

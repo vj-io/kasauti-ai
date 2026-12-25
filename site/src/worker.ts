@@ -27,7 +27,7 @@ async function read(documents: Doc[]): Promise<Read> {
   const sources: [string, string[]][] = [], files: [string, { sha256: string; bytes: number }][] = [], unread: string[] = [], warnings: string[] = [];
   for (const [at, d] of [...documents].sort((a, b) => (a.name < b.name ? -1 : 1)).entries()) {
     say({ kind: "step", text: `Reading ${d.name}`, at, of: documents.length });
-    if (d.segments) { sources.push([d.name, d.segments]); continue; }
+    if (d.segments) { sources.push([d.name, d.segments]); files.push([d.name, { sha256: d.sha256, bytes: d.size }]); continue; }
     const refused = refusal(d);
     if (refused) { unread.push(`${d.name}: ${refused}`); continue; }
     try {
@@ -147,7 +147,7 @@ async function answer({ text, documents }: Extract<Job, { task: "answer" }>) {
     kind: "result", summary: lines.join(" "), streaks: [], saved: [{ label: "Save the result as JSON", name: "kasauti-answer.json", blob: new Blob([JSON.stringify(checked, null, 2)], { type: "application/json" }) }],
     view: h("section", { "aria-labelledby": "result-title" },
       title(lines.map((l, i) => [i ? " " : "", h("span", {}, l)])), caution(unread, warnings),
-      h("p", { class: "lead" }, `Compared with ${some(Object.keys(sources).length, "document")}, beside the passage closest to each sentence. No model was asked.`), h("div", { class: "saves" }),
+      h("p", { class: "lead" }, `Compared with ${some(Object.keys(sources).length, "document")}. Each sentence stands beside the passages that match it best. No model was asked.`), h("div", { class: "saves" }),
       group(badge("ungrounded"), checked.sentences.filter((s) => s.verdict === "ungrounded")), group(checked.counts["ungrounded"] ? "Other sentences" : "Sentences", checked.sentences.filter((s) => s.verdict !== "ungrounded")), limits()),
   });
 }

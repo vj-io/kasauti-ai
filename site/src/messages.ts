@@ -4,7 +4,7 @@ import type { Verdict } from "@kasauti/core";
 import type { El } from "../../packages/report/src/h.js";
 
 /** A document to read, or one of the sample's documents with its text already extracted. */
-export type Doc = { name: string; size: number } & ({ file: File; segments?: undefined } | { file?: undefined; segments: string[] });
+export type Doc = { name: string; size: number } & ({ file: File; segments?: undefined } | { file?: undefined; segments: string[]; sha256: string });
 export type Job = { task: "memory"; board: File; documents: Doc[] } | { task: "answer"; text: string; documents: Doc[] };
 
 export interface Streak { index: number; verdict: Verdict; id: string; claim: string }

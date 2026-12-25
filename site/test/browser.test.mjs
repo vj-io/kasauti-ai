@@ -63,7 +63,7 @@ test("answer samples: the page finds what the command line finds", { skip }, asy
 
 test("units, currencies and number words: same result as the command line, and only the figures it names are marked", { skip }, async () => {
   const { page, close } = await open("try.html#answer"), answer = "The rent is $38,500 a month.\nThe lock-in lasts 9 months.\nThe deposit is returned within 2 weeks.\nThe lock-in lasts six months.";
-  await page.locator("#answer").fill(answer);
+  await page.locator("#answer-text").fill(answer);
   await page.locator("#documents-input").setInputFiles(at(`${RENT}/documents/rent-agreement.txt`));
   await check(page);
   await result(page);
@@ -100,6 +100,10 @@ test("the flagship sample gives the published counts and does not freeze the pag
   const golden = JSON.parse(readFileSync(at("golden/assay_credit-agreement.json"), "utf8")), saved = JSON.parse(await save(page, "kasauti-certificate.json"));
   assert.equal(saved.entries.length, 2400);
   for (const [key, value] of Object.entries(golden.summary)) assert.deepEqual(saved.summary[key], value, key);
+  // The sample loads text that is already extracted. Its size and hash must still be the Word file's, or nobody could match them to it.
+  const real = JSON.parse(readFileSync(at("site/src/flagship-files.json"), "utf8")), texts = JSON.parse(readFileSync(at("golden/sources_credit-agreement.json"), "utf8"));
+  assert.deepEqual(saved.sources, Object.keys(texts).sort().map((name) => ({ name, ...real[name], segments: texts[name].length })));
+  for (const { sha256 } of saved.sources) assert.ok((await page.locator("#results").innerText()).includes(sha256));
   assert.match(await text(page, "#result-title"), new RegExp(`^${golden.summary.observations_ungrounded} of 2,044 remembered facts have no support`));
   const longest = await page.evaluate(() => globalThis.longest);
   assert.ok(longest > 0 && longest < 1000, `the page was busy for ${Math.round(longest)} ms at a stretch`);
@@ -164,8 +168,8 @@ test("each thing that can go wrong says what to do next, and focus moves to the 
   await pick(page, "answer");
   assert.equal(await page.locator("#problem").innerText(), "", "a new task starts clean");
   await check(page);
-  await says("Paste the answer first", "answer");
-  await page.locator("#answer").fill("The rent is 38,500 a month.");
+  await says("Paste the answer first", "answer-text");
+  await page.locator("#answer-text").fill("The rent is 38,500 a month.");
   await check(page);
   await says("Add the documents", "documents-input");
 
@@ -193,7 +197,7 @@ test("each thing that can go wrong says what to do next, and focus moves to the 
 test("nothing unsupported, and nothing to check, are said plainly", { skip }, async () => {
   const { page, close } = await open("try.html#answer");
   await page.locator("#documents-input").setInputFiles(at(`${RENT}/documents/rent-agreement.txt`));
-  const ask = async (answer) => { await page.locator("#answer").fill(answer); await check(page); await result(page); return text(page, "#result-title"); };
+  const ask = async (answer) => { await page.locator("#answer-text").fill(answer); await check(page); await result(page); return text(page, "#result-title"); };
   assert.equal(await ask("The rent is ₹38,500 a month, to be paid on or before the 5th day of the month."), "Every sentence that can be checked is supported by a passage.");
   assert.equal(await ask("The rent is $38,500 a month."), "1 of 1 sentence could not be confirmed from the documents. Check it yourself.", "a figure in another currency is not called supported");
   assert.match(await ask("Hello there."), /^Nothing in this answer could be checked/);
@@ -233,7 +237,7 @@ test("hostile names and content stay text", { skip }, async () => {
   assert.equal(await page.locator("#results img, #results script, form img, form script").count(), 0);
   assert.notEqual(await page.title(), "owned");
   await pick(page, "answer");
-  await page.locator("#answer").fill(`${attack} The fee is $98,765.`);
+  await page.locator("#answer-text").fill(`${attack} The fee is $98,765.`);
   await check(page);
   await page.locator("#results .compare").first().waitFor(LONG);
   assert.equal(await page.locator("#results img, #results script").count(), 0);
@@ -287,6 +291,14 @@ test("a sample can be run and saved with the keyboard alone", { skip }, async ()
   await tabTo(/^Save the result/);
   const [download] = await Promise.all([page.waitForEvent("download"), page.keyboard.press("Enter")]);
   assert.equal(download.suggestedFilename(), "kasauti-answer.json");
+  await close();
+});
+
+test("a link to the answer task opens at the top of the page", { skip }, async () => {
+  const { page, close } = await open("try.html#answer", { viewport: { width: 390, height: 844 } });
+  await page.locator("#answer-text").waitFor();
+  assert.equal(await page.locator("[name=task][value=answer]").isChecked(), true);
+  assert.equal(await page.evaluate(() => scrollY), 0);
   await close();
 });
 
@@ -390,11 +402,12 @@ test("text has enough contrast in light and dark", { skip }, async () => {
 });
 
 test("pages work without reduced motion, without scripts, and stay under 500 KB", { skip }, async () => {
-  for (const path of ["index.html", "results.html", "try.html"]) {
+  for (const path of ["index.html", "results.html", "try.html", "try.html#rent-answer"]) { // the last one also loads what a check needs
     const { page, problems, requests, close } = await open(path, { reducedMotion: "no-preference" });
+    if (path.includes("#")) await result(page);
     if (path === "index.html") await page.locator("#slab canvas[data-state=settled]").waitFor(LONG);
     await page.evaluate(() => document.fonts.ready);
-    const sizes = requests.map((r) => new URL(r.url).pathname.replace("/kasauti-ai/", "")).map((p) => statSync(at(`site/dist/${p || "index.html"}`)).size), total = sizes.reduce((a, b) => a + b, 0);
+    const sizes = requests.filter((r) => !/^blob:|\/samples\//.test(r.url)).map((r) => new URL(r.url).pathname.replace("/kasauti-ai/", "")).map((p) => statSync(at(`site/dist/${p || "index.html"}`)).size), total = sizes.reduce((a, b) => a + b, 0);
     assert.ok(sizes.length >= 3 && total > 50_000 && total < 500_000, `${path}: ${sizes.length} files, ${total} bytes`);
     assert.deepEqual([problems, leaks(requests)], [[], []]);
     await close();

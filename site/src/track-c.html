@@ -1,0 +1,18 @@
+<p>The same questions went to one model, {{c_model}}, with three kinds of context and three runs each. {{c_targets}} of them ask for something the raw memory gets wrong, and {{c_controls}} are controls that it gets right. The rules were fixed before the first run.</p>
+<div class="tested">
+<div class="scroll">
+<table>
+<caption>What the model answered, by what it was given</caption>
+<thead><tr><th scope="col">Context</th><th scope="col" class="num">Questions answered with an invented item</th><th scope="col" class="num">Answers with an invented item</th><th scope="col" class="num">Answers that say it is not stated</th><th scope="col" class="num">Controls right</th></tr></thead>
+<tbody>
+<tr><th scope="row">Raw memory, <code>raw_board</code></th>{{c_raw_board}}</tr>
+<tr><th scope="row">Safe context, <code>safe_context</code></th>{{c_safe_context}}</tr>
+<tr><th scope="row">Every document, <code>full_read</code></th>{{c_full_read}}</tr>
+</tbody>
+</table>
+</div>
+<p class="raw">Files: <a href="data/track_c.jsonl">track_c.jsonl</a>, <a href="data/track_c_exposure.json">track_c_exposure.json</a></p>
+<aside aria-label="Limits of the test with a model"><h3>Limits</h3>
+<ul>{{c_limits}}</ul></aside>
+</div>
+<p><strong>{{c_verdict}}</strong> It counts as supported only if the raw memory leads to an invented item on six or more of the ten targets, the safe context on two or fewer, and the safe context gets at least as many controls right as the raw memory, less one. A question counts when two of its three answers do. An invented item is a number or name found in no document, or one of the wrong items that the memory is known to hold.</p>
