@@ -74,7 +74,8 @@ footer p + p { margin-top: var(--space-2); }
 .tested aside li + li { margin-top: var(--space-2); }
 .tested caption { text-align: left; padding-bottom: var(--space-2); font-weight: 650; }
 .tested thead th { vertical-align: bottom; white-space: normal; font-size: var(--text-s); color: var(--muted); }
-.tested th[scope="row"] { white-space: normal; min-width: 11rem; }
+.tested thead th + th { min-width: 5.5rem; } /* narrower headers would run to many lines above a scrolling table */
+.tested th[scope="row"] { white-space: normal; min-width: 9rem; }
 .tested td { font-variant-numeric: tabular-nums; }
 .tested tr > :last-child { padding-right: 0; }
 .raw { margin-top: var(--space-4); font-size: var(--text-s); }

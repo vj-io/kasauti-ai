@@ -1,6 +1,7 @@
-<p>The same questions went to one model, {{c_model}}, with three kinds of context and three runs each. {{c_targets}} of them ask for something the raw memory gets wrong, and {{c_controls}} are controls that it gets right. The rules were fixed before the first run.</p>
+<p>Those {{c_targets}} questions, and {{c_controls}} controls whose answers the memory holds correctly, went to one model, {{c_model}}, with three kinds of context and three runs each. The rules were fixed before the first run.</p>
+<p>The hypothesis: the raw memory leads to invented answers, and the safe context does not, without losing controls. <strong>{{c_verdict}}</strong> It counts as supported only if the raw memory leads to an invented item on six or more of the ten questions, the safe context on two or fewer, and the safe context gets at least as many controls right as the raw memory, less one. A question counts when two of its three answers do. An invented item is a number or name found in no document, or one of the wrong items that the memory is known to hold.</p>
 <div class="tested">
-<div class="scroll">
+<div class="scroll" role="region" tabindex="0" aria-label="What the model answered, by what it was given">
 <table>
 <caption>What the model answered, by what it was given</caption>
 <thead><tr><th scope="col">Context</th><th scope="col" class="num">Questions answered with an invented item</th><th scope="col" class="num">Answers with an invented item</th><th scope="col" class="num">Answers that say it is not stated</th><th scope="col" class="num">Controls right</th></tr></thead>
@@ -15,4 +16,3 @@
 <aside aria-label="Limits of the test with a model"><h3>Limits</h3>
 <ul>{{c_limits}}</ul></aside>
 </div>
-<p><strong>{{c_verdict}}</strong> It counts as supported only if the raw memory leads to an invented item on six or more of the ten targets, the safe context on two or fewer, and the safe context gets at least as many controls right as the raw memory, less one. A question counts when two of its three answers do. An invented item is a number or name found in no document, or one of the wrong items that the memory is known to hold.</p>

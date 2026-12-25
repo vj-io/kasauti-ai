@@ -132,7 +132,7 @@ test("the results page shows the model test when its file is there, with its lim
     writeFileSync(file, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
     const r = run();
     assert.equal(r.status, 0, r.stderr);
-    assert.ok(page().includes(verdict === "none" ? "No verdict yet: 179 of 180 answers." : `The hypothesis is ${verdict}:`), verdict);
+    assert.ok(page().includes(verdict === "none" ? "No verdict yet: 179 of 180 answers are in." : `The result: ${verdict}.`), verdict);
     assert.doesNotMatch(page(), /Whether a model then gives fewer invented answers/);
     assert.match(page(), /One board, one model, three runs per cell\. Ten targets and ten controls\./);
     assert.match(page(), /this is not a sample of ordinary questions/);

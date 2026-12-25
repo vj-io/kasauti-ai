@@ -126,7 +126,7 @@ function trackCValues() {
   const of = (group) => questions.filter((q) => q.group === group).length, out = { c_targets: of("target"), c_controls: of("control") };
   out.c_model = escapeHtml([...new Set(rows.map((r) => r.model))].join(", "));
   for (const [arm, a] of Object.entries(arms)) out[`c_${arm}`] = cells(`${a.poisoned} of ${out.c_targets}`, `${a.invented} of ${a.targets}`, `${a.abstained} of ${a.targets}`, `${a.right} of ${out.c_controls}`);
-  out.c_verdict = verdict === "none" ? `No verdict yet: ${rows.length} of 180 answers.` : `The hypothesis is ${verdict}: that the raw memory leads to invented answers, and that the safe context does not and loses no control.`;
+  out.c_verdict = verdict === "none" ? `No verdict yet: ${rows.length} of 180 answers are in.` : `The result: ${verdict}.`;
   const limits = text("bench/track_c_followup/protocol.md").split("## Limits to state with the results\n")[1].split("\n## ")[0];
   out.c_limits = limits.trim().split(/\n(?=- )/).map((l) => `<li>${escapeHtml(l.slice(2).replace(/\s+/g, " ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`).join("");
   return out;
