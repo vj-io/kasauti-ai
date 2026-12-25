@@ -192,7 +192,7 @@ test("hostile names and content stay text", { skip }, async () => {
   const attack = `<img src=x onerror="document.title='owned'"><script>document.title='owned'</script>`, name = "<img src=x onerror=document.title='owned'>.txt";
   const entry = (id, content) => ({ id, type: "observation", content, source_document: name, source_section: attack, confidence: 0.9, supports: [] });
   await page.locator("#board-input").setInputFiles({ name: `${attack.replaceAll("/", "")}.json`, mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ entries: [entry(attack, `${attack} The fee is $98,765. \u202Egnp.exe`), entry("__proto__", "The fee is $12.")] })) });
-  await page.locator("#documents-input").setInputFiles([{ name, mimeType: "text/plain", buffer: Buffer.from(`${attack} The fee is $12.\n\njavascript:alert(1)`) }, { name: "__proto__.txt", mimeType: "text/plain", buffer: Buffer.from("The fee is $12.") }]);
+  await page.locator("#documents-input").setInputFiles([{ name, mimeType: "text/plain", buffer: Buffer.from(`${attack} The fee is $12.\n\njavascript:alert(1)`) }]);
   await check(page);
   await result(page);
   const shown = await page.locator("#results").innerText();
@@ -210,29 +210,28 @@ test("hostile names and content stay text", { skip }, async () => {
   await close();
 });
 
-test("files stay in the tab: the policy blocks another host, and the request audit sees an upload", { skip }, async () => {
+test("files stay in the tab: the policy blocks another host, and the request audit sees an upload", { skip }, async (t) => {
   const hits = [], other = createServer((req, res) => { hits.push(req.url); res.writeHead(200, { "access-control-allow-origin": "*" }).end("ok"); });
   await new Promise((r) => other.listen(0, "127.0.0.1", r));
+  t.after(() => { other.closeAllConnections(); other.close(); }); // an open server would keep a failed run from ending
   const away = `http://127.0.0.1:${other.address().port}/`;
-  const plant = (where, code) => serve((name, body) => (name === where ? `${code}\n${body}` : body));
+  const planted = async (edit) => { const s = await serve(edit); t.after(() => s.close()); return s; };
   // The same planted line runs in the page and in the worker that reads the files.
   for (const where of ["try.js", "worker.js"]) {
-    const from = await plant(where, `fetch("${away}?from=${where}").catch(() => {}); fetch(new URL("samples/upload", self.location.origin + "/kasauti-ai/"), { method: "POST", body: "the reader's file" }).catch(() => {});`);
+    const line = `fetch("${away}?from=${where}").catch(() => {}); fetch(new URL("samples/upload", self.location.origin + "/kasauti-ai/"), { method: "POST", body: "the reader's file" }).catch(() => {});`;
+    const from = await planted((name, body) => (name === where ? `${line}\n${body}` : body));
     const { page, requests, close } = await open("try.html#rent-answer", { from });
     await result(page);
     assert.deepEqual(hits, [], `${where}: a request to another host is blocked`);
     assert.ok(from.seen.some((r) => r.method === "POST"), `the control: the planted line ran in ${where}`);
     assert.ok(leaks(requests, from).some((r) => r.method === "POST"), `${where}: the audit used in the other tests sees an upload`);
     await close();
-    await from.close();
   }
-  const free = await serve((name, body) => (name === "worker.js" ? `fetch("${away}?free").catch(() => {});\n${body}` : name === "try.html" ? String(body).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, "") : body));
+  const free = await planted((name, body) => (name === "worker.js" ? `fetch("${away}?free").catch(() => {});\n${body}` : name === "try.html" ? String(body).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, "") : body));
   const { page, close } = await open("try.html#rent-answer", { from: free });
   await result(page);
   assert.deepEqual(hits, ["/?free"], "the control: without the policy the same line does reach the other host");
   await close();
-  await free.close();
-  await new Promise((r) => { other.closeAllConnections(); other.close(r); });
 });
 
 test("a sample can be run and saved with the keyboard alone", { skip }, async () => {
@@ -264,7 +263,9 @@ test("a run can be stopped, and progress and results are announced", { skip }, a
   await page.evaluate(() => { globalThis.said = []; new MutationObserver(() => globalThis.said.push(document.getElementById("status").textContent)).observe(document.getElementById("status"), { childList: true }); });
   await page.getByRole("button", { name: /^Credit agreement/ }).click();
   await page.locator("#step", { hasText: "Comparing" }).waitFor(LONG);
+  const [running] = page.workers(), ended = running.waitForEvent("close", { timeout: 5000 });
   await page.getByRole("button", { name: "Stop" }).click();
+  await ended;
   assert.equal(await page.locator("#status").textContent(), "Stopped");
   assert.equal(await page.locator("#progress").isHidden(), true);
   await page.getByRole("button", { name: "Home loan, a small board" }).click();

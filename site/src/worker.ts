@@ -41,7 +41,7 @@ async function read(documents: Doc[]): Promise<Read> {
     }
   }
   if (documents.length && !sources.length) throw new Problem("documents", `No document could be read, so nothing was checked. ${unread.slice(0, 3).join(" ")}`);
-  return { sources: Object.fromEntries(sources), files: Object.fromEntries(files), unread, warnings }; // fromEntries: a file may be called __proto__
+  return { sources: Object.fromEntries(sources), files: Object.fromEntries(files), unread, warnings };
 }
 
 /** In front of the results, because a fact found only in an unread file looks unsupported. */
