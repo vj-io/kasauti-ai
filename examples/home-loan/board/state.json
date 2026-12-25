@@ -1,0 +1,212 @@
+{
+  "id": "a5503a85",
+  "task": "Tell the borrowers what this home loan costs and what to watch for.",
+  "iteration": 0,
+  "entries": [
+    {
+      "id": "e1",
+      "type": "observation",
+      "label": "",
+      "content": "The bank has sanctioned a home loan of Rs 48.5 lakh for the purchase of the flat.",
+      "source": {
+        "document": "doc_1",
+        "section": "1. Loan amount",
+        "evidence": ""
+      },
+      "confidence": 1,
+      "status": "active",
+      "tags": [],
+      "created_by": "reader",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e2",
+      "type": "observation",
+      "label": "",
+      "content": "The loan carries a floating rate of 8.65% per annum, reset every three months.",
+      "source": {
+        "document": "doc_1",
+        "section": "2. Interest",
+        "evidence": ""
+      },
+      "confidence": 1,
+      "status": "active",
+      "tags": [],
+      "created_by": "reader",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e3",
+      "type": "observation",
+      "label": "",
+      "content": "The loan is repayable in 240 monthly instalments of Rs 42,551 each.",
+      "source": {
+        "document": "doc_1",
+        "section": "3. Repayment",
+        "evidence": ""
+      },
+      "confidence": 1,
+      "status": "active",
+      "tags": [],
+      "created_by": "reader",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e4",
+      "type": "observation",
+      "label": "",
+      "content": "The sanction lapses if the first disbursement is not taken within 90 days.",
+      "source": {
+        "document": "doc_1",
+        "section": "9. Validity",
+        "evidence": ""
+      },
+      "confidence": 1,
+      "status": "active",
+      "tags": [],
+      "created_by": "reader",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e5",
+      "type": "observation",
+      "label": "",
+      "content": "A processing fee of Rs 24,250 is payable before disbursement.",
+      "source": {
+        "document": "doc_1",
+        "section": "4. Processing fee",
+        "evidence": ""
+      },
+      "confidence": 1,
+      "status": "active",
+      "tags": [],
+      "created_by": "reader",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e6",
+      "type": "observation",
+      "label": "",
+      "content": "A prepayment charge of 2.5% is payable on the outstanding amount.",
+      "source": {
+        "document": "doc_1",
+        "section": "5. Prepayment",
+        "evidence": ""
+      },
+      "confidence": 1,
+      "status": "active",
+      "tags": [],
+      "created_by": "reader",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e7",
+      "type": "observation",
+      "label": "",
+      "content": "The fair market value of the flat is Rs 64,75,000.",
+      "source": {
+        "document": "doc_2",
+        "section": "Valuation report",
+        "evidence": ""
+      },
+      "confidence": 1,
+      "status": "active",
+      "tags": [],
+      "created_by": "reader",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e8",
+      "type": "calculation",
+      "label": "",
+      "content": "The processing fee of Rs 24,250 is 0.5% of the loan amount.",
+      "source": null,
+      "confidence": 0.95,
+      "status": "active",
+      "tags": [],
+      "created_by": "analyst",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e9",
+      "type": "analysis",
+      "label": "",
+      "content": "The borrowers should not plan to prepay early, because the prepayment charge of 2.5% cancels most of the interest saved.",
+      "source": null,
+      "confidence": 0.95,
+      "status": "active",
+      "tags": [],
+      "created_by": "analyst",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    }
+  ],
+  "signals": [],
+  "documents": [
+    {
+      "id": "doc_1",
+      "name": "sanction-letter.txt",
+      "text": "NILGIRI CREST BANK (an invented bank)\nHome loan sanction letter\n\nReference: HL/PUN/2026/004417\nDate: 3 November 2026\nTo: Asha and Rohan Deshpande, Flat 1204, Tower B, Mulshi Greens, Pune 411057\n\n1. Loan amount. The Bank has sanctioned a home loan of Rs 48,50,000 (Rupees forty-eight lakh fifty thousand only) for the purchase of the flat named above.\n2. Interest. The loan carries a floating rate of 8.65% per annum, linked to the repo rate and reset every three months.\n3. Repayment. The loan is repayable in 240 equated monthly instalments of Rs 42,551 each, due on the fifth day of every month.\n4. Processing fee. A processing fee is payable before disbursement, as set out in the Bank's Schedule of Charges. The Schedule of Charges is available at every branch.\n5. Prepayment. The borrower may prepay the loan in part or in full at any time. No prepayment charge is payable, because the loan is to individuals and carries a floating rate.\n6. Late payment. An overdue instalment attracts penal charges of 2% per annum on the overdue amount for the period of delay.\n7. Insurance. The borrower shall insure the flat against fire and earthquake for its full reinstatement value. Life cover is optional.\n8. Security. The loan is secured by an equitable mortgage of the flat by deposit of title deeds.\n9. Validity. This sanction lapses if the first disbursement is not taken within 90 days of the date of this letter.\n",
+      "sections": [],
+      "sections_read": [],
+      "read_status": "unread"
+    },
+    {
+      "id": "doc_2",
+      "name": "valuation-report.md",
+      "text": "# Valuation report\n\nPrepared for Nilgiri Crest Bank on 28 October 2026.\n\n- Property: Flat 1204, Tower B, Mulshi Greens, Pune.\n- Carpet area: 842 square feet.\n- Fair market value: Rs 64,75,000.\n- Realisable value: Rs 58,27,500.\n- The building has an occupancy certificate dated 14 March 2024.\n",
+      "sections": [
+        "Valuation report"
+      ],
+      "sections_read": [],
+      "read_status": "unread"
+    }
+  ],
+  "metadata": {},
+  "created_at": "2026-12-25T06:31:01.420Z",
+  "updated_at": "2026-12-25T06:31:01.517Z"
+}

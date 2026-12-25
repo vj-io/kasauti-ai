@@ -40,6 +40,8 @@ jobs:
       - run: npm run build
       - name: Python reference and TypeScript port agree on random boards
         run: npm run differential
+      - name: Every figure in the README matches its results file
+        run: node scripts/numbers.mjs --check
       - name: Every link in the documentation resolves
         run: node scripts/check-links.mjs
       - run: pip install python-docx==1.2.0 openpyxl==3.1.5

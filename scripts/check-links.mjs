@@ -15,6 +15,7 @@ const GENERATED = [
   "bench/results/reference/", // scripts/repro.sh output, compared with bench/results/reference-expected/
   "bench/_data/",   // benchmark inputs written by bench runs
   "answers/",       // the absent-content probe: answers saved by hand by whoever runs it
+  "india/",         // the same probe: Indian documents that whoever runs it supplies
   ".blackboard/",   // runtime store of the agent being checked, created by blackboard-mcp
 ];
 
@@ -57,6 +58,7 @@ for (const file of files) {
       }
     }
 
+    if (file.startsWith("upstream-pr/")) return; // its paths are in the upstream repository
     for (const m of line.matchAll(CODE)) {
       let p = m[1].replace(/^\.\//, "");
       if (!PATH_LIKE.test(p) || p.startsWith("/") || p.startsWith("~")) continue;

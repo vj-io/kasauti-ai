@@ -1,0 +1,32 @@
+{
+ "runs": 15,
+ "cpu": "Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz",
+ "node": "v26.7.0",
+ "boards": {
+  "credit-agreement": {
+   "entries": 2400,
+   "fastest_ms": 668,
+   "median_ms": 705
+  },
+  "safe-agreement": {
+   "entries": 390,
+   "fastest_ms": 90,
+   "median_ms": 95
+  },
+  "sanctions": {
+   "entries": 520,
+   "fastest_ms": 102,
+   "median_ms": 139
+  },
+  "ucc-liens": {
+   "entries": 538,
+   "fastest_ms": 116,
+   "median_ms": 125
+  },
+  "merger-remedies": {
+   "entries": 582,
+   "fastest_ms": 209,
+   "median_ms": 230
+  }
+ }
+}

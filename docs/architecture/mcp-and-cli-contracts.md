@@ -171,12 +171,12 @@ Goal: let blackboard-mcp record grounding at write time, without adding Kasauti 
 
 | Change | Detail |
 |---|---|
-| New optional entry field | `grounding?: "exact" \| "anchored" \| "unsupported" \| "unchecked"` |
+| New optional entry field | `grounding?: "exact" \| "unsupported" \| "unchecked"` |
 | In `bb_add_entries` | If the cited document's text is on the board: `exact` when `source.evidence` occurs verbatim after whitespace normalisation; `unsupported` when a number of two or more digits in an **observation** occurs nowhere in that document; else `unchecked`. No anchoring in the PR. |
 | In `bb_convergence` | Add a blocker listing `unsupported` observations |
 | In `bb_synthesis` | Add a short "unverified findings" section |
 | Tests | New checks in the existing stdio test style; existing 50 stay green |
-| Size | Target under 400 changed lines, two source files plus tests |
+| Size | Target under 400 changed lines. Built as `upstream-pr/grounding-field.patch`: four source files and one test file |
 
 Keep the PR deliberately small. The maintainer has 14 open PRs, several above 3,000 lines.
 
