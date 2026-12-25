@@ -59,6 +59,10 @@ export interface EntryResult {
   poison: string[];
   /** Indexes of the unsupported observations this entry inherits from. Sorted. */
   tainted_by: number[];
+  /** Present when the entry is filed under a line of the contents page. See origin.ts. Never changes the verdict. */
+  heading_only?: true;
+  /** Present when the board marks the entry superseded or retracted. The gate and the safe context skip it. */
+  inactive?: true;
 }
 
 export interface Summary {

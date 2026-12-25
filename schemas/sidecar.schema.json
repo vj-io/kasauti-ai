@@ -9,6 +9,7 @@
     "kasauti_version": { "type": "string" },
     "assayed_at": { "type": "string", "format": "date-time" },
     "state_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "sources_dir": { "type": "string" },
     "sources": {
       "type": "array",
       "items": {
@@ -34,6 +35,7 @@
           "verdict": { "enum": ["grounded", "weak", "unanchored", "misattributed?", "ungrounded", "tainted", "no_document"] },
           "coverage": { "type": "number" },
           "flags": { "type": "array", "items": { "type": "string" } },
+          "heading_only": { "const": true },
           "anchors": {
             "type": "array",
             "items": { "type": "object", "required": ["doc", "i", "sha256_16"], "properties": { "doc": { "type": "string" }, "i": { "type": "integer" }, "sha256_16": { "type": "string" } } }

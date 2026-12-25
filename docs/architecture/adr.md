@@ -137,3 +137,26 @@ image-only PDFs and refuse with a clear message.
 
 **Consequences.** Indian-language documents and scans are roadmap items. Indian number words
 (lakh, crore) are already recognised.
+
+---
+
+## ADR-11: Entries filed under a contents-page line are withheld from the safe context
+
+**Context.** On the flagship board one reader was handed bare lines of the contents page and asked for at least as many findings
+as the document was thought to have items. `bench/root_cause/run.py` rebuilds that input with the framework's own published code.
+All the unsupported observations of that reader are filed under such lines (`bench/results/root_cause.json`). The same reader also
+wrote many entries there that sound like standard clauses and anchor to a similar passage. A blind study, with its rule fixed before
+labelling, found that far fewer of those are really stated in the document (`bench/results/grounded_precision.json`).
+
+**Decision.** `assay()` adds `heading_only: true` to an observation whose section label is a line of the cited document's
+contents page: the label still has its layout gap, and the next line of the document is another heading. The verdict does not change,
+so parity with the reference holds. `safeContext` withholds these entries, `gate` mentions them in its notes, and the certificate counts them.
+
+**Consequences.** The safe context of the flagship board is much smaller, and more of it is true. The signal depends on a
+framework copying the raw heading into the entry, so it is silent on boards whose section names were tidied. It found nothing on the other four
+published boards. It was designed after looking at the flagship board, so it is not a held-out result.
+
+## ADR-12: The gate ignores entries the board has retired
+
+**Decision.** `gate()` counts unsupported and tainted entries whose status is not `superseded` or `retracted`. Otherwise an agent that corrects
+its memory could never pass. The summary still counts every entry, as the reference does. A board on which no observation names a document fails with `nothing_to_check`.

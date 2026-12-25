@@ -1,6 +1,7 @@
 // The certificate: everything a reader needs to follow a verdict, as data and as Markdown.
 import { explainFlags, LIMITS, VERDICTS } from "./explain.js";
 import { passagesOf, type Passage } from "./gate.js";
+import { HEADING_ONLY_NOTE } from "./origin.js";
 import { words } from "./tokens.js";
 import type { AssayResult, Board, EntryResult, Sources, SourceInfo, Summary, Verdict } from "./types.js";
 
@@ -53,6 +54,7 @@ export function flaggedEntry(board: Board, result: AssayResult, sources: Sources
   const reasons = explainFlags(r.flags);
   if (r.tainted_by.length) reasons.unshift(`It rests on ${r.tainted_by.length === 1 ? "an unsupported observation" : `${r.tainted_by.length} unsupported observations`}.`);
   if (!reasons.length) reasons.push(VERDICTS[r.verdict].meaning);
+  if (r.heading_only) reasons.push(HEADING_ONLY_NOTE);
   const siblings = r.verdict === "ungrounded" ? supportedSiblings(board, result, r.index) : [];
   return {
     index: r.index, id: r.id, uid: r.uid, type: e.type, verdict: r.verdict, content: e.content,
@@ -78,6 +80,7 @@ export function toCertificate(
       `${n(s.entries_sharing_an_id)} of ${n(s.entries)} entries share an ID with another entry.`,
       `${n(s.supports_edges_ambiguous_target)} of ${n(s.supports_edges)} support links point to an ID that several entries use.`,
       `${n(s.confidence_ge_0_9)} of ${n(s.entries)} entries state a confidence of 0.9 or more.`,
+      `${n(result.entries.filter((r) => r.heading_only).length)} of ${n(s.observations)} observations are filed under a line of the contents page. Treat them as unread, whatever their verdict.`,
     ],
     limits: LIMITS,
   };

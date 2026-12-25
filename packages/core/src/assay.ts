@@ -2,6 +2,7 @@
 import { MAX_ANCHORS } from "./anchor.js";
 import { checkEntry } from "./checks.js";
 import { buildCorpus, NUMBER_WEIGHT } from "./corpus.js";
+import { headingOnly } from "./origin.js";
 import { hardNumbers, words } from "./tokens.js";
 import type { AssayOptions, AssayResult, Board, Entry, EntryResult, Sources } from "./types.js";
 import { roundHalfEven, sha256, utf8 } from "./util.js";
@@ -17,6 +18,8 @@ export function assay(board: Board, sources: Sources, options: AssayOptions = {}
     return { index, id: e.id, uid: uid(e), verdict, ...rest, tainted_by: [] };
   });
   traceTaint(board.entries, results);
+  for (const i of headingOnly(board, sources)) results[i]!.heading_only = true;
+  board.entries.forEach((e, i) => { if (e.status === "superseded" || e.status === "retracted") results[i]!.inactive = true; });
   return {
     kasauti_version: VERSION,
     options: { covGrounded: 0.6, covWeak: 0.4, numberWeight: NUMBER_WEIGHT, maxAnchors: MAX_ANCHORS },

@@ -126,10 +126,10 @@ that ID and say so.
 
 Inputs: `blackboard_id`, `query` (optional), `max_entries` (default 60), `include_weak` (default **false**).
 Returns grounded entries (and weak ones only when asked), ranked by token overlap with `query` when given,
-each with its anchored passage. Also returns:
+each with its anchored passage. Entries filed under a contents-page line (`heading_only`, see ADR-11) and retired entries (`inactive`) are withheld. Also returns:
 
 ```jsonc
-"withheld": { "ungrounded": 77, "tainted": 5, "weak": 126, "unanchored": 11, "misattributed?": 6, "examples": [ … up to 5 … ] }
+"withheld": { "ungrounded": 77, "tainted": 5, "weak": 126, "unanchored": 11, "misattributed?": 6, "heading_only": …, "examples": [ … up to 5 … ] }
 ```
 
 #### `ks_gate`

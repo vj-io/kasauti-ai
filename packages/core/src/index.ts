@@ -11,5 +11,6 @@ export * from "./citations.js";
 export { numbers, words, toks, hardNumbers, fold, formatNumber } from "./tokens.js";
 export { segments, lines } from "./segments.js";
 export { buildCorpus } from "./corpus.js";
+export { headingOnly, HEADING_ONLY_NOTE } from "./origin.js";
 export { derivable, resolveDocument, unseenTerms } from "./checks.js";
 export { sha256 } from "./util.js";

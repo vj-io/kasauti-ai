@@ -62,7 +62,9 @@
           "alternates": { "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2 } },
           "flags": { "type": "array", "items": { "type": "string" } },
           "poison": { "type": "array", "items": { "type": "string" } },
-          "tainted_by": { "type": "array", "items": { "type": "integer" } }
+          "tainted_by": { "type": "array", "items": { "type": "integer" } },
+          "heading_only": { "const": true },
+          "inactive": { "const": true }
         }
       }
     }

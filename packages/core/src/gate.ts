@@ -23,26 +23,31 @@ export function parsePolicy(json: unknown): GatePolicy {
 
 export function gate(result: AssayResult, policy: GatePolicy = {}): GateResult {
   const { maxUngrounded = 0, maxTainted = 0, minGroundedPct, failOnIdCollision = false } = policy;
-  const s = result.summary, violations: Violation[] = [], notes: string[] = [];
+  const live = (verdict: Verdict) => result.entries.filter((r) => r.verdict === verdict && !r.inactive).length;
+  const ungrounded = live("ungrounded"), tainted = live("tainted");
+  const s = result.summary, uncited = s.observation_verdicts["no_document"] ?? 0, violations: Violation[] = [], notes: string[] = [];
   const fail = (rule: string, actual: number | null, limit: number | null, message: string) => violations.push({ rule, actual, limit, message });
   // An empty check must not read as a pass.
-  if (s.observations === 0) fail("nothing_to_check", 0, null, "The board has no observations, so nothing was checked. Record findings with their source documents, then run the gate again.");
-  if (s.observations_ungrounded > maxUngrounded) fail("maxUngrounded", s.observations_ungrounded, maxUngrounded, `${s.observations_ungrounded} unsupported observations (limit ${maxUngrounded}).`);
-  if (s.tainted_derived_entries > maxTainted) fail("maxTainted", s.tainted_derived_entries, maxTainted, `${s.tainted_derived_entries} derived entries rest on unsupported observations (limit ${maxTainted}).`);
+  if (s.observations === uncited) fail("nothing_to_check", 0, null, "No observation names a source document, so nothing was checked. Record findings with the document they come from, then run the gate again.");
+  if (ungrounded > maxUngrounded) fail("maxUngrounded", ungrounded, maxUngrounded, `${ungrounded} unsupported observations (limit ${maxUngrounded}).`);
+  if (tainted > maxTainted) fail("maxTainted", tainted, maxTainted, `${tainted} derived entries rest on unsupported observations (limit ${maxTainted}).`);
   if (minGroundedPct !== undefined && s.observations_grounded_pct < minGroundedPct) fail("minGroundedPct", s.observations_grounded_pct, minGroundedPct, `${s.observations_grounded_pct}% of observations are supported (minimum ${minGroundedPct}%).`);
   if (failOnIdCollision && s.entries_sharing_an_id > 0) fail("failOnIdCollision", s.entries_sharing_an_id, 0, `${s.entries_sharing_an_id} entries share an ID with another entry.`);
-  const uncited = s.observation_verdicts["no_document"] ?? 0;
   if (uncited) notes.push(`${uncited} observations name no document, so they could not be checked.`);
+  const headings = result.entries.filter((r) => r.heading_only).length;
+  if (headings) notes.push(`${headings} observations are filed under a line of the contents page, where the agent may have seen a heading and no text. The safe context leaves them out.`);
   return { pass: violations.length === 0, violations, notes };
 }
 
 export interface Passage { document: string; segment: number; text: string }
 export interface SafeEntry { id: string; uid: string; index: number; type: string; verdict: Verdict; content: string; passages: Passage[] }
+/** Why an entry is held back: its verdict, or a reason that applies to supported entries. */
+export type Withheld = Verdict | "inactive" | "heading_only";
 export interface SafeContext {
   entries: SafeEntry[];
   /** Entries that qualified, before max_entries was applied. */
   available: number;
-  withheld: Record<string, unknown> & { total: number; examples: { id: string; uid: string; verdict: Verdict | "inactive"; content: string }[] };
+  withheld: Record<string, unknown> & { total: number; examples: { id: string; uid: string; verdict: Withheld; content: string }[] };
 }
 
 export interface SafeContextOptions { query?: string; maxEntries?: number; includeWeak?: boolean }
@@ -60,17 +65,16 @@ export function safeContext(board: Board, result: AssayResult, sources: Sources,
   const counts: Record<string, number> = {}, examples: SafeContext["withheld"]["examples"] = [];
   const kept: { index: number; score: number }[] = [];
   const severity = ["ungrounded", "tainted", "misattributed?"];
-  const held: { index: number; why: Verdict | "inactive" }[] = [];
+  const held: { index: number; why: Withheld }[] = [];
   for (const r of result.entries) {
     const entry = board.entries[r.index]!;
     const usable = r.verdict === "grounded" || (includeWeak && r.verdict === "weak");
-    const active = entry.status !== "retracted" && entry.status !== "superseded";
-    if (usable && active) {
+    if (usable && !r.inactive && !r.heading_only) {
       let score = 0;
       if (wanted.size) for (const t of toks(entry.content)) if (wanted.has(t)) score++;
       kept.push({ index: r.index, score });
     } else {
-      const why = usable ? "inactive" : r.verdict;
+      const why = !usable ? r.verdict : r.inactive ? "inactive" : "heading_only";
       counts[why] = (counts[why] ?? 0) + 1;
       held.push({ index: r.index, why });
     }
