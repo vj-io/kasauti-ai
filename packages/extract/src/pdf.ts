@@ -48,13 +48,14 @@ async function checkStreams(data: Uint8Array): Promise<(page: number) => number>
     if (text.startsWith("end", at - 3)) continue;
     while (next < objects.length && objects[next]!.start <= at) next++;
     const object = objects[next - 1];
-    // An object has one stream, so its dictionary is read once, however many streams follow. By place, because a later version may use the number again.
-    if (!object || object.start === last) continue;
+    if (!object) continue;
+    // An object has one stream, but its dictionary may hold the word in a text, so the largest counts. A later version of the object starts anew.
+    if (object.start !== last) { sizes.set(object.id, 0); draws.set(object.id, new Set()); }
     last = object.start;
-    const head = text.slice(object.start, at);
-    bodies.set(object.id, head);
-    sizes.set(object.id, part.length);
-    draws.set(object.id, new Set([...latin1(part).matchAll(/\/([^\s/<>()[\]%]{1,127})\s{1,9}Do\b/g)].map((m) => m[1]!)));
+    bodies.set(object.id, text.slice(object.start, at));
+    sizes.set(object.id, Math.max(sizes.get(object.id)!, part.length));
+    for (const m of latin1(part).matchAll(/\/([^\s/<>()[\]%]{1,127})\s{1,9}Do\b/g)) draws.get(object.id)!.add(m[1]!);
+    const head = text.slice(Math.max(object.start, at - 1000), at); // not all of it: thousands of streams may follow one object
     if (/\/ObjStm\b/.test(head)) { // a stream of further objects: their numbers and places, then the objects
       const inner = latin1(part), first = Number(/\/First\s+(\d+)/.exec(head)?.[1]);
       const places = inner.slice(0, first).trim().split(/\s+/).map(Number);

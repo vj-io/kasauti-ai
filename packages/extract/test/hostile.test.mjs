@@ -170,10 +170,11 @@ test("input made to be slow is read or refused in seconds", async () => {
   const tiny = `stream\n${deflateSync("x").toString("latin1")}\nendstream\n`;
   await any("objects.pdf", page("6 0 R", Buffer.from(`<<>>${tiny.repeat(n / tiny.length)}`, "latin1")));
   await any("contents.pdf", page(`[${"5 0 R ".repeat(10_000)}]`, `[${"6 0 R ".repeat(10_000)}]`));
-  // 500 pages that share one long object, as their resources and as their list of content.
-  for (const [key, shared] of [["Resources", `<</XObject<<${"/A 9 0 R".repeat(60_000)}>>>>`], ["Contents", `[${"1 1 1 ".repeat(80_000)}]`]]) {
-    await any(`${key}.pdf`, pdfObjects(["<</Type/Catalog/Pages 2 0 R>>", `<</Type/Pages/Count 500/Kids[${Array.from({ length: 500 }, (_, i) => `${4 + i} 0 R`).join(" ")}]>>`, shared,
-      ...Array(500).fill(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/${key} 3 0 R>>`)]));
+  // 500 pages that share one long object, as their resources and the drawings named there, and as their list of content.
+  const each = (count, f) => Array.from({ length: count }, (_, i) => f(i)).join(" "), draw = each(200, (i) => `/A${i} Do`);
+  for (const [name, keys, shared] of [["resources", "/Resources 3 0 R/Contents 504 0 R", `<</XObject<<${each(40_000, (i) => `/A${i} 3 0 R`)}>>>>`], ["list", "/Contents 3 0 R", `[${"1 1 1 ".repeat(80_000)}]`]]) {
+    await any(`${name}.pdf`, pdfObjects(["<</Type/Catalog/Pages 2 0 R>>", `<</Type/Pages/Count 500/Kids[${each(500, (i) => `${4 + i} 0 R`)}]>>`, shared,
+      ...Array(500).fill(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]${keys}>>`), `<</Length ${draw.length}>>stream\n${draw}\nendstream`]));
   }
   await refused("lines.txt", Buffer.from("a\n".repeat(200_001)), /more than 200,000 segments/);
   let email = "Content-Type: text/plain\n\nx";
@@ -213,6 +214,12 @@ test("pdf: a small file that draws the same content again and again, or very muc
   // Two versions of object 6, one right after the other. The later one counts.
   const versions = [packed("", "q Q"), Buffer.from("\nendobj\n6 0 obj\n"), packed("", "%".repeat(10 * MB))];
   await refused("versions.pdf", paged(11, "", { contents: "6 0 R", more: [Buffer.concat(versions)] }), /draws more than 100 MB of page content/);
+  const replaced = [packed("", "q Q"), Buffer.from("\nendobj\n7 0 obj\n"), packed("", "%".repeat(10 * MB))]; // an old version of object 7
+  assert.equal((await extractBytes("replaced.pdf", paged(11, "", { contents: "7 0 R", more: [Buffer.concat(replaced), packed("", show("Later"))] }))).segments.join(), "Later,".repeat(11).slice(0, -1));
+  // The word "stream" in the dictionary, and a second small stream after the real one, do not hide what is drawn.
+  const big = `${show("Shared")}\n%${"x".repeat(10 * MB)}`;
+  await refused("word.pdf", paged(11, "", { contents: "6 0 R", more: [packed("/K(stream)", big)] }), /draws more than 100 MB of page content/);
+  await refused("second.pdf", paged(11, "", { contents: "6 0 R", more: [Buffer.concat([packed("", big), Buffer.from("\nstream\nq Q\nendstream")])] }), /draws more than 100 MB of page content/);
   // The page object inside an object stream, as most programs write it. The plain one with its number is older.
   const inner = "<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents[5 0 R 5 0 R]>>";
   await refused("packed.pdf", shared(6, "5 0 R", [packed(`/Type/ObjStm/N 2/First 8`, `4 0 9 ${inner.length} ${inner}<<>>`)]), /draws more than 100 MB of page content/);
