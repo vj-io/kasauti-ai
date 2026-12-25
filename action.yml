@@ -1,0 +1,50 @@
+name: Kasauti gate
+description: Fail a job when an agent's blackboard holds facts its source documents do not support. No model calls.
+
+inputs:
+  board:
+    description: Blackboard snapshot or .blackboard/<id>/state.json.
+    required: true
+  sources:
+    description: Folder of source files. Required for swarm snapshots.
+    required: false
+  max-ungrounded:
+    description: Most unsupported observations allowed.
+    required: false
+    default: "0"
+  max-tainted:
+    description: Most tainted conclusions allowed.
+    required: false
+    default: "0"
+  report:
+    description: Folder for certificate.md and report.html.
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - name: Build Kasauti
+      shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        npm ci --ignore-scripts --no-fund --no-audit
+        npm run build
+    - name: Run the gate
+      shell: bash
+      # Inputs arrive as environment variables. Pasting them into the script would let an input run commands.
+      env:
+        KASAUTI_BOARD: ${{ inputs.board }}
+        KASAUTI_SOURCES: ${{ inputs.sources }}
+        KASAUTI_MAX_UNGROUNDED: ${{ inputs.max-ungrounded }}
+        KASAUTI_MAX_TAINTED: ${{ inputs.max-tainted }}
+        KASAUTI_REPORT: ${{ inputs.report }}
+      run: |
+        args=(gate "--max-ungrounded=$KASAUTI_MAX_UNGROUNDED" "--max-tainted=$KASAUTI_MAX_TAINTED")
+        if [ -n "$KASAUTI_SOURCES" ]; then args+=("--sources=$KASAUTI_SOURCES"); fi
+        if [ -n "$KASAUTI_REPORT" ]; then args+=("--report=$KASAUTI_REPORT"); fi
+        code=0
+        output=$(node "$GITHUB_ACTION_PATH/packages/cli/dist/index.js" "${args[@]}" -- "$KASAUTI_BOARD" 2>&1) || code=$?
+        printf '%s\n' "$output"
+        # Indented, so that nothing in the output is read as Markdown.
+        { printf '### Kasauti gate\n\n'; printf '%s\n' "$output" | sed 's/^/    /'; } >> "$GITHUB_STEP_SUMMARY"
+        exit "$code"
