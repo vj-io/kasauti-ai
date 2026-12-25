@@ -1,4 +1,5 @@
 // Spreadsheets. Port of xlsx_text() in reference/extract.py, which prints openpyxl's computed values with str().
+import { numberFormat } from "./format.js";
 import { textLimit, type Reading } from "./text.js";
 import { openZip } from "./zip.js";
 import { decodeEntities, parseXml, readXml, relationships } from "./xml.js";
@@ -49,10 +50,11 @@ const BUILTIN_DATES = new Set([14, 15, 16, 17, 18, 19, 20, 21, 22, 45, 46, 47]);
 const isDate = (format: string) => /(?<![_\\])[dmhys]/i.test(format.split(";")[0]!.replace(/"[^"]*"|\[(?!hh?\]|mm?\]|ss?\])[^\]]*\]/g, ""));
 const isDuration = (format: string) => /\[(?:hh?|mm?|ss?)\]/i.test(format.split(";")[0]!);
 
-type Style = "date" | "duration" | undefined;
+/** How to print a number: as a date, or with what the cell shows beside it. */
+type Style = "date" | "duration" | ((n: number) => string | undefined);
 
 function readStyles(xml: string): Style[] {
-  const custom = new Map<string, string>(), out: Style[] = [];
+  const custom = new Map<string, string>(), known = new Map<string, Style>(), out: Style[] = [];
   let inXfs = false;
   parseXml(xml, {
     open(name, attr) {
@@ -60,8 +62,9 @@ function readStyles(xml: string): Style[] {
       else if (name === "x:cellXfs") inXfs = true;
       else if (name === "x:xf" && inXfs) {
         const id = attr("numFmtId") ?? "0", format = custom.get(id);
-        const date = format === undefined ? BUILTIN_DATES.has(Number(id)) : isDate(format);
-        out.push(!date ? undefined : (format === undefined ? id === "46" : isDuration(format)) ? "duration" : "date");
+        const date = () => (format === undefined ? BUILTIN_DATES.has(Number(id)) : isDate(format));
+        if (!known.has(id)) known.set(id, !date() ? numberFormat(id, format) : (format === undefined ? id === "46" : isDuration(format)) ? "duration" : "date");
+        out.push(known.get(id)!);
       }
     },
     close(name) { if (name === "x:cellXfs") inXfs = false; },
@@ -219,9 +222,13 @@ export async function readXlsx(data: Uint8Array): Promise<Reading> {
     if (type !== "n") return value; // "str" is text from a formula, "e" is an error such as #DIV/0!
     const n = Number(value);
     if (!Number.isFinite(n)) throw damaged(`A number cell holds "${value.slice(0, 20)}".`);
-    if (styles[style]) return pythonDate(n, date1904, styles[style] === "duration");
+    const format = styles[style];
+    if (typeof format === "string") return pythonDate(n, date1904, format === "duration");
     // Whole numbers keep their digits: they may be longer than a double can hold.
-    return /[.eE]/.test(value) ? pythonFloat(n) : value.trim().replace(/^\+/, "").replace(/^(-?)0+(?=\d)/, "$1");
+    const stored = /[.eE]/.test(value) ? pythonFloat(n) : value.trim().replace(/^\+/, "").replace(/^(-?)0+(?=\d)/, "$1");
+    // The reference has only the stored value. People read, and answers quote, what the cell shows: "0.185 (18.5%)".
+    const shown = format?.(n);
+    return shown === undefined ? stored : /^\(.*\)$/s.test(shown) ? `${stored} ${shown}` : `${stored} (${shown})`;
   };
 
   const lines: string[] = [], unread: string[] = [];
