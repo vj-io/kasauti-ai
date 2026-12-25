@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Machine check of every unsupported observation against the raw source files (not a sample, not a human label).
 Usage: python3 -B bench/track_a_hygiene/precision.py <LAB tasks dir>"""
-import collections, csv, email, html, io, os, re, sys, zipfile
+import collections, csv, email, functools, html, io, os, re, sys, zipfile
 from email import policy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import EXAMPLES, RESULTS, kasauti, load, write, table, rate, section_is_toc_line
@@ -103,6 +103,9 @@ def strong_values(entry, flags, cited):
             out.append((f'document {cited}', {cited}))
     return out
 
+lower = functools.lru_cache(maxsize=None)(str.lower)
+
+@functools.lru_cache(maxsize=None)
 def pattern(v):
     """Case-insensitive match that does not start or end inside a longer number or word."""
     head = r'(?<!\d)(?<!\d[.,])' if v[0].isdigit() else r'(?<![A-Za-z])'
@@ -113,11 +116,12 @@ def pattern(v):
 
 def search(variants, docs_raw, only=None):
     """{'file/part': count} of boundary-checked hits for any variant."""
-    pats, hits = [pattern(v) for v in sorted(variants)], {}
+    # a plain substring test first: the boundary patterns are slow to run over every part
+    pats, hits = [(v.split()[0].lower(), pattern(v)) for v in sorted(variants)], {}
     for fn, parts in sorted(docs_raw.items()):
         if only and fn != only: continue
         for name, text in parts:
-            n = sum(len(p.findall(text)) for p in pats)
+            n = sum(len(p.findall(text)) for first, p in pats if first in lower(text))
             if n: hits[f'{fn}/{name}'] = n
     return hits
 

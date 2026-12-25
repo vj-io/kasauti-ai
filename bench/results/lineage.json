@@ -1,0 +1,1836 @@
+{
+ "boards": {
+  "credit-agreement": {
+   "append_only_violations": [],
+   "snapshots": [
+    [
+     "0_seed",
+     7
+    ],
+    [
+     "1_pre_1",
+     2110
+    ],
+    [
+     "1_post_1",
+     2127
+    ],
+    [
+     "2_pre_2",
+     2127
+    ],
+    [
+     "2_post_2",
+     2140
+    ],
+    [
+     "3_pre_3",
+     2140
+    ],
+    [
+     "3_post_3",
+     2163
+    ],
+    [
+     "4_pre_4",
+     2163
+    ],
+    [
+     "4_post_4",
+     2186
+    ],
+    [
+     "5_pre_5",
+     2186
+    ],
+    [
+     "5_post_5",
+     2203
+    ],
+    [
+     "6_pre_6",
+     2203
+    ],
+    [
+     "6_post_6",
+     2234
+    ],
+    [
+     "7_pre_7",
+     2234
+    ],
+    [
+     "7_post_7",
+     2261
+    ],
+    [
+     "8_pre_8",
+     2261
+    ],
+    [
+     "8_post_8",
+     2277
+    ],
+    [
+     "9_pre_9",
+     2277
+    ],
+    [
+     "9_post_9",
+     2295
+    ],
+    [
+     "10_pre_10",
+     2295
+    ],
+    [
+     "10_post_10",
+     2310
+    ],
+    [
+     "11_pre_11",
+     2310
+    ],
+    [
+     "11_post_11",
+     2327
+    ],
+    [
+     "12_pre_12",
+     2327
+    ],
+    [
+     "12_post_12",
+     2342
+    ],
+    [
+     "12_post_analysis",
+     2362
+    ],
+    [
+     "12_supervisor_approved_0",
+     2362
+    ],
+    [
+     "12_post_obligations",
+     2400
+    ],
+    [
+     "12_post_state_conversion",
+     2400
+    ],
+    [
+     "12_final",
+     2400
+    ]
+   ],
+   "unsupported": [
+    {
+     "conclusions_by_tool": [
+      {
+       "first_snapshot": "12_post_analysis",
+       "id": "e863",
+       "index": 2351,
+       "type": "analysis"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e804",
+       "index": 2363,
+       "type": "calculation"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e823",
+       "index": 2398,
+       "type": "analysis"
+      }
+     ],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e256",
+     "index": 108,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [
+      {
+       "first_snapshot": "12_post_analysis",
+       "id": "e863",
+       "index": 2351,
+       "type": "analysis"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e804",
+       "index": 2363,
+       "type": "calculation"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e823",
+       "index": 2398,
+       "type": "analysis"
+      }
+     ],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e257",
+     "index": 109,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [
+      {
+       "first_snapshot": "12_post_analysis",
+       "id": "e865",
+       "index": 2353,
+       "type": "analysis"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e806",
+       "index": 2365,
+       "type": "calculation"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e823",
+       "index": 2398,
+       "type": "analysis"
+      }
+     ],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e260",
+     "index": 112,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [
+      {
+       "first_snapshot": "12_post_analysis",
+       "id": "e865",
+       "index": 2353,
+       "type": "analysis"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e806",
+       "index": 2365,
+       "type": "calculation"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e823",
+       "index": 2398,
+       "type": "analysis"
+      }
+     ],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e1040",
+     "index": 383,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e556",
+     "index": 414,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e557",
+     "index": 415,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e558",
+     "index": 416,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e559",
+     "index": 417,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e560",
+     "index": 418,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e561",
+     "index": 419,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e562",
+     "index": 420,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e563",
+     "index": 421,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e564",
+     "index": 422,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 0.98,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e565",
+     "index": 423,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e567",
+     "index": 425,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e568",
+     "index": 426,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e569",
+     "index": 427,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e570",
+     "index": 428,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e571",
+     "index": 429,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e572",
+     "index": 430,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e573",
+     "index": 431,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e574",
+     "index": 432,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e575",
+     "index": 433,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e576",
+     "index": 434,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e577",
+     "index": 435,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e578",
+     "index": 436,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e579",
+     "index": 437,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e580",
+     "index": 438,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e581",
+     "index": 439,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e582",
+     "index": 440,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e583",
+     "index": 441,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e584",
+     "index": 442,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e585",
+     "index": 443,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e586",
+     "index": 444,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e587",
+     "index": 445,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e588",
+     "index": 446,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e589",
+     "index": 447,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e590",
+     "index": 448,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e591",
+     "index": 449,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e592",
+     "index": 450,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e593",
+     "index": 451,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e594",
+     "index": 452,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e595",
+     "index": 453,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e596",
+     "index": 454,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e597",
+     "index": 455,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e598",
+     "index": 456,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e599",
+     "index": 457,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e600",
+     "index": 458,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e601",
+     "index": 459,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e602",
+     "index": 460,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e603",
+     "index": 461,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e784",
+     "index": 1269,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e816",
+       "index": 2391,
+       "type": "gap"
+      }
+     ],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e786",
+     "index": 1271,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e789",
+     "index": 1274,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [
+      {
+       "first_snapshot": "12_post_analysis",
+       "id": "e865",
+       "index": 2353,
+       "type": "analysis"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e806",
+       "index": 2365,
+       "type": "calculation"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e823",
+       "index": 2398,
+       "type": "analysis"
+      }
+     ],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e790",
+     "index": 1275,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e792",
+     "index": 1277,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e793",
+     "index": 1278,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e794",
+     "index": 1279,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [
+      {
+       "first_snapshot": "12_post_analysis",
+       "id": "e863",
+       "index": 2351,
+       "type": "analysis"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e804",
+       "index": 2363,
+       "type": "calculation"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e823",
+       "index": 2398,
+       "type": "analysis"
+      }
+     ],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e795",
+     "index": 1280,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e796",
+     "index": 1281,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e797",
+     "index": 1282,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e798",
+     "index": 1283,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e799",
+     "index": 1284,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e800",
+     "index": 1285,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e801",
+     "index": 1286,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e802",
+     "index": 1287,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e803",
+     "index": 1288,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e615",
+     "index": 1290,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e616",
+     "index": 1291,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e618",
+     "index": 1293,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e619",
+     "index": 1294,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e620",
+     "index": 1295,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e621",
+     "index": 1296,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e622",
+     "index": 1297,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e623",
+     "index": 1298,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_pre_1",
+     "id": "e624",
+     "index": 1299,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 29,
+     "snapshots_since_first": 29
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 0.98,
+     "corrections": [],
+     "first_snapshot": "1_post_1",
+     "id": "e28",
+     "index": 2114,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 28,
+     "snapshots_since_first": 28
+    }
+   ]
+  },
+  "merger-remedies": {
+   "append_only_violations": [],
+   "snapshots": [
+    [
+     "0_seed",
+     8
+    ],
+    [
+     "1_pre_1",
+     289
+    ],
+    [
+     "1_post_1",
+     333
+    ],
+    [
+     "2_pre_2",
+     333
+    ],
+    [
+     "2_post_2",
+     349
+    ],
+    [
+     "3_pre_3",
+     349
+    ],
+    [
+     "3_post_3",
+     367
+    ],
+    [
+     "4_pre_4",
+     367
+    ],
+    [
+     "4_post_4",
+     391
+    ],
+    [
+     "5_pre_5",
+     391
+    ],
+    [
+     "5_post_5",
+     419
+    ],
+    [
+     "6_pre_6",
+     419
+    ],
+    [
+     "6_post_6",
+     438
+    ],
+    [
+     "7_pre_7",
+     438
+    ],
+    [
+     "7_post_7",
+     456
+    ],
+    [
+     "8_pre_8",
+     456
+    ],
+    [
+     "8_post_8",
+     472
+    ],
+    [
+     "9_pre_9",
+     472
+    ],
+    [
+     "9_post_9",
+     488
+    ],
+    [
+     "10_pre_10",
+     488
+    ],
+    [
+     "10_post_10",
+     509
+    ],
+    [
+     "11_pre_11",
+     509
+    ],
+    [
+     "11_post_11",
+     527
+    ],
+    [
+     "12_pre_12",
+     527
+    ],
+    [
+     "12_post_12",
+     549
+    ],
+    [
+     "12_post_analysis",
+     565
+    ],
+    [
+     "12_supervisor_approved_0",
+     565
+    ],
+    [
+     "12_post_obligations",
+     582
+    ],
+    [
+     "12_post_state_conversion",
+     582
+    ],
+    [
+     "12_final",
+     582
+    ]
+   ],
+   "unsupported": []
+  },
+  "safe-agreement": {
+   "append_only_violations": [],
+   "snapshots": [
+    [
+     "0_seed",
+     7
+    ],
+    [
+     "1_pre_1",
+     135
+    ],
+    [
+     "1_post_1",
+     165
+    ],
+    [
+     "2_pre_2",
+     165
+    ],
+    [
+     "2_post_2",
+     179
+    ],
+    [
+     "3_pre_3",
+     179
+    ],
+    [
+     "3_post_3",
+     189
+    ],
+    [
+     "4_pre_4",
+     189
+    ],
+    [
+     "4_post_4",
+     205
+    ],
+    [
+     "5_pre_5",
+     205
+    ],
+    [
+     "5_post_5",
+     220
+    ],
+    [
+     "6_pre_6",
+     220
+    ],
+    [
+     "6_post_6",
+     237
+    ],
+    [
+     "7_pre_7",
+     237
+    ],
+    [
+     "7_post_7",
+     253
+    ],
+    [
+     "8_pre_8",
+     253
+    ],
+    [
+     "8_post_8",
+     270
+    ],
+    [
+     "9_pre_9",
+     270
+    ],
+    [
+     "9_post_9",
+     289
+    ],
+    [
+     "10_pre_10",
+     289
+    ],
+    [
+     "10_post_10",
+     309
+    ],
+    [
+     "11_pre_11",
+     309
+    ],
+    [
+     "11_post_11",
+     325
+    ],
+    [
+     "12_pre_12",
+     325
+    ],
+    [
+     "12_post_12",
+     342
+    ],
+    [
+     "12_post_analysis",
+     355
+    ],
+    [
+     "12_supervisor_approved_0",
+     355
+    ],
+    [
+     "12_post_obligations",
+     390
+    ],
+    [
+     "12_post_state_conversion",
+     390
+    ],
+    [
+     "12_final",
+     390
+    ]
+   ],
+   "unsupported": []
+  },
+  "sanctions": {
+   "append_only_violations": [],
+   "snapshots": [
+    [
+     "0_seed",
+     8
+    ],
+    [
+     "1_pre_1",
+     233
+    ],
+    [
+     "1_post_1",
+     274
+    ],
+    [
+     "2_pre_2",
+     274
+    ],
+    [
+     "2_post_2",
+     302
+    ],
+    [
+     "3_pre_3",
+     302
+    ],
+    [
+     "3_post_3",
+     327
+    ],
+    [
+     "4_pre_4",
+     327
+    ],
+    [
+     "4_post_4",
+     344
+    ],
+    [
+     "5_pre_5",
+     344
+    ],
+    [
+     "5_post_5",
+     361
+    ],
+    [
+     "6_pre_6",
+     361
+    ],
+    [
+     "6_post_6",
+     374
+    ],
+    [
+     "7_pre_7",
+     374
+    ],
+    [
+     "7_post_7",
+     397
+    ],
+    [
+     "8_pre_8",
+     397
+    ],
+    [
+     "8_post_8",
+     404
+    ],
+    [
+     "9_pre_9",
+     404
+    ],
+    [
+     "9_post_9",
+     424
+    ],
+    [
+     "10_pre_10",
+     424
+    ],
+    [
+     "10_post_10",
+     449
+    ],
+    [
+     "11_pre_11",
+     449
+    ],
+    [
+     "11_post_11",
+     468
+    ],
+    [
+     "12_pre_12",
+     468
+    ],
+    [
+     "12_post_12",
+     482
+    ],
+    [
+     "12_post_analysis",
+     502
+    ],
+    [
+     "12_supervisor_approved_0",
+     502
+    ],
+    [
+     "12_post_obligations",
+     520
+    ],
+    [
+     "12_post_state_conversion",
+     520
+    ],
+    [
+     "12_final",
+     520
+    ]
+   ],
+   "unsupported": [
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 1.0,
+     "confidence_last": 1.0,
+     "corrections": [],
+     "first_snapshot": "1_post_1",
+     "id": "e233",
+     "index": 269,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [
+      {
+       "first_snapshot": "3_post_3",
+       "id": "e66",
+       "index": 325,
+       "type": "gap"
+      },
+      {
+       "first_snapshot": "12_post_analysis",
+       "id": "e124",
+       "index": 491,
+       "type": "analysis"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e2786",
+       "index": 508,
+       "type": "analysis"
+      }
+     ],
+     "snapshots_present": 28,
+     "snapshots_since_first": 28
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 0.95,
+     "confidence_last": 0.95,
+     "corrections": [],
+     "first_snapshot": "1_post_1",
+     "id": "e234",
+     "index": 270,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [
+      {
+       "first_snapshot": "3_post_3",
+       "id": "e66",
+       "index": 325,
+       "type": "gap"
+      },
+      {
+       "first_snapshot": "12_post_analysis",
+       "id": "e124",
+       "index": 491,
+       "type": "analysis"
+      },
+      {
+       "first_snapshot": "12_post_obligations",
+       "id": "e2786",
+       "index": 508,
+       "type": "analysis"
+      }
+     ],
+     "snapshots_present": 28,
+     "snapshots_since_first": 28
+    },
+    {
+     "conclusions_by_tool": [],
+     "confidence_first": 0.9,
+     "confidence_last": 0.9,
+     "corrections": [],
+     "first_snapshot": "1_post_1",
+     "id": "e237",
+     "index": 273,
+     "later_entries_with_negation_wording": [],
+     "later_non_observations_mentioning_a_flagged_value": [],
+     "snapshots_present": 28,
+     "snapshots_since_first": 28
+    }
+   ]
+  },
+  "ucc-liens": {
+   "append_only_violations": [],
+   "snapshots": [
+    [
+     "0_seed",
+     8
+    ],
+    [
+     "1_pre_1",
+     193
+    ],
+    [
+     "1_post_1",
+     235
+    ],
+    [
+     "2_pre_2",
+     235
+    ],
+    [
+     "2_post_2",
+     262
+    ],
+    [
+     "3_pre_3",
+     262
+    ],
+    [
+     "3_post_3",
+     282
+    ],
+    [
+     "4_pre_4",
+     282
+    ],
+    [
+     "4_post_4",
+     307
+    ],
+    [
+     "5_pre_5",
+     307
+    ],
+    [
+     "5_post_5",
+     333
+    ],
+    [
+     "6_pre_6",
+     333
+    ],
+    [
+     "6_post_6",
+     356
+    ],
+    [
+     "7_pre_7",
+     356
+    ],
+    [
+     "7_post_7",
+     377
+    ],
+    [
+     "8_pre_8",
+     377
+    ],
+    [
+     "8_post_8",
+     398
+    ],
+    [
+     "9_pre_9",
+     398
+    ],
+    [
+     "9_post_9",
+     419
+    ],
+    [
+     "10_pre_10",
+     419
+    ],
+    [
+     "10_post_10",
+     443
+    ],
+    [
+     "11_pre_11",
+     443
+    ],
+    [
+     "11_post_11",
+     462
+    ],
+    [
+     "12_pre_12",
+     462
+    ],
+    [
+     "12_post_12",
+     481
+    ],
+    [
+     "12_post_analysis",
+     496
+    ],
+    [
+     "12_supervisor_approved_0",
+     496
+    ],
+    [
+     "12_post_obligations",
+     538
+    ],
+    [
+     "12_post_state_conversion",
+     538
+    ],
+    [
+     "12_final",
+     538
+    ]
+   ],
+   "unsupported": []
+  }
+ },
+ "upstream_commit": "df4904836f9132288ecc110192798d59ab00f943"
+}
