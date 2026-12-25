@@ -22,7 +22,7 @@ export const badge = (v: Verdict): El => h("span", { class: `badge ${verdictClas
 const TAG: Partial<Record<Mark, string>> = { missing: "in no source", elsewhere: "in another document", unseen: "in no source" };
 const marked = (spans: Span[]): Children => spans.map((s) => {
   const tag = s.mark && TAG[s.mark];
-  return !s.mark ? s.text : [h("mark", { class: `m-${s.mark}` }, s.text), tag ? h("span", { class: "tag" }, ` ${tag}`) : null];
+  return !s.mark ? s.text : [h("mark", { class: `m-${s.mark}` }, s.text), tag ? [" ", h("span", { class: "tag" }, tag)] : null];
 });
 
 const LIST_LIMIT = 2000; // characters of one claim in a list. The entry itself shows all of it.
@@ -199,7 +199,7 @@ export function entriesView(ctx: Context): El {
 export function entryRow(ctx: Context, index: number, position: number, total: number): El {
   const e = ctx.board.entries[index]!, r = ctx.result.entries[index]!;
   return h("li", { "aria-posinset": position + 1, "aria-setsize": total },
-    h("a", { href: `#entry-${index}` }, h("span", { class: "line" }, badge(r.verdict), " ", name(e.id, index), " ", h("span", { class: "soft" }, e.type)), h("span", { class: "claim", dir: "auto" }, clip(e.content, 300))));
+    h("a", { href: `#entry-${index}` }, h("span", { class: "line" }, badge(r.verdict), " ", name(e.id, index), " ", h("span", { class: "soft" }, e.type, r.heading_only && ", filed under a contents line without text", r.inactive && ", no longer active")), h("span", { class: "claim", dir: "auto" }, clip(e.content, 300))));
 }
 
 /* ---------- One entry ---------- */

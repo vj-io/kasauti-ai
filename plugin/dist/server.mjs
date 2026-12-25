@@ -1,9 +1,29 @@
 import { createRequire as __cr } from "node:module"; const require = __cr(import.meta.url);
 import {
+  Fail,
+  HEADING_ONLY_NOTE,
+  LIMITS,
+  VERDICTS,
+  VERSION,
+  assay,
+  check,
+  checkAnswer,
+  explainFlags,
+  gate,
+  projectDir,
+  readBoard,
+  readSidecar,
+  resolveSources,
+  safeContext,
+  sha256,
+  toSidecar,
+  writeAtomic
+} from "./chunks/chunk-NWN3NCLO.mjs";
+import {
   __commonJS,
   __export,
   __toESM
-} from "./chunk.mjs";
+} from "./chunks/chunk-Q43NPL74.mjs";
 
 // node_modules/ajv/dist/compile/codegen/code.js
 var require_code = __commonJS({
@@ -73,7 +93,7 @@ var require_code = __commonJS({
     }
     exports._ = _;
     var plus = new _Code("+");
-    function str2(strs, ...args) {
+    function str(strs, ...args) {
       const expr = [safeStringify(strs[0])];
       let i = 0;
       while (i < args.length) {
@@ -84,7 +104,7 @@ var require_code = __commonJS({
       optimize(expr);
       return new _Code(expr);
     }
-    exports.str = str2;
+    exports.str = str;
     function addCodeArg(code, arg) {
       if (arg instanceof _Code)
         code.push(...arg._items);
@@ -127,7 +147,7 @@ var require_code = __commonJS({
       return;
     }
     function strConcat(c1, c2) {
-      return c2.emptyStr() ? c1 : c1.emptyStr() ? c2 : str2`${c1}${c2}`;
+      return c2.emptyStr() ? c1 : c1.emptyStr() ? c2 : str`${c1}${c2}`;
     }
     exports.strConcat = strConcat;
     function interpolate(x) {
@@ -1089,22 +1109,22 @@ var require_util = __commonJS({
       return (0, codegen_1._)`${topSchemaRef}${schemaPath}${(0, codegen_1.getProperty)(keyword)}`;
     }
     exports.schemaRefOrVal = schemaRefOrVal;
-    function unescapeFragment(str2) {
-      return unescapeJsonPointer(decodeURIComponent(str2));
+    function unescapeFragment(str) {
+      return unescapeJsonPointer(decodeURIComponent(str));
     }
     exports.unescapeFragment = unescapeFragment;
-    function escapeFragment(str2) {
-      return encodeURIComponent(escapeJsonPointer(str2));
+    function escapeFragment(str) {
+      return encodeURIComponent(escapeJsonPointer(str));
     }
     exports.escapeFragment = escapeFragment;
-    function escapeJsonPointer(str2) {
-      if (typeof str2 == "number")
-        return `${str2}`;
-      return str2.replace(/~/g, "~0").replace(/\//g, "~1");
+    function escapeJsonPointer(str) {
+      if (typeof str == "number")
+        return `${str}`;
+      return str.replace(/~/g, "~0").replace(/\//g, "~1");
     }
     exports.escapeJsonPointer = escapeJsonPointer;
-    function unescapeJsonPointer(str2) {
-      return str2.replace(/~1/g, "/").replace(/~0/g, "~");
+    function unescapeJsonPointer(str) {
+      return str.replace(/~1/g, "/").replace(/~0/g, "~");
     }
     exports.unescapeJsonPointer = unescapeJsonPointer;
     function eachItem(xs, f) {
@@ -2020,11 +2040,11 @@ var require_fast_deep_equal = __commonJS({
       if (a === b) return true;
       if (a && b && typeof a == "object" && typeof b == "object") {
         if (a.constructor !== b.constructor) return false;
-        var length2, i, keys;
+        var length, i, keys;
         if (Array.isArray(a)) {
-          length2 = a.length;
-          if (length2 != b.length) return false;
-          for (i = length2; i-- !== 0; )
+          length = a.length;
+          if (length != b.length) return false;
+          for (i = length; i-- !== 0; )
             if (!equal(a[i], b[i])) return false;
           return true;
         }
@@ -2032,11 +2052,11 @@ var require_fast_deep_equal = __commonJS({
         if (a.valueOf !== Object.prototype.valueOf) return a.valueOf() === b.valueOf();
         if (a.toString !== Object.prototype.toString) return a.toString() === b.toString();
         keys = Object.keys(a);
-        length2 = keys.length;
-        if (length2 !== Object.keys(b).length) return false;
-        for (i = length2; i-- !== 0; )
+        length = keys.length;
+        if (length !== Object.keys(b).length) return false;
+        for (i = length; i-- !== 0; )
           if (!Object.prototype.hasOwnProperty.call(b, keys[i])) return false;
-        for (i = length2; i-- !== 0; ) {
+        for (i = length; i-- !== 0; ) {
           var key = keys[i];
           if (!equal(a[key], b[key])) return false;
         }
@@ -2129,8 +2149,8 @@ var require_json_schema_traverse = __commonJS({
         post(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
       }
     }
-    function escapeJsonPtr(str2) {
-      return str2.replace(/~/g, "~0").replace(/\//g, "~1");
+    function escapeJsonPtr(str) {
+      return str.replace(/~/g, "~0").replace(/\//g, "~1");
     }
   }
 });
@@ -2270,11 +2290,11 @@ var require_resolve = __commonJS({
           }
           return ref;
         }
-        function addAnchor(anchor3) {
-          if (typeof anchor3 == "string") {
-            if (!ANCHOR.test(anchor3))
-              throw new Error(`invalid anchor "${anchor3}"`);
-            addRef.call(this, `#${anchor3}`);
+        function addAnchor(anchor2) {
+          if (typeof anchor2 == "string") {
+            if (!ANCHOR.test(anchor2))
+              throw new Error(`invalid anchor "${anchor2}"`);
+            addRef.call(this, `#${anchor2}`);
           }
         }
       });
@@ -2783,8 +2803,8 @@ var require_validate = __commonJS({
           return data;
       }
       let expr = data;
-      const segments2 = jsonPointer.split("/");
-      for (const segment of segments2) {
+      const segments = jsonPointer.split("/");
+      for (const segment of segments) {
         if (segment) {
           data = (0, codegen_1._)`${data}${(0, codegen_1.getProperty)((0, util_1.unescapeJsonPointer)(segment))}`;
           expr = (0, codegen_1._)`${expr} && ${data}`;
@@ -2869,9 +2889,9 @@ var require_compile = __commonJS({
       if (_sch)
         return _sch;
       const rootId = (0, resolve_1.getFullPath)(this.opts.uriResolver, sch.root.baseId);
-      const { es5, lines: lines2 } = this.opts.code;
+      const { es5, lines } = this.opts.code;
       const { ownProperties } = this.opts;
-      const gen = new codegen_1.CodeGen(this.scope, { es5, lines: lines2, ownProperties });
+      const gen = new codegen_1.CodeGen(this.scope, { es5, lines, ownProperties });
       let _ValidationError;
       if (sch.$async) {
         _ValidationError = gen.scopeValue("Error", {
@@ -2956,7 +2976,7 @@ var require_compile = __commonJS({
       const schOrFunc = root.refs[ref];
       if (schOrFunc)
         return schOrFunc;
-      let _sch = resolve2.call(this, root, ref);
+      let _sch = resolve.call(this, root, ref);
       if (_sch === void 0) {
         const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
         const { schemaId } = this.opts;
@@ -2983,7 +3003,7 @@ var require_compile = __commonJS({
     function sameSchemaEnv(s1, s2) {
       return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
     }
-    function resolve2(root, ref) {
+    function resolve(root, ref) {
       let sch;
       while (typeof (sch = this.refs[ref]) == "string")
         ref = sch;
@@ -3227,10 +3247,10 @@ var require_utils = __commonJS({
         isIPV6: true
       };
     }
-    function findToken(str2, token) {
+    function findToken(str, token) {
       let ind = 0;
-      for (let i = 0; i < str2.length; i++) {
-        if (str2[i] === token) ind++;
+      for (let i = 0; i < str.length; i++) {
+        if (str[i] === token) ind++;
       }
       return ind;
     }
@@ -3313,12 +3333,12 @@ var require_utils = __commonJS({
       if (path === "" || path[0] === "/") {
         return removeDotSegments(path);
       }
-      const segments2 = path.split("/");
-      const last = segments2.length - 1;
+      const segments = path.split("/");
+      const last = segments.length - 1;
       const output2 = [];
       let trailingDirectory = false;
       for (let i = 0; i <= last; i++) {
-        const segment = segments2[i];
+        const segment = segments[i];
         if (segment === "." || segment === "..") {
           if (segment === "..") {
             if (output2.length !== 0 && output2[output2.length - 1] !== "..") {
@@ -3847,7 +3867,7 @@ var require_fast_uri = __commonJS({
       }
       return uri;
     }
-    function resolve2(baseURI, relativeURI, options) {
+    function resolve(baseURI, relativeURI, options) {
       const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
       const {
         parsed: baseParsed,
@@ -3883,50 +3903,50 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative3, options, skipNormalization) {
+    function resolveComponent(base, relative, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
         base = parse3(serialize(base, options), options);
-        relative3 = parse3(serialize(relative3, options), options);
+        relative = parse3(serialize(relative, options), options);
       }
       options = options || {};
-      if (!options.tolerant && relative3.scheme) {
-        target.scheme = relative3.scheme;
-        target.userinfo = relative3.userinfo;
-        target.host = relative3.host;
-        target.port = relative3.port;
-        target.path = removeDotSegments(relative3.path || "");
-        target.query = relative3.query;
+      if (!options.tolerant && relative.scheme) {
+        target.scheme = relative.scheme;
+        target.userinfo = relative.userinfo;
+        target.host = relative.host;
+        target.port = relative.port;
+        target.path = removeDotSegments(relative.path || "");
+        target.query = relative.query;
       } else {
-        if (relative3.userinfo !== void 0 || relative3.host !== void 0 || relative3.port !== void 0) {
-          target.userinfo = relative3.userinfo;
-          target.host = relative3.host;
-          target.port = relative3.port;
-          target.path = removeDotSegments(relative3.path || "");
-          target.query = relative3.query;
+        if (relative.userinfo !== void 0 || relative.host !== void 0 || relative.port !== void 0) {
+          target.userinfo = relative.userinfo;
+          target.host = relative.host;
+          target.port = relative.port;
+          target.path = removeDotSegments(relative.path || "");
+          target.query = relative.query;
         } else {
-          if (!relative3.path) {
+          if (!relative.path) {
             target.path = base.path;
-            if (relative3.query !== void 0) {
-              target.query = relative3.query;
+            if (relative.query !== void 0) {
+              target.query = relative.query;
             } else {
               target.query = base.query;
             }
           } else {
-            if (relative3.path[0] === "/") {
-              target.path = removeDotSegments(relative3.path);
+            if (relative.path[0] === "/") {
+              target.path = removeDotSegments(relative.path);
             } else {
               const baseHasAuthority = base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0;
               if (baseHasAuthority && !base.path) {
-                target.path = "/" + relative3.path;
+                target.path = "/" + relative.path;
               } else if (!base.path) {
-                target.path = relative3.path;
+                target.path = relative.path;
               } else {
-                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative3.path;
+                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative.path;
               }
               target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
             }
-            target.query = relative3.query;
+            target.query = relative.query;
           }
           target.userinfo = base.userinfo;
           target.host = base.host;
@@ -3934,7 +3954,7 @@ var require_fast_uri = __commonJS({
         }
         target.scheme = base.scheme;
       }
-      target.fragment = relative3.fragment;
+      target.fragment = relative.fragment;
       return target;
     }
     function equal(uriA, uriB, options) {
@@ -4238,7 +4258,7 @@ var require_fast_uri = __commonJS({
     var fastUri = {
       SCHEMES,
       normalize,
-      resolve: resolve2,
+      resolve,
       resolveComponent,
       equal,
       serialize,
@@ -4300,7 +4320,7 @@ var require_core = __commonJS({
     var util_1 = require_util();
     var $dataRefSchema = require_data();
     var uri_1 = require_uri();
-    var defaultRegExp = (str2, flags) => new RegExp(str2, flags);
+    var defaultRegExp = (str, flags) => new RegExp(str, flags);
     defaultRegExp.code = "new RegExp";
     var META_IGNORE_OPTIONS = ["removeAdditional", "useDefaults", "coerceTypes"];
     var EXT_SCOPE_NAMES = /* @__PURE__ */ new Set([
@@ -4378,8 +4398,8 @@ var require_core = __commonJS({
         this._loading = {};
         this._cache = /* @__PURE__ */ new Map();
         opts = this.opts = { ...opts, ...requiredOptions(opts) };
-        const { es5, lines: lines2 } = this.opts.code;
-        this.scope = new codegen_2.ValueScope({ scope: {}, prefixes: EXT_SCOPE_NAMES, es5, lines: lines2 });
+        const { es5, lines } = this.opts.code;
+        this.scope = new codegen_2.ValueScope({ scope: {}, prefixes: EXT_SCOPE_NAMES, es5, lines });
         this.logger = getLogger(opts.logger);
         const formatOpt = opts.validateFormats;
         opts.validateFormats = false;
@@ -4659,9 +4679,9 @@ var require_core = __commonJS({
         const rules = this.RULES.all;
         metaSchema = JSON.parse(JSON.stringify(metaSchema));
         for (const jsonPointer of keywordsJsonPointers) {
-          const segments2 = jsonPointer.split("/").slice(1);
+          const segments = jsonPointer.split("/").slice(1);
           let keywords = metaSchema;
-          for (const seg of segments2)
+          for (const seg of segments)
             keywords = keywords[seg];
           for (const key in rules) {
             const rule = rules[key];
@@ -5095,21 +5115,21 @@ var require_ucs2length = __commonJS({
   "node_modules/ajv/dist/runtime/ucs2length.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    function ucs2length(str2) {
-      const len = str2.length;
-      let length2 = 0;
+    function ucs2length(str) {
+      const len = str.length;
+      let length = 0;
       let pos = 0;
       let value;
       while (pos < len) {
-        length2++;
-        value = str2.charCodeAt(pos++);
+        length++;
+        value = str.charCodeAt(pos++);
         if (value >= 55296 && value <= 56319 && pos < len) {
-          value = str2.charCodeAt(pos);
+          value = str.charCodeAt(pos);
           if ((value & 64512) === 56320)
             pos++;
         }
       }
-      return length2;
+      return length;
     }
     exports.default = ucs2length;
     ucs2length.code = 'require("ajv/dist/runtime/ucs2length").default';
@@ -6921,7 +6941,7 @@ var require_formats = __commonJS({
     }
     exports.fullFormats = {
       // date: http://tools.ietf.org/html/rfc3339#section-5.6
-      date: fmtDef(date6, compareDate),
+      date: fmtDef(date5, compareDate),
       // date-time: http://tools.ietf.org/html/rfc3339#section-5.6
       time: fmtDef(getTime(true), compareTime),
       "date-time": fmtDef(getDateTime(true), compareDateTime),
@@ -6986,15 +7006,15 @@ var require_formats = __commonJS({
       return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
     }
     var DATE = /^(\d\d\d\d)-(\d\d)-(\d\d)$/;
-    var DAYS2 = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    function date6(str2) {
-      const matches = DATE.exec(str2);
+    var DAYS = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    function date5(str) {
+      const matches = DATE.exec(str);
       if (!matches)
         return false;
       const year = +matches[1];
       const month = +matches[2];
       const day = +matches[3];
-      return month >= 1 && month <= 12 && day >= 1 && day <= (month === 2 && isLeapYear(year) ? 29 : DAYS2[month]);
+      return month >= 1 && month <= 12 && day >= 1 && day <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
     }
     function compareDate(d1, d2) {
       if (!(d1 && d2))
@@ -7007,8 +7027,8 @@ var require_formats = __commonJS({
     }
     var TIME = /^(\d\d):(\d\d):(\d\d(?:\.\d+)?)(z|([+-])(\d\d)(?::?(\d\d))?)?$/i;
     function getTime(strictTimeZone) {
-      return function time3(str2) {
-        const matches = TIME.exec(str2);
+      return function time3(str) {
+        const matches = TIME.exec(str);
         if (!matches)
           return false;
         const hr = +matches[1];
@@ -7054,9 +7074,9 @@ var require_formats = __commonJS({
     var DATE_TIME_SEPARATOR = /t|\s/i;
     function getDateTime(strictTimeZone) {
       const time3 = getTime(strictTimeZone);
-      return function date_time(str2) {
-        const dateTime = str2.split(DATE_TIME_SEPARATOR);
-        return dateTime.length === 2 && date6(dateTime[0]) && time3(dateTime[1]);
+      return function date_time(str) {
+        const dateTime = str.split(DATE_TIME_SEPARATOR);
+        return dateTime.length === 2 && date5(dateTime[0]) && time3(dateTime[1]);
       };
     }
     function compareDateTime(dt1, dt2) {
@@ -7080,13 +7100,13 @@ var require_formats = __commonJS({
     }
     var NOT_URI_FRAGMENT = /\/|:/;
     var URI = /^(?:[a-z][a-z0-9+\-.]*:)(?:\/?\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:(?:[0-9a-f]{1,4}:){6}|::(?:[0-9a-f]{1,4}:){5}|(?:[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){4}|(?:(?:[0-9a-f]{1,4}:){0,1}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){3}|(?:(?:[0-9a-f]{1,4}:){0,2}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){2}|(?:(?:[0-9a-f]{1,4}:){0,3}[0-9a-f]{1,4})?::[0-9a-f]{1,4}:|(?:(?:[0-9a-f]{1,4}:){0,4}[0-9a-f]{1,4})?::)(?:[0-9a-f]{1,4}:[0-9a-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?))|(?:(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})?::[0-9a-f]{1,4}|(?:(?:[0-9a-f]{1,4}:){0,6}[0-9a-f]{1,4})?::)|[Vv][0-9a-f]+\.[a-z0-9\-._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)|(?:[a-z0-9\-._~!$&'()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)(?:\?(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?(?:#(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?$/i;
-    function uri(str2) {
-      return NOT_URI_FRAGMENT.test(str2) && URI.test(str2);
+    function uri(str) {
+      return NOT_URI_FRAGMENT.test(str) && URI.test(str);
     }
     var BYTE = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/gm;
-    function byte(str2) {
+    function byte(str) {
       BYTE.lastIndex = 0;
-      return BYTE.test(str2);
+      return BYTE.test(str);
     }
     var MIN_INT32 = -(2 ** 31);
     var MAX_INT32 = 2 ** 31 - 1;
@@ -7100,11 +7120,11 @@ var require_formats = __commonJS({
       return true;
     }
     var Z_ANCHOR = /[^\\]\\Z/;
-    function regex(str2) {
-      if (Z_ANCHOR.test(str2))
+    function regex(str) {
+      if (Z_ANCHOR.test(str))
         return false;
       try {
-        new RegExp(str2);
+        new RegExp(str);
         return true;
       } catch (e) {
         return false;
@@ -7201,8 +7221,8 @@ var require_dist = __commonJS({
         return ajv;
       }
       const [formats, exportName] = opts.mode === "fast" ? [formats_1.fastFormats, fastName] : [formats_1.fullFormats, fullName];
-      const list3 = opts.formats || formats_1.formatNames;
-      addFormats(ajv, list3, formats, exportName);
+      const list = opts.formats || formats_1.formatNames;
+      addFormats(ajv, list, formats, exportName);
       if (opts.keywords)
         (0, limit_1.default)(ajv);
       return ajv;
@@ -7214,11 +7234,11 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list3, fs, exportName) {
+    function addFormats(ajv, list, fs, exportName) {
       var _a3;
       var _b;
       (_a3 = (_b = ajv.opts.code).formats) !== null && _a3 !== void 0 ? _a3 : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
-      for (const f of list3)
+      for (const f of list)
         ajv.addFormat(f, fs[f]);
     }
     module.exports = exports = formatsPlugin;
@@ -7228,8 +7248,8 @@ var require_dist = __commonJS({
 });
 
 // packages/mcp/src/index.ts
-import { readFileSync as readFileSync2, statSync as statSync2 } from "node:fs";
-import { join as join3 } from "node:path";
+import { readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 
 // node_modules/zod/v3/helpers/util.js
 var util;
@@ -8117,10 +8137,10 @@ function isValidJWT(jwt2, alg) {
   if (!jwtRegex.test(jwt2))
     return false;
   try {
-    const [header2] = jwt2.split(".");
-    if (!header2)
+    const [header] = jwt2.split(".");
+    if (!header)
       return false;
-    const base643 = header2.replace(/-/g, "+").replace(/_/g, "/").padEnd(header2.length + (4 - header2.length % 4) % 4, "=");
+    const base643 = header.replace(/-/g, "+").replace(/_/g, "/").padEnd(header.length + (4 - header.length % 4) % 4, "=");
     const decoded = JSON.parse(atob(base643));
     if (typeof decoded !== "object" || decoded === null)
       return false;
@@ -11696,16 +11716,16 @@ function promiseAllObject(promisesObj) {
     return resolvedObj;
   });
 }
-function randomString(length2 = 10) {
+function randomString(length = 10) {
   const chars = "abcdefghijklmnopqrstuvwxyz";
-  let str2 = "";
-  for (let i = 0; i < length2; i++) {
-    str2 += chars[Math.floor(Math.random() * chars.length)];
+  let str = "";
+  for (let i = 0; i < length; i++) {
+    str += chars[Math.floor(Math.random() * chars.length)];
   }
-  return str2;
+  return str;
 }
-function esc(str2) {
-  return JSON.stringify(str2);
+function esc(str) {
+  return JSON.stringify(str);
 }
 function slugify(input2) {
   return input2.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s_-]+/g, "-").replace(/^-+|-+$/g, "");
@@ -11819,8 +11839,8 @@ var primitiveTypes = /* @__PURE__ */ new Set([
   "symbol",
   "undefined"
 ]);
-function escapeRegex(str2) {
-  return str2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function clone(inst, def, params) {
   const cl = new inst._zod.constr(def ?? inst._zod.def);
@@ -12086,13 +12106,13 @@ function getSizableOrigin(input2) {
   return "unknown";
 }
 var highSurrogate = /[\uD800-\uDBFF]/;
-function codePointLength(str2) {
-  const units = str2.length;
-  if (!highSurrogate.test(str2))
+function codePointLength(str) {
+  const units = str.length;
+  if (!highSurrogate.test(str))
     return units;
   let count = units;
   for (let i = 0; i < units - 1; i++) {
-    if ((str2.charCodeAt(i) & 64512) === 55296 && (str2.charCodeAt(i + 1) & 64512) === 56320) {
+    if ((str.charCodeAt(i) & 64512) === 55296 && (str.charCodeAt(i + 1) & 64512) === 56320) {
       count--;
       i++;
     }
@@ -12146,16 +12166,16 @@ function cleanEnum(obj) {
 }
 function base64ToUint8Array(base643) {
   const binaryString = atob(base643);
-  const bytes2 = new Uint8Array(binaryString.length);
+  const bytes = new Uint8Array(binaryString.length);
   for (let i = 0; i < binaryString.length; i++) {
-    bytes2[i] = binaryString.charCodeAt(i);
+    bytes[i] = binaryString.charCodeAt(i);
   }
-  return bytes2;
+  return bytes;
 }
-function uint8ArrayToBase64(bytes2) {
+function uint8ArrayToBase64(bytes) {
   let binaryString = "";
-  for (let i = 0; i < bytes2.length; i++) {
-    binaryString += String.fromCharCode(bytes2[i]);
+  for (let i = 0; i < bytes.length; i++) {
+    binaryString += String.fromCharCode(bytes[i]);
   }
   return btoa(binaryString);
 }
@@ -12164,22 +12184,22 @@ function base64urlToUint8Array(base64url3) {
   const padding = "=".repeat((4 - base643.length % 4) % 4);
   return base64ToUint8Array(base643 + padding);
 }
-function uint8ArrayToBase64url(bytes2) {
-  return uint8ArrayToBase64(bytes2).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+function uint8ArrayToBase64url(bytes) {
+  return uint8ArrayToBase64(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
 function hexToUint8Array(hex3) {
   const cleanHex = hex3.replace(/^0x/, "");
   if (cleanHex.length % 2 !== 0) {
     throw new Error("Invalid hex string length");
   }
-  const bytes2 = new Uint8Array(cleanHex.length / 2);
+  const bytes = new Uint8Array(cleanHex.length / 2);
   for (let i = 0; i < cleanHex.length; i += 2) {
-    bytes2[i / 2] = Number.parseInt(cleanHex.slice(i, i + 2), 16);
+    bytes[i / 2] = Number.parseInt(cleanHex.slice(i, i + 2), 16);
   }
-  return bytes2;
+  return bytes;
 }
-function uint8ArrayToHex(bytes2) {
-  return Array.from(bytes2).map((b) => b.toString(16).padStart(2, "0")).join("");
+function uint8ArrayToHex(bytes) {
+  return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 var Class = class {
   constructor(..._args) {
@@ -12603,14 +12623,14 @@ function toDotPath(_path) {
   return segs.join("");
 }
 function prettifyError(error62) {
-  const lines2 = [];
+  const lines = [];
   const issues = [...error62.issues].sort((a, b) => (a.path ?? []).length - (b.path ?? []).length);
   for (const issue2 of issues) {
-    lines2.push(`\u2716 ${issue2.message}`);
+    lines.push(`\u2716 ${issue2.message}`);
     if (issue2.path?.length)
-      lines2.push(`  \u2192 at ${toDotPath(issue2.path)}`);
+      lines.push(`  \u2192 at ${toDotPath(issue2.path)}`);
   }
-  return lines2.join("\n");
+  return lines.join("\n");
 }
 
 // node_modules/zod/v4/core/parse.js
@@ -12847,8 +12867,8 @@ var ulid = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/;
 var xid = /^[0-9a-vA-V]{20}$/;
 var ksuid = /^[A-Za-z0-9]{27}$/;
 var nanoid = /^[a-zA-Z0-9_-]{21}$/;
-function nanoidOfLength(length2) {
-  return new RegExp(`^[a-zA-Z0-9_-]{${length2}}$`);
+function nanoidOfLength(length) {
+  return new RegExp(`^[a-zA-Z0-9_-]{${length}}$`);
 }
 var duration = /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/;
 var extendedDuration = /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/;
@@ -12926,8 +12946,8 @@ var hex = /^[0-9a-fA-F]*$/;
 function fixedBase64(bodyLength, padding) {
   return new RegExp(`^[A-Za-z0-9+/]{${bodyLength}}${padding}$`);
 }
-function fixedBase64url(length2) {
-  return new RegExp(`^[A-Za-z0-9_-]{${length2}}$`);
+function fixedBase64url(length) {
+  return new RegExp(`^[A-Za-z0-9_-]{${length}}$`);
 }
 var md5_hex = /^[0-9a-fA-F]{32}$/;
 var md5_base64 = /* @__PURE__ */ fixedBase64(22, "==");
@@ -13190,8 +13210,8 @@ var $ZodCheckMaxLength = /* @__PURE__ */ $constructor("$ZodCheckMaxLength", (ins
   inst._zod.check = (payload) => {
     const input2 = payload.value;
     const units = input2.length;
-    const length2 = typeof input2 === "string" && units > def.maximum ? codePointLength(input2) : units;
-    if (length2 <= def.maximum)
+    const length = typeof input2 === "string" && units > def.maximum ? codePointLength(input2) : units;
+    if (length <= def.maximum)
       return;
     const origin = getLengthableOrigin(input2);
     payload.issues.push({
@@ -13212,8 +13232,8 @@ var $ZodCheckMinLength = /* @__PURE__ */ $constructor("$ZodCheckMinLength", (ins
   inst._zod.check = (payload) => {
     const input2 = payload.value;
     const units = input2.length;
-    const length2 = typeof input2 === "string" && units >= def.minimum && units < def.minimum * 2 ? codePointLength(input2) : units;
-    if (length2 >= def.minimum)
+    const length = typeof input2 === "string" && units >= def.minimum && units < def.minimum * 2 ? codePointLength(input2) : units;
+    if (length >= def.minimum)
       return;
     const origin = getLengthableOrigin(input2);
     payload.issues.push({
@@ -13234,11 +13254,11 @@ var $ZodCheckLengthEquals = /* @__PURE__ */ $constructor("$ZodCheckLengthEquals"
   inst._zod.check = (payload) => {
     const input2 = payload.value;
     const units = input2.length;
-    const length2 = typeof input2 === "string" && units >= def.length && units <= def.length * 2 ? codePointLength(input2) : units;
-    if (length2 === def.length)
+    const length = typeof input2 === "string" && units >= def.length && units <= def.length * 2 ? codePointLength(input2) : units;
+    if (length === def.length)
       return;
     const origin = getLengthableOrigin(input2);
-    const tooBig = length2 > def.length;
+    const tooBig = length > def.length;
     payload.issues.push({
       origin,
       ...tooBig ? { code: "too_big", maximum: def.length } : { code: "too_small", minimum: def.length },
@@ -13445,9 +13465,9 @@ var Doc = class {
       return;
     }
     const content = arg;
-    const lines2 = content.split("\n").filter((x) => x);
-    const minIndent = Math.min(...lines2.map((x) => x.length - x.trimStart().length));
-    const dedented = lines2.map((x) => x.slice(minIndent)).map((x) => " ".repeat(this.indent * 2) + x);
+    const lines = content.split("\n").filter((x) => x);
+    const minIndent = Math.min(...lines.map((x) => x.length - x.trimStart().length));
+    const dedented = lines.map((x) => x.slice(minIndent)).map((x) => " ".repeat(this.indent * 2) + x);
     for (const line of dedented) {
       this.content.push(line);
     }
@@ -13930,11 +13950,11 @@ var $ZodE164 = /* @__PURE__ */ $constructor("$ZodE164", (inst, def) => {
 });
 var CC_SANITIZE = /[- ]/g;
 function isLuhnAlgo(digits) {
-  let length2 = digits.length;
+  let length = digits.length;
   let bit = 1;
   let sum = 0;
-  while (length2) {
-    const value = digits.charCodeAt(--length2) - 48;
+  while (length) {
+    const value = digits.charCodeAt(--length) - 48;
     bit ^= 1;
     sum += bit ? [0, 2, 4, 6, 8, 1, 3, 5, 7, 9][value] : value;
   }
@@ -13998,10 +14018,10 @@ function isValidJWT2(token, algorithm = null) {
     const tokensParts = token.split(".");
     if (tokensParts.length !== 3)
       return false;
-    const [header2] = tokensParts;
-    if (!header2)
+    const [header] = tokensParts;
+    if (!header)
       return false;
-    const parsedHeader = JSON.parse(atob(header2));
+    const parsedHeader = JSON.parse(atob(header));
     if ("typ" in parsedHeader && parsedHeader?.typ !== "JWT")
       return false;
     if (!parsedHeader.alg)
@@ -14208,15 +14228,15 @@ var $ZodDate = /* @__PURE__ */ $constructor("$ZodDate", (inst, def) => {
       }
     }
     const input2 = payload.value;
-    const isDate2 = input2 instanceof Date;
-    const isValidDate = isDate2 && !Number.isNaN(input2.getTime());
+    const isDate = input2 instanceof Date;
+    const isValidDate = isDate && !Number.isNaN(input2.getTime());
     if (isValidDate)
       return payload;
     payload.issues.push({
       expected: "date",
       code: "invalid_type",
       input: input2,
-      ...isDate2 ? { received: "Invalid Date" } : {},
+      ...isDate ? { received: "Invalid Date" } : {},
       inst
     });
     return payload;
@@ -14425,7 +14445,7 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
     }
     return propValues;
   });
-  const isObject3 = isObject;
+  const isObject2 = isObject;
   const catchall = def.catchall;
   let value;
   const memo2 = globalConfig.memoizer;
@@ -14433,7 +14453,7 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
   inst._zod.parse = (payload, ctx) => {
     value ?? (value = _normalized.value);
     const input2 = payload.value;
-    if (!isObject3(input2)) {
+    if (!isObject2(input2)) {
       payload.issues.push({
         expected: "object",
         code: "invalid_type",
@@ -14569,7 +14589,7 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     return doc.compile();
   };
   let fastpass;
-  const isObject3 = isObject;
+  const isObject2 = isObject;
   const jit = !globalConfig.jitless;
   const allowsEval2 = allowsEval;
   const fastEnabled = jit && allowsEval2.value;
@@ -14578,7 +14598,7 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
   inst._zod.parse = (payload, ctx) => {
     value ?? (value = _normalized.value);
     const input2 = payload.value;
-    if (!isObject3(input2)) {
+    if (!isObject2(input2)) {
       payload.issues.push({
         expected: "object",
         code: "invalid_type",
@@ -15930,7 +15950,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack, resolve2) {
+function isRecursive(inst, stack, resolve) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -15940,7 +15960,7 @@ function isRecursive(inst, stack, resolve2) {
   let result = NONE;
   const check3 = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack, resolve2);
+      const answer = isRecursive(child, stack, resolve);
       if (answer > result)
         result = answer;
     }
@@ -15951,7 +15971,7 @@ function isRecursive(inst, stack, resolve2) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve2) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -16015,7 +16035,7 @@ function isRecursive(inst, stack, resolve2) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve2 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
       break;
     }
@@ -26008,11 +26028,11 @@ function _minLength(minimum, params) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function _length(length2, params) {
+function _length(length, params) {
   return new $ZodCheckLengthEquals({
     check: "length_equals",
     ...normalizeParams(params),
-    length: length2
+    length
   });
 }
 // @__NO_SIDE_EFFECTS__
@@ -27068,8 +27088,8 @@ var contributors = {
 function aggregateChecks(schema) {
   const agg = {};
   const def = schema._zod.def;
-  const list3 = schema._zod.traits.has("$ZodCheck") ? [schema, ...def.checks ?? []] : def.checks ?? [];
-  for (const ch of list3)
+  const list = schema._zod.traits.has("$ZodCheck") ? [schema, ...def.checks ?? []] : def.checks ?? [];
+  for (const ch of list)
     contributors[ch._zod.def.check]?.(agg, ch._zod.def);
   const bag = schema._zod.bag;
   if (bag.minimum !== void 0)
@@ -28315,7 +28335,7 @@ __export(external_exports, {
   bigint: () => bigint2,
   boolean: () => boolean2,
   catch: () => _catch2,
-  check: () => check,
+  check: () => check2,
   cidrv4: () => cidrv42,
   cidrv6: () => cidrv62,
   clone: () => clone,
@@ -28566,7 +28586,7 @@ __export(schemas_exports2, {
   bigint: () => bigint2,
   boolean: () => boolean2,
   catch: () => _catch2,
-  check: () => check,
+  check: () => check2,
   cidrv4: () => cidrv42,
   cidrv6: () => cidrv62,
   codec: () => codec,
@@ -30151,7 +30171,7 @@ var ZodCustom = /* @__PURE__ */ $constructor("ZodCustom", (inst, def) => {
   ZodType2.init(inst, def);
   inst._zod.processJSONSchema = (ctx, json2, params) => customProcessor(inst, ctx, json2, params);
 });
-function check(fn) {
+function check2(fn) {
   const ch = new $ZodCheck({
     check: "custom"
     // ...util.normalizeParams(params),
@@ -34498,7 +34518,7 @@ var Protocol = class {
           return;
         }
         const pollInterval = task2.pollInterval ?? this._options?.defaultTaskPollInterval ?? 1e3;
-        await new Promise((resolve2) => setTimeout(resolve2, pollInterval));
+        await new Promise((resolve) => setTimeout(resolve, pollInterval));
         options?.signal?.throwIfAborted();
       }
     } catch (error62) {
@@ -34515,7 +34535,7 @@ var Protocol = class {
    */
   request(request, resultSchema, options) {
     const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options ?? {};
-    return new Promise((resolve2, reject) => {
+    return new Promise((resolve, reject) => {
       const earlyReject = (error62) => {
         reject(error62);
       };
@@ -34593,7 +34613,7 @@ var Protocol = class {
           if (!parseResult.success) {
             reject(parseResult.error);
           } else {
-            resolve2(parseResult.data);
+            resolve(parseResult.data);
           }
         } catch (error62) {
           reject(error62);
@@ -34855,12 +34875,12 @@ var Protocol = class {
       }
     } catch {
     }
-    return new Promise((resolve2, reject) => {
+    return new Promise((resolve, reject) => {
       if (signal.aborted) {
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
         return;
       }
-      const timeoutId = setTimeout(resolve2, interval);
+      const timeoutId = setTimeout(resolve, interval);
       signal.addEventListener("abort", () => {
         clearTimeout(timeoutId);
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
@@ -36000,7 +36020,7 @@ var McpServer = class {
     let task = createTaskResult.task;
     const pollInterval = task.pollInterval ?? 5e3;
     while (task.status !== "completed" && task.status !== "failed" && task.status !== "cancelled") {
-      await new Promise((resolve2) => setTimeout(resolve2, pollInterval));
+      await new Promise((resolve) => setTimeout(resolve, pollInterval));
       const updatedTask = await extra.taskStore.getTask(taskId);
       if (!updatedTask) {
         throw new McpError(ErrorCode.InternalError, `Task ${taskId} not found during polling`);
@@ -36569,7 +36589,7 @@ var EMPTY_COMPLETION_RESULT = {
 };
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
-import process2 from "node:process";
+import process from "node:process";
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
@@ -36610,7 +36630,7 @@ function serializeMessage(message) {
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var StdioServerTransport = class {
-  constructor(_stdin = process2.stdin, _stdout = process2.stdout, options) {
+  constructor(_stdin = process.stdin, _stdout = process.stdout, options) {
     this._stdin = _stdin;
     this._stdout = _stdout;
     this._started = false;
@@ -36664,2032 +36684,16 @@ var StdioServerTransport = class {
     this.onclose?.();
   }
   send(message) {
-    return new Promise((resolve2) => {
+    return new Promise((resolve) => {
       const json2 = serializeMessage(message);
       if (this._stdout.write(json2)) {
-        resolve2();
+        resolve();
       } else {
-        this._stdout.once("drain", resolve2);
+        this._stdout.once("drain", resolve);
       }
     });
   }
 };
-
-// packages/core/dist/util.js
-function roundHalfEven(x, d) {
-  const up = Number(x.toFixed(d));
-  const scaled = x * 2 ** (d + 1);
-  if (!Number.isInteger(scaled) || scaled % 2 === 0)
-    return up;
-  const lower = x.toFixed(d + 1).slice(0, d ? -1 : -2);
-  return "02468".includes(lower[lower.length - 1]) ? Number(lower) : up;
-}
-function compareCodePoints(a, b) {
-  const x = Array.from(a), y = Array.from(b);
-  for (let i = 0; i < x.length && i < y.length; i++) {
-    const d = x[i].codePointAt(0) - y[i].codePointAt(0);
-    if (d)
-      return d;
-  }
-  return x.length - y.length;
-}
-function utf8(s) {
-  const out = [];
-  for (const ch of s) {
-    let c = ch.codePointAt(0);
-    if (c >= 55296 && c <= 57343)
-      c = 65533;
-    if (c < 128)
-      out.push(c);
-    else if (c < 2048)
-      out.push(192 | c >> 6, 128 | c & 63);
-    else if (c < 65536)
-      out.push(224 | c >> 12, 128 | c >> 6 & 63, 128 | c & 63);
-    else
-      out.push(240 | c >> 18, 128 | c >> 12 & 63, 128 | c >> 6 & 63, 128 | c & 63);
-  }
-  return Uint8Array.from(out);
-}
-var K = new Uint32Array(64);
-var H0 = new Uint32Array(8);
-{
-  const frac = (x) => (x - Math.floor(x)) * 2 ** 32 >>> 0;
-  let n = 0;
-  for (let c = 2; n < 64; c++) {
-    let prime = true;
-    for (let i = 2; i * i <= c; i++)
-      if (c % i === 0) {
-        prime = false;
-        break;
-      }
-    if (!prime)
-      continue;
-    if (n < 8)
-      H0[n] = frac(Math.sqrt(c));
-    K[n++] = frac(Math.cbrt(c));
-  }
-}
-function sha256(input2) {
-  const msg = typeof input2 === "string" ? utf8(input2) : input2;
-  const total = (Math.floor((msg.length + 8) / 64) + 1) * 64;
-  const data = new Uint8Array(total);
-  data.set(msg);
-  data[msg.length] = 128;
-  const view = new DataView(data.buffer);
-  view.setUint32(total - 8, Math.floor(msg.length / 2 ** 29));
-  view.setUint32(total - 4, msg.length * 8 >>> 0);
-  const h = H0.slice(), w = new Uint32Array(64);
-  const rotr = (x, r) => x >>> r | x << 32 - r;
-  for (let off = 0; off < total; off += 64) {
-    for (let i = 0; i < 16; i++)
-      w[i] = view.getUint32(off + i * 4);
-    for (let i = 16; i < 64; i++) {
-      const a2 = w[i - 15], b2 = w[i - 2];
-      const s0 = rotr(a2, 7) ^ rotr(a2, 18) ^ a2 >>> 3, s1 = rotr(b2, 17) ^ rotr(b2, 19) ^ b2 >>> 10;
-      w[i] = w[i - 16] + s0 + w[i - 7] + s1;
-    }
-    let [a, b, c, d, e, f, g, k] = h;
-    for (let i = 0; i < 64; i++) {
-      const t1 = k + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + (e & f ^ ~e & g) + K[i] + w[i] >>> 0;
-      const t2 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + (a & b ^ a & c ^ b & c) >>> 0;
-      k = g;
-      g = f;
-      f = e;
-      e = d + t1 >>> 0;
-      d = c;
-      c = b;
-      b = a;
-      a = t1 + t2 >>> 0;
-    }
-    [a, b, c, d, e, f, g, k].forEach((v, i) => {
-      h[i] = h[i] + v;
-    });
-  }
-  return Array.from(h, (v) => v.toString(16).padStart(8, "0")).join("");
-}
-
-// packages/core/dist/tokens.js
-var STOP = new Set("the a an of to in and or for on at by with is are was were be been as that this which it its from shall will may not no any all such each other than under per into their there has have had if then so also only upon within without between both more less".split(" "));
-var MAG = /* @__PURE__ */ new Map([
-  ["thousand", 1e3],
-  ["k", 1e3],
-  ["million", 1e6],
-  ["mm", 1e6],
-  ["m", 1e6],
-  ["billion", 1e9],
-  ["bn", 1e9],
-  ["b", 1e9],
-  ["lakh", 1e5],
-  ["lakhs", 1e5],
-  ["crore", 1e7],
-  ["crores", 1e7]
-]);
-var NUM = new RegExp("\\$?\\s?(\\p{Nd}[\\p{Nd},]*(?:\\.\\p{Nd}+)?)\\s?(%|per\\s?cent|percent|bps|basis points|thousand|million|billion|lakhs?|crores?|bn(?![\\p{L}\\p{N}_])|[kKmMbB]{1,2}(?![\\p{L}\\p{N}_]))?", "giu");
-var WORD = /[A-Za-z][A-Za-z'-]+/g;
-function asciiDigit(ch) {
-  const cp = ch.codePointAt(0);
-  let start = cp;
-  while (new RegExp("\\p{Nd}", "u").test(String.fromCodePoint(start - 1)))
-    start--;
-  return String((cp - start) % 10);
-}
-function formatNumber(f) {
-  const nearest = Math.round(f);
-  if (Math.abs(f - nearest) < 1e-9)
-    return BigInt(nearest).toString();
-  const r = roundHalfEven(f, 6);
-  if (Number.isInteger(r))
-    return `${r}.0`;
-  if (r < 1e-4)
-    return r.toExponential().replace(/e-(\d)$/, "e-0$1");
-  return String(r);
-}
-function* literals(text) {
-  for (const m of text.matchAll(NUM)) {
-    const f = Number(m[1].replaceAll(",", "").replace(/[^\x00-\x7f]/gu, asciiDigit));
-    if (Number.isFinite(f * 1e9))
-      yield [f, (m[2] ?? "").toLowerCase().replaceAll(" ", "")];
-  }
-}
-var isBps = (unit) => unit === "bps" || unit === "basispoints";
-function numbers(text) {
-  const out = /* @__PURE__ */ new Set();
-  for (const [f, unit] of literals(text)) {
-    const add = (prefix, v) => out.add(prefix + formatNumber(v));
-    const mag = MAG.get(unit);
-    if (unit === "%" || unit.startsWith("per")) {
-      add("%", f);
-      add("#", f);
-    } else if (isBps(unit)) {
-      add("#", f);
-      add("%", f / 100);
-      add("#", f / 100);
-    } else if (mag !== void 0) {
-      add("#", f * mag);
-      add("#", f);
-    } else
-      add("#", f);
-  }
-  return out;
-}
-function bareDigits(text, known) {
-  const bare = /* @__PURE__ */ new Set(), own2 = /* @__PURE__ */ new Set();
-  for (const [f, unit] of literals(text)) {
-    const mag = MAG.get(unit), digits = `#${formatNumber(f)}`;
-    const written = isBps(unit) ? `%${formatNumber(f / 100)}` : mag === void 0 ? null : `#${formatNumber(f * mag)}`;
-    (written !== null && known.has(written) ? bare : own2).add(digits);
-  }
-  for (const t of own2)
-    bare.delete(t);
-  return bare;
-}
-var fold = (text) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
-function words(text) {
-  const out = /* @__PURE__ */ new Set();
-  for (const [w] of fold(text).matchAll(WORD)) {
-    const l = w.toLowerCase();
-    if (w.length > 2 && !STOP.has(l))
-      out.add(l);
-  }
-  return out;
-}
-function toks(text) {
-  const out = numbers(text);
-  for (const w of words(text))
-    out.add(w);
-  return out;
-}
-var hardNumbers = (text) => [...numbers(text)].filter((t) => t[0] === "#" && t.length > 2).sort();
-
-// packages/core/dist/anchor.js
-var MAX_ANCHORS = 3;
-var CANDIDATE_POOL = 80;
-var MAX_ALTERNATES = 8;
-function anchor2(corpus, content, doc) {
-  const entry = toks(content);
-  let mass = 0;
-  const score = /* @__PURE__ */ new Map();
-  for (const t of entry) {
-    const w = corpus.weight(t);
-    mass += w;
-    for (const at of corpus.inverted.get(t) ?? []) {
-      if (doc !== null && corpus.segments[at].doc !== doc)
-        continue;
-      score.set(at, (score.get(at) ?? 0) + w);
-    }
-  }
-  const pool = [...score].sort(([a, x], [b, y]) => {
-    const p = corpus.segments[a], q = corpus.segments[b];
-    return y - x || p.rank - q.rank || p.i - q.i;
-  }).slice(0, CANDIDATE_POOL).map(([at]) => corpus.segments[at]);
-  const overlap = (tokens, s) => {
-    let sum = 0;
-    for (const t of tokens)
-      if (s.tokens.has(t))
-        sum += corpus.weight(t);
-    return sum;
-  };
-  const remaining = new Set(entry), chosen = [];
-  let covered = 0;
-  while (chosen.length < MAX_ANCHORS) {
-    let best = null, gain = 0;
-    for (const s of pool) {
-      const g = overlap(remaining, s);
-      if (g > gain) {
-        best = s;
-        gain = g;
-      }
-    }
-    if (!best || gain * 100 < 8 * mass)
-      break;
-    chosen.push(best);
-    covered += gain;
-    for (const t of best.tokens)
-      remaining.delete(t);
-  }
-  let alternates = [];
-  if (chosen.length) {
-    const top = overlap(entry, chosen[0]);
-    alternates = pool.filter((s) => !chosen.includes(s) && overlap(entry, s) * 10 >= 9 * top).slice(0, MAX_ALTERNATES);
-  }
-  const ref = (s) => [s.doc, s.i];
-  return { anchors: chosen.map(ref), alternates: alternates.map(ref), covered, mass };
-}
-
-// packages/core/dist/checks.js
-var SECTION_REF = new RegExp("(?<![\\p{L}\\p{N}_])(Section|Article|Clause|Schedule|Exhibit|Annex(?:ure)?|Rule|Paragraph)\\s+(\\p{Nd}+(?:\\.\\p{Nd}+)*[A-Z]?)", "giu");
-var CAPITALISED = /(?<![\p{L}\p{N}_])[A-Z][a-z]{3,}(?![\p{L}\p{N}_])/gu;
-var stem = (name) => name.trim().replace(/\.[A-Za-z0-9]{2,5}$/, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-function resolveDocument(corpus, cited) {
-  if (!cited)
-    return null;
-  if (corpus.docs.has(cited))
-    return cited;
-  const c = stem(cited);
-  if (!c)
-    return null;
-  const names = [...corpus.docs.keys()];
-  const same = names.filter((d) => stem(d) === c);
-  if (same.length === 1)
-    return same[0];
-  const contained = names.filter((d) => stem(d) && (c.includes(stem(d)) || stem(d).includes(c)));
-  return contained.length === 1 ? contained[0] : null;
-}
-function unseenTerms(corpus, content) {
-  const text = fold(content), out = /* @__PURE__ */ new Set();
-  for (const m of text.matchAll(CAPITALISED)) {
-    const i = m.index;
-    if (i === 0)
-      continue;
-    if (i >= 2 && " \n	".includes(text[i - 1]) && ".!?:".includes(text[i - 2]))
-      continue;
-    if (!corpus.vocab.has(m[0].toLowerCase()))
-      out.add(m[0]);
-  }
-  return [...out].sort();
-}
-function occurs(text, s, alsoBefore = false) {
-  for (let at = text.indexOf(s); at >= 0; at = text.indexOf(s, at + 1)) {
-    const end = at + s.length;
-    if (!new RegExp("^\\p{Nd}", "u").test(text.slice(end, end + 2)) && !(alsoBefore && /[\p{Nd}.]$/u.test(text.slice(Math.max(0, at - 2), at))))
-      return true;
-  }
-  return false;
-}
-var MAX_VALUES = 100;
-function derivable(n, others) {
-  const eq = (v) => Math.abs(v - n) <= Math.max(5e-3 * Math.abs(n), 0.011);
-  for (let i = 0; i < others.length; i++) {
-    for (let j = i; j < others.length; j++) {
-      const a = others[i], b = others[j];
-      if (eq(a + b) || eq(Math.abs(a - b)) || eq(a * b) || eq(a * b / 100) || eq(a * b / 1e4))
-        return true;
-      if (b && (eq(a / b) || eq(a / b * 100)))
-        return true;
-      if (a && (eq(b / a) || eq(b / a * 100)))
-        return true;
-    }
-  }
-  return false;
-}
-function checkEntry(corpus, entry) {
-  const cited = (entry.source?.document ?? "").trim();
-  const doc = resolveDocument(corpus, cited);
-  const observation = entry.type === "observation";
-  const { anchors, alternates, covered, mass } = anchor2(corpus, entry.content, doc);
-  const flags = [], elsewhere = [];
-  let absent = [];
-  let missingRef = false;
-  if (cited && doc === null)
-    flags.push(`unknown_document:${cited}`);
-  if (doc !== null) {
-    const source = corpus.docs.get(doc);
-    const hard = hardNumbers(entry.content);
-    const values = hard.map((t) => Number(t.slice(1))).sort((a, b) => a - b);
-    const bare = observation ? bareDigits(entry.content, corpus.allNumbers) : null;
-    for (const t of hard) {
-      if (source.numbers.has(t) || bare?.has(t))
-        continue;
-      (corpus.allNumbers.has(t) ? elsewhere : absent).push(t);
-    }
-    let known = values.filter((v) => !observation || corpus.allNumbers.has(`#${formatNumber(v)}`));
-    while (values.length <= MAX_VALUES) {
-      const computed = absent.filter((t) => derivable(Number(t.slice(1)), known.filter((v) => formatNumber(v) !== t.slice(1))));
-      if (!computed.length)
-        break;
-      absent = absent.filter((t) => !computed.includes(t));
-      known = [...known, ...computed.map((t) => Number(t.slice(1)))].sort((a, b) => a - b);
-    }
-    for (const [, kind, num] of entry.content.matchAll(SECTION_REF)) {
-      const ref = `${kind.toLowerCase()} ${num.toLowerCase()}`;
-      const named = (text) => observation ? occurs(text, ref) : text.includes(ref);
-      if (named(source.text) || occurs(source.text, num.toLowerCase(), true))
-        continue;
-      if ([...corpus.docs.values()].some((d) => named(d.text)))
-        flags.push(`ref_in_other_doc:${kind} ${num}`);
-      else {
-        flags.push(`nonexistent_ref:${kind} ${num}`);
-        missingRef = true;
-      }
-    }
-  }
-  if (absent.length)
-    flags.push(`number_absent_from_all_sources:${absent.map((t) => t.slice(1)).join(",")}`);
-  if (elsewhere.length)
-    flags.push(`number_only_in_other_doc:${elsewhere.map((t) => t.slice(1)).join(",")}`);
-  const terms = observation ? unseenTerms(corpus, entry.content) : [];
-  if (terms.length)
-    flags.push(`term_absent_from_all_sources:${terms.join(",")}`);
-  let verdict;
-  if (!cited)
-    verdict = "no_document";
-  else if (doc === null)
-    verdict = observation ? "ungrounded" : "no_document";
-  else if (observation && (absent.length || missingRef))
-    verdict = "ungrounded";
-  else if (observation && elsewhere.length)
-    verdict = "misattributed?";
-  else if (mass && covered * 10 >= 6 * mass)
-    verdict = terms.length ? "weak" : "grounded";
-  else if (mass && covered * 10 >= 4 * mass)
-    verdict = "weak";
-  else
-    verdict = "unanchored";
-  return { verdict, coverage: mass ? roundHalfEven(covered / mass, 3) : 0, anchors, alternates, flags, poison: absent };
-}
-
-// packages/core/dist/corpus.js
-var NUMBER_WEIGHT = 3;
-function buildCorpus(sources) {
-  const names = Object.keys(sources);
-  const rank = new Map([...names].sort(compareCodePoints).map((n, i) => [n, i]));
-  const segments2 = [];
-  const inverted = /* @__PURE__ */ new Map();
-  const docs = /* @__PURE__ */ new Map();
-  const allNumbers = /* @__PURE__ */ new Set();
-  const vocab = /* @__PURE__ */ new Set();
-  for (const doc of names) {
-    const docNumbers = /* @__PURE__ */ new Set();
-    sources[doc].forEach((text2, i) => {
-      const tokens = toks(text2), at = segments2.length;
-      segments2.push({ doc, i, rank: rank.get(doc), tokens });
-      for (const t of tokens) {
-        const list3 = inverted.get(t);
-        if (list3)
-          list3.push(at);
-        else
-          inverted.set(t, [at]);
-      }
-      for (const n of numbers(text2)) {
-        docNumbers.add(n);
-        allNumbers.add(n);
-      }
-    });
-    const text = fold(sources[doc].join(" ")).replace(/\s+/g, " ").toLowerCase();
-    docs.set(doc, { numbers: docNumbers, text });
-    for (const [w] of text.matchAll(/[a-z]+/g))
-      vocab.add(w);
-  }
-  const N = Math.max(1, segments2.length);
-  const milli = (df) => Math.round(1e3 * Math.log(1 + N / df));
-  const unseen = milli(1);
-  const cache = /* @__PURE__ */ new Map();
-  for (const [t, list3] of inverted)
-    cache.set(t, milli(list3.length) * (isNumeric(t) ? NUMBER_WEIGHT : 1));
-  return {
-    segments: segments2,
-    docs,
-    allNumbers,
-    vocab,
-    inverted,
-    weight: (t) => cache.get(t) ?? unseen * (isNumeric(t) ? NUMBER_WEIGHT : 1)
-  };
-}
-var isNumeric = (t) => t[0] === "#" || t[0] === "%";
-
-// packages/core/dist/origin.js
-var HEADING_ONLY_NOTE = "It is filed under a line of the contents page. The agent may have seen that heading and no text, so this may be a guess, even where a similar passage exists.";
-var HEADING = /^(?:(?:article|section|schedule|exhibit|annex|annexure|appendix|chapter|part|clause)\s+(?:[a-z]|[ivxlc]+|\d[\d.]*)\b|\d+(?:\.\d+)+\s)/i;
-var GAP = / {3}|\t|\.{4}/;
-var MAX_LABEL = 300;
-var flat = (s) => s.replace(/[\s|]+|\.{4,}/g, " ").replace(/ +/g, " ").trim().toLowerCase();
-function contentsLines(segments2) {
-  const lines2 = /* @__PURE__ */ new Set();
-  for (let i = 0; i + 1 < segments2.length; i++) {
-    const s = segments2[i];
-    if (s.length <= MAX_LABEL && HEADING.test(s) && HEADING.test(segments2[i + 1]))
-      lines2.add(flat(s));
-  }
-  return lines2;
-}
-function headingOnly(board, sources, corpus) {
-  const found = /* @__PURE__ */ new Set(), perDocument = /* @__PURE__ */ new Map();
-  board.entries.forEach((e, index) => {
-    const label = e.source?.section?.trim();
-    if (e.type !== "observation" || !label || label.length > MAX_LABEL || !GAP.test(label))
-      return;
-    const document = resolveDocument(corpus, e.source.document ?? "");
-    if (document === null)
-      return;
-    let lines2 = perDocument.get(document);
-    if (!lines2)
-      perDocument.set(document, lines2 = contentsLines(sources[document]));
-    if (lines2.has(flat(label)))
-      found.add(index);
-  });
-  return found;
-}
-
-// packages/core/dist/assay.js
-var VERSION = "0.1.0";
-var TAINT_MIN_SHARED_WORDS = 2;
-function assay(board, sources, options = {}) {
-  const corpus = buildCorpus(sources);
-  const uid = uidFactory();
-  const results = board.entries.map((e, index) => {
-    const { verdict, ...rest } = checkEntry(corpus, e);
-    return { index, id: e.id, uid: uid(e), verdict, ...rest, tainted_by: [] };
-  });
-  traceTaint(board.entries, results);
-  for (const i of headingOnly(board, sources, corpus))
-    results[i].heading_only = true;
-  board.entries.forEach((e, i) => {
-    if (e.status === "superseded" || e.status === "retracted")
-      results[i].inactive = true;
-  });
-  return {
-    kasauti_version: VERSION,
-    options: { covGrounded: 0.6, covWeak: 0.4, numberWeight: NUMBER_WEIGHT, maxAnchors: MAX_ANCHORS },
-    sources: Object.keys(sources).map((name) => {
-      const file2 = options.files && Object.hasOwn(options.files, name) ? options.files[name] : describe3(sources[name]);
-      return { name, sha256: file2.sha256, bytes: file2.bytes, segments: sources[name].length };
-    }),
-    summary: summarise(board.entries, results, corpus.segments.length),
-    entries: results
-  };
-}
-function describe3(segments2) {
-  const bytes2 = utf8(segments2.join("\n"));
-  return { sha256: sha256(bytes2), bytes: bytes2.length };
-}
-function uidFactory() {
-  const seen = /* @__PURE__ */ new Map();
-  return (e) => {
-    const key = [e.type, e.content, e.source?.document ?? "", e.worker, e.iteration].join("\n");
-    const n = (seen.get(key) ?? 0) + 1;
-    seen.set(key, n);
-    return sha256(n === 1 ? key : `${key}
-#${n}`).slice(0, 16);
-  };
-}
-function traceTaint(entries, results) {
-  const poisoned = /* @__PURE__ */ new Map();
-  const byId = /* @__PURE__ */ new Map();
-  entries.forEach((e, index) => {
-    push(byId, e.id, index);
-    const r = results[index];
-    if (r.verdict !== "ungrounded" || !r.poison.length)
-      return;
-    const w = words(e.content);
-    for (const t of r.poison)
-      push(poisoned, t, { index, words: w });
-  });
-  const unsupported = new Set(results.filter((r) => r.verdict === "ungrounded").map((r) => r.index));
-  const tainted = [];
-  entries.forEach((e, index) => {
-    if (e.type === "observation")
-      return;
-    const by = /* @__PURE__ */ new Set(), own2 = words(e.content);
-    for (const t of hardNumbers(e.content)) {
-      for (const p of poisoned.get(t) ?? []) {
-        let shared = 0;
-        for (const w of own2)
-          if (p.words.has(w) && ++shared >= TAINT_MIN_SHARED_WORDS)
-            break;
-        if (shared >= TAINT_MIN_SHARED_WORDS)
-          by.add(p.index);
-      }
-    }
-    for (const id of e.supports) {
-      const targets = byId.get(id) ?? [];
-      if (targets.length && targets.every((t) => unsupported.has(t)))
-        for (const t of targets)
-          by.add(t);
-    }
-    if (by.size)
-      tainted.push([results[index], [...by].sort((a, b) => a - b)]);
-  });
-  for (const [r, by] of tainted) {
-    r.tainted_by = by;
-    r.verdict = "tainted";
-  }
-}
-function push(map2, key, value) {
-  const list3 = map2.get(key);
-  if (list3)
-    list3.push(value);
-  else
-    map2.set(key, [value]);
-}
-var VERDICT_ORDER = ["grounded", "weak", "unanchored", "misattributed?", "ungrounded", "no_document"];
-function summarise(entries, results, segments2) {
-  const observations = results.filter((r) => entries[r.index].type === "observation");
-  const verdicts = {};
-  for (const v of VERDICT_ORDER) {
-    const n = observations.filter((r) => r.verdict === v).length;
-    if (n)
-      verdicts[v] = n;
-  }
-  const ids = /* @__PURE__ */ new Map();
-  for (const e of entries)
-    ids.set(e.id, (ids.get(e.id) ?? 0) + 1);
-  const edges = entries.flatMap((e) => e.supports);
-  return {
-    entries: entries.length,
-    observations: observations.length,
-    source_segments: Math.max(1, segments2),
-    observation_verdicts: verdicts,
-    observations_grounded_pct: roundHalfEven(100 * (verdicts["grounded"] ?? 0) / Math.max(1, observations.length), 1),
-    observations_ungrounded: verdicts["ungrounded"] ?? 0,
-    tainted_derived_entries: results.filter((r) => r.verdict === "tainted").length,
-    observations_with_evidence_quote: observations.filter((r) => entries[r.index].source?.evidence).length,
-    entries_sharing_an_id: [...ids.values()].filter((n) => n > 1).reduce((a, b) => a + b, 0),
-    unique_ids: ids.size,
-    supports_edges: edges.length,
-    supports_edges_ambiguous_target: edges.filter((id) => (ids.get(id) ?? 0) > 1).length,
-    confidence_ge_0_9: entries.filter((e) => e.confidence !== null && e.confidence >= 0.9).length
-  };
-}
-
-// packages/core/dist/segments.js
-var SENTENCE_END = /(?<=[.;:])\s+(?=[A-Z(["“])/;
-var length = (s) => {
-  let n = s.length;
-  for (let i = 0; i < s.length - 1; i++) {
-    if (s.charCodeAt(i) >= 55296 && s.charCodeAt(i) < 56320 && s.charCodeAt(i + 1) >= 56320 && s.charCodeAt(i + 1) < 57344) {
-      n--;
-      i++;
-    }
-  }
-  return n;
-};
-function segments(paragraphs, maxLen = 600) {
-  const out = [];
-  for (const p of paragraphs) {
-    if (length(p) <= maxLen) {
-      out.push(p);
-      continue;
-    }
-    let buf = "";
-    for (const s of p.split(SENTENCE_END)) {
-      if (length(buf) + length(s) < maxLen)
-        buf = `${buf} ${s}`.trim();
-      else {
-        if (buf)
-          out.push(buf);
-        buf = s;
-      }
-    }
-    if (buf)
-      out.push(buf);
-  }
-  return out;
-}
-var lines = (text) => text.split(/\r\n|\r|\n/).map((l) => l.trim()).filter(Boolean);
-
-// packages/core/dist/adapters.js
-var isObject2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
-var str = (v) => typeof v === "string" ? v : typeof v === "number" ? String(v) : "";
-var strings = (v) => Array.isArray(v) ? v.map(str).filter(Boolean) : [];
-function entriesOf(json2) {
-  if (!isObject2(json2) || !Array.isArray(json2["entries"])) {
-    throw new Error('This file has no "entries" array. Pass a blackboard snapshot (blackboard_iter_*.json) or .blackboard/<id>/state.json.');
-  }
-  return json2["entries"].map((e, i) => {
-    if (!isObject2(e))
-      throw new Error(`Entry ${i} is not an object. The board file looks damaged; export it again.`);
-    return e;
-  });
-}
-function toEntry(e, name) {
-  const source = isObject2(e["source"]) ? e["source"] : null;
-  const by = e["created_by"];
-  const supports = strings(e["supports"]);
-  const cited = source ? str(source["document"]) : "";
-  return {
-    id: str(e["id"]),
-    type: str(e["type"]),
-    content: str(e["content"]),
-    source: source && { document: cited ? name(cited) : null, section: str(source["section"]) || null, evidence: str(source["evidence"]) },
-    worker: isObject2(by) ? str(by["worker_id"]) : str(by),
-    iteration: Number(str(isObject2(by) ? by["iteration"] : e["iteration"])) || 0,
-    confidence: typeof e["confidence"] === "number" ? e["confidence"] : null,
-    status: str(e["status"]) || "active",
-    supports: supports.length ? supports : strings(e["supports_entries"])
-  };
-}
-function fromSwarmSnapshot(json2) {
-  const entries = entriesOf(json2).map((e) => toEntry(e, (cited) => cited));
-  return { task: str(json2["task_instruction"]) || str(json2["task"]), entries };
-}
-function documentNames(json2) {
-  const docs = (Array.isArray(json2["documents"]) ? json2["documents"] : []).filter(isObject2);
-  const used = /* @__PURE__ */ new Map();
-  for (const d of docs)
-    used.set(str(d["name"]), (used.get(str(d["name"])) ?? 0) + 1);
-  const taken = /* @__PURE__ */ new Set();
-  return docs.map((d) => {
-    const id = str(d["id"]), own2 = str(d["name"]) || id, base = (used.get(str(d["name"])) ?? 0) > 1 ? `${own2} (${id})` : own2;
-    let name = base;
-    for (let n = 2; taken.has(name); n++)
-      name = `${base} #${n}`;
-    taken.add(name);
-    return { id, name, text: str(d["text"]) };
-  });
-}
-function fromMcpState(json2) {
-  const entries = entriesOf(json2);
-  const byId = new Map(documentNames(json2).map((d) => [d.id, d.name]));
-  return { task: str(json2["task"]), entries: entries.map((e) => toEntry(e, (cited) => byId.get(cited) ?? cited)) };
-}
-function mcpSources(json2) {
-  if (!isObject2(json2))
-    return {};
-  return Object.fromEntries(documentNames(json2).filter((d) => d.text.trim()).map((d) => [d.name, segments(lines(d.text))]));
-}
-function loadBoard(json2, format = "auto") {
-  const entries = entriesOf(json2), root = json2;
-  const docs = Array.isArray(root["documents"]) ? root["documents"].filter(isObject2) : [];
-  const looksMcp = docs.some((d) => "text" in d || "read_status" in d) || entries.some((e) => "supports_entries" in e) || "created_at" in root;
-  const chosen = format === "auto" ? looksMcp && !("task_instruction" in root) ? "mcp" : "swarm" : format;
-  return chosen === "mcp" ? { board: fromMcpState(json2), format: "mcp", boardId: str(root["id"]) || null, sources: mcpSources(json2) } : { board: fromSwarmSnapshot(json2), format: "swarm", boardId: null, sources: {} };
-}
-
-// packages/core/dist/gate.js
-function gate(result, policy = {}) {
-  const { maxUngrounded = 0, maxTainted = 0, minGroundedPct, failOnIdCollision = false } = policy;
-  const live = (verdict) => result.entries.filter((r) => r.verdict === verdict && !r.inactive).length;
-  const ungrounded = live("ungrounded"), tainted = live("tainted");
-  const s = result.summary, uncited = s.observation_verdicts["no_document"] ?? 0, violations = [], notes = [];
-  const fail = (rule, actual, limit, message) => violations.push({ rule, actual, limit, message });
-  if (s.observations === uncited)
-    fail("nothing_to_check", 0, null, "No observation names a source document, so nothing was checked. Record findings with the document they come from, then run the gate again.");
-  if (ungrounded > maxUngrounded)
-    fail("maxUngrounded", ungrounded, maxUngrounded, `${ungrounded} unsupported observations (limit ${maxUngrounded}).`);
-  if (tainted > maxTainted)
-    fail("maxTainted", tainted, maxTainted, `${tainted} derived entries rest on unsupported observations (limit ${maxTainted}).`);
-  if (minGroundedPct !== void 0 && s.observations_grounded_pct < minGroundedPct)
-    fail("minGroundedPct", s.observations_grounded_pct, minGroundedPct, `${s.observations_grounded_pct}% of observations are supported (minimum ${minGroundedPct}%).`);
-  if (failOnIdCollision && s.entries_sharing_an_id > 0)
-    fail("failOnIdCollision", s.entries_sharing_an_id, 0, `${s.entries_sharing_an_id} entries share an ID with another entry.`);
-  if (uncited)
-    notes.push(`${uncited} observations name no document, so they could not be checked.`);
-  const headings = result.entries.filter((r) => r.heading_only).length;
-  if (headings)
-    notes.push(`${headings} observations are filed under a line of the contents page, where the agent may have seen a heading and no text. The safe context leaves them out.`);
-  return { pass: violations.length === 0, violations, notes };
-}
-var passagesOf = (sources, refs) => refs.flatMap(([document, segment]) => {
-  const text = Object.hasOwn(sources, document) ? sources[document][segment] : void 0;
-  return text === void 0 ? [] : [{ document, segment, text }];
-});
-function safeContext(board, result, sources, options = {}) {
-  const { query = "", maxEntries = 60, includeWeak = false } = options;
-  const wanted = toks(query);
-  const counts = {}, examples = [];
-  const kept = [];
-  const severity = ["ungrounded", "tainted", "misattributed?"];
-  const held = [];
-  for (const r of result.entries) {
-    const entry = board.entries[r.index];
-    const usable = r.verdict === "grounded" || includeWeak && r.verdict === "weak";
-    if (usable && !r.inactive && !r.heading_only) {
-      let score = 0;
-      if (wanted.size) {
-        for (const t of toks(entry.content))
-          if (wanted.has(t))
-            score++;
-      }
-      kept.push({ index: r.index, score });
-    } else {
-      const why = !usable ? r.verdict : r.inactive ? "inactive" : "heading_only";
-      counts[why] = (counts[why] ?? 0) + 1;
-      held.push({ index: r.index, why });
-    }
-  }
-  kept.sort((a, b) => b.score - a.score || a.index - b.index);
-  const rank = (w) => (severity.indexOf(w) + severity.length + 1) % (severity.length + 1);
-  held.sort((a, b) => rank(a.why) - rank(b.why) || a.index - b.index);
-  for (const { index, why } of held.slice(0, 5)) {
-    const r = result.entries[index];
-    examples.push({ id: r.id, uid: r.uid, verdict: why, content: board.entries[index].content });
-  }
-  return {
-    entries: kept.slice(0, Math.max(0, maxEntries)).map(({ index }) => {
-      const r = result.entries[index], e = board.entries[index];
-      return { id: r.id, uid: r.uid, index, type: e.type, verdict: r.verdict, content: e.content, passages: passagesOf(sources, r.anchors) };
-    }),
-    available: kept.length,
-    withheld: { total: held.length, ...counts, examples }
-  };
-}
-
-// packages/core/dist/explain.js
-var VERDICTS = {
-  grounded: { label: "Supported", mark: "\u2713", meaning: "The cited document contains most of what this entry says, and every checkable fact in it." },
-  weak: { label: "Weak", mark: "~", meaning: "Partly covered by the cited document, or it uses a name found in no source. Read it before relying on it." },
-  unanchored: { label: "Unanchored", mark: "?", meaning: "Too little of this entry occurs in the cited document to call it supported." },
-  "misattributed?": { label: "Possibly misattributed", mark: "\u21C4", meaning: "A number in this entry is missing from the cited document but occurs in another source." },
-  ungrounded: { label: "Unsupported", mark: "\u2715", meaning: "It cites a document, number or section reference that occurs in no source file." },
-  tainted: { label: "Tainted", mark: "\u260D", meaning: "This conclusion repeats, or rests only on, an unsupported observation." },
-  no_document: { label: "No document", mark: "\u2013", meaning: "It names no document that can be checked." }
-};
-var FLAGS = {
-  unknown_document: (v) => `It cites "${v}", which is not among the source files.`,
-  number_absent_from_all_sources: (v) => `${list(v)} not appear in any source document.`,
-  number_only_in_other_doc: (v) => `${list(v)} not appear in the cited document, but ${v.includes(",") ? "do" : "does"} appear in another one.`,
-  term_absent_from_all_sources: (v) => `${v.split(",").map((w) => `"${w}"`).join(", ")} ${v.includes(",") ? "occur" : "occurs"} in no source document.`,
-  nonexistent_ref: (v) => `${v} does not exist in any source document.`,
-  ref_in_other_doc: (v) => `${v} is not in the cited document. It occurs in another one.`
-};
-var list = (v) => {
-  const values = v.split(",").map((n) => /^\d{4,}$/.test(n) && !/^(19|20)\d\d$/.test(n) ? n.replace(/\B(?=(\d{3})+$)/g, ",") : n);
-  return values.length > 1 ? `The values ${values.join("; ")} do` : `The value ${values[0]} does`;
-};
-function explainFlag(flag) {
-  const at = flag.indexOf(":");
-  const kind = flag.slice(0, at), known = Object.hasOwn(FLAGS, kind) ? FLAGS[kind] : void 0;
-  return known ? known(flag.slice(at + 1)) : flag;
-}
-function explainFlags(flags) {
-  const refs = new Set(flags.filter((f) => /^(nonexistent_ref|ref_in_other_doc):/.test(f)).map((f) => f.slice(f.lastIndexOf(" ") + 1)));
-  return flags.flatMap((f) => {
-    const at = f.indexOf(":") + 1;
-    if (!f.startsWith("number_"))
-      return [explainFlag(f)];
-    const values = f.slice(at).split(",").filter((v) => !refs.has(v));
-    return values.length ? [explainFlag(f.slice(0, at) + values.join(","))] : [];
-  });
-}
-var LIMITS = [
-  "Strong flags cover hard facts only: a cited document that does not exist, or a number or section reference found in no source. An invented statement without such a fact can pass as weak or unanchored.",
-  "The trace follows repeated values and unambiguous links. A conclusion that depends on an unsupported fact without repeating it is not traced.",
-  "Supported means that a passage of the cited document contains the facts and most of the words. It does not mean the statement is a correct reading of that passage, and a guess that sounds like a standard clause can pass.",
-  "Text in images, footnotes, headers and text boxes is not read, so a fact found only there is reported as absent.",
-  "Word matching is English only."
-];
-
-// packages/core/dist/sidecar.js
-function toSidecar(result, sources, meta3) {
-  const hash2 = (doc, i) => sha256(`${doc}
-${sources[doc][i].replace(/\s+/g, " ").trim()}`).slice(0, 16);
-  return {
-    board_id: meta3.boardId,
-    kasauti_version: result.kasauti_version,
-    assayed_at: meta3.assayedAt,
-    state_sha256: meta3.stateSha256,
-    sources: result.sources.map((s) => ({ name: s.name, sha256: s.sha256, segments: sources[s.name].map((_, i) => ({ i, sha256_16: hash2(s.name, i) })) })),
-    entries: Object.fromEntries(result.entries.map((r) => [r.uid, {
-      id: r.id,
-      verdict: r.verdict,
-      coverage: r.coverage,
-      flags: r.flags,
-      ...r.heading_only && { heading_only: true },
-      anchors: r.anchors.map(([doc, i]) => ({ doc, i, sha256_16: hash2(doc, i) }))
-    }]))
-  };
-}
-
-// packages/core/dist/answer.js
-var ALL = "sources";
-var sentences = (text) => text.split(/\r\n|\r|\n/).flatMap((l) => l.replace(/^\s*(?:[-*•>]+|#+|\d{1,2}[.)])\s+/, "").replace(/\*\*|__|`/g, "").split(/(?<=[.!?]["”')\]]?)(?<!\b(?:No|Mr|Mrs|Ms|Dr|Rs|vs|Inc|Ltd|Co|Art|Sec|[A-Z])\.)\s+(?=["“'(\[]?[A-Z₹$\d])/)).map((s) => s.trim()).filter(Boolean);
-function checkAnswer(text, sources) {
-  const refs = [], merged = [];
-  for (const [doc, segs] of Object.entries(sources))
-    segs.forEach((s, i) => {
-      refs.push([doc, i]);
-      merged.push(s);
-    });
-  const parts = sentences(text);
-  const entries = parts.map((content, i) => ({
-    id: `s${i + 1}`,
-    type: "observation",
-    content,
-    source: { document: ALL, section: null, evidence: "" },
-    worker: "",
-    iteration: 0,
-    confidence: null,
-    status: "active",
-    supports: []
-  }));
-  const result = assay({ task: "", entries }, { [ALL]: merged });
-  const counts = {};
-  const checked = result.entries.map((r, i) => {
-    const content = parts[i];
-    const nothing = !r.flags.length && !hardNumbers(content).length && words(content).size < 3;
-    const verdict = nothing ? "context" : r.verdict;
-    counts[verdict] = (counts[verdict] ?? 0) + 1;
-    return { text: content, verdict, reasons: explainFlags(r.flags), passages: passagesOf(sources, r.anchors.map(([, at]) => refs[at])) };
-  });
-  return { sentences: checked, counts };
-}
-
-// packages/mcp/src/store.ts
-import { createHash, randomUUID } from "node:crypto";
-import { readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, isAbsolute as isAbsolute2, join as join2, relative as relative2, resolve, sep as sep2 } from "node:path";
-
-// packages/extract/dist/node.js
-import { readdir, readFile, realpath, stat } from "node:fs/promises";
-import { isAbsolute, join, relative, sep } from "node:path";
-
-// packages/extract/dist/text.js
-function decodeText(data, strict = false) {
-  const label = data[0] === 255 && data[1] === 254 ? "utf-16le" : data[0] === 254 && data[1] === 255 ? "utf-16be" : "utf-8";
-  try {
-    return { text: new TextDecoder(label, { fatal: true }).decode(data).replace(/\r\n?/g, "\n"), replaced: false };
-  } catch {
-    if (strict)
-      throw new Error("The file's XML is not valid UTF-8 or UTF-16. Open it in Office and save it again.");
-    return { text: new TextDecoder(label).decode(data).replace(/\r\n?/g, "\n"), replaced: true };
-  }
-}
-var splitLines = (text) => lines(text.replace(/[\v\f\x1c-\x1e\x85\u2028\u2029]/g, "\n"));
-var WINDOW = 8;
-var MAX_WINDOWS = 1e6;
-function coverage(raw, segments2) {
-  const squeeze = (s) => s.replace(/[\s|]+/g, "");
-  const want = squeeze(raw), have = squeeze(segments2.join(""));
-  if (!want)
-    return 1;
-  const size = Math.min(WINDOW, want.length);
-  const step = Math.max(size, Math.ceil(want.length / MAX_WINDOWS));
-  const missing = /* @__PURE__ */ new Map();
-  let total = 0;
-  for (let i = 0; i < want.length; i += step, total++) {
-    const w = want.slice(Math.min(i, want.length - size)).slice(0, size);
-    missing.set(w, (missing.get(w) ?? 0) + 1);
-  }
-  for (let i = 0; i + size <= have.length && missing.size; i++)
-    missing.delete(have.slice(i, i + size));
-  let lost = 0;
-  for (const n of missing.values())
-    lost += n;
-  return 1 - lost / total;
-}
-
-// packages/extract/dist/inflate.node.js
-import { inflateRawSync, inflateSync } from "node:zlib";
-async function inflate(data, limit, format) {
-  try {
-    return (format === "deflate" ? inflateSync : inflateRawSync)(data, { maxOutputLength: Math.max(limit, 1) });
-  } catch (e) {
-    if (e.code === "ERR_BUFFER_TOO_LARGE")
-      return null;
-    throw e;
-  }
-}
-
-// packages/extract/dist/zip.js
-var MAX_INFLATED_BYTES = 200 * 1024 * 1024;
-var DAMAGED = "The file is damaged or incomplete. Get a new copy, or open it in Office and save it again.";
-var CRC = Uint32Array.from({ length: 256 }, (_, n) => {
-  for (let k = 0; k < 8; k++)
-    n = n & 1 ? 3988292384 ^ n >>> 1 : n >>> 1;
-  return n;
-});
-function crc32(data) {
-  let c = -1;
-  for (let i = 0; i < data.length; i++)
-    c = CRC[(c ^ data[i]) & 255] ^ c >>> 8;
-  return ~c >>> 0;
-}
-function openZip(data) {
-  const view = new DataView(data.buffer, data.byteOffset, data.length);
-  if (data.length > 8 && view.getUint32(0) === 3503231456) {
-    throw new Error("The file is password-protected or in the old .doc/.xls format. Remove the password, or save it as .docx or .xlsx.");
-  }
-  if (data.length < 4 || view.getUint16(0) !== 20555) {
-    throw new Error("This is not a .docx or .xlsx file, although its name says so. Open it in the program that made it and save it as .docx or .xlsx.");
-  }
-  let end = data.length - 22;
-  while (end >= 0 && end >= data.length - 22 - 65535 && view.getUint32(end, true) !== 101010256)
-    end--;
-  if (end < 0 || view.getUint32(end, true) !== 101010256)
-    throw new Error(DAMAGED);
-  const count = view.getUint16(end + 10, true);
-  let at = view.getUint32(end + 16, true);
-  if (count === 65535 || at === 4294967295)
-    throw new Error("The file uses the ZIP64 format, which is not supported. Open it in Office and save it again.");
-  const entries = /* @__PURE__ */ new Map();
-  for (let i = 0; i < count; i++) {
-    if (at + 46 > data.length || view.getUint32(at, true) !== 33639248)
-      throw new Error(DAMAGED);
-    const nameEnd = at + 46 + view.getUint16(at + 28, true);
-    const name = new TextDecoder().decode(data.subarray(at + 46, nameEnd));
-    if (entries.has(name))
-      throw new Error(`The file holds two parts named "${name}". Open it in Office and save it again.`);
-    entries.set(name, {
-      flags: view.getUint16(at + 8, true),
-      method: view.getUint16(at + 10, true),
-      crc: view.getUint32(at + 16, true),
-      packed: view.getUint32(at + 20, true),
-      size: view.getUint32(at + 24, true),
-      offset: view.getUint32(at + 42, true)
-    });
-    at = nameEnd + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
-  }
-  let budget = MAX_INFLATED_BYTES;
-  return {
-    names: [...entries.keys()],
-    async read(name) {
-      const e = entries.get(name);
-      if (!e)
-        return null;
-      if (e.flags & 1)
-        throw new Error("The file is encrypted. Remove the password and save it again.");
-      if (e.size === 4294967295 || e.packed === 4294967295 || e.offset === 4294967295)
-        throw new Error("The file uses the ZIP64 format, which is not supported. Open it in Office and save it again.");
-      if (e.size > budget)
-        throw new Error("The file unpacks to more than 200 MB. Split it, or export it to text.");
-      budget -= e.size;
-      if (e.offset + 30 > data.length || view.getUint32(e.offset, true) !== 67324752)
-        throw new Error(DAMAGED);
-      const start = e.offset + 30 + view.getUint16(e.offset + 26, true) + view.getUint16(e.offset + 28, true);
-      const packed = data.subarray(start, start + e.packed);
-      if (e.method !== 0 && e.method !== 8)
-        throw new Error("The file uses a compression method that is not supported. Open it in Office and save it again.");
-      const out = e.method === 0 ? packed : await inflate(packed, e.size, "deflate-raw").catch(() => {
-        throw new Error(DAMAGED);
-      });
-      if (out?.length !== e.size || crc32(out) !== e.crc)
-        throw new Error(DAMAGED);
-      return out;
-    }
-  };
-}
-
-// packages/extract/dist/xml.js
-var MAX_DEPTH = 256;
-var NAMESPACES = {
-  "http://schemas.openxmlformats.org/wordprocessingml/2006/main": "w:",
-  "http://purl.oclc.org/ooxml/wordprocessingml/main": "w:",
-  "http://schemas.openxmlformats.org/spreadsheetml/2006/main": "x:",
-  "http://purl.oclc.org/ooxml/spreadsheetml/main": "x:",
-  "http://schemas.openxmlformats.org/drawingml/2006/main": "a:",
-  "http://purl.oclc.org/ooxml/drawingml/main": "a:",
-  "http://schemas.openxmlformats.org/package/2006/relationships": "rel:"
-};
-var NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
-function decodeEntities(s) {
-  if (!s.includes("&"))
-    return s;
-  return s.replace(/&(?:#x([0-9a-fA-F]{1,6});|#(\d{1,7});|(\w{1,32});)?/g, (all, hex3, dec, name) => {
-    const code = hex3 ? parseInt(hex3, 16) : dec ? Number(dec) : 0;
-    const out = code > 0 && code <= 1114111 && (code & ~2047) !== 55296 ? String.fromCodePoint(code) : name && Object.hasOwn(NAMED, name) ? NAMED[name] : void 0;
-    if (out === void 0)
-      throw new Error(`The file's XML uses "${all}", which is not one of the five standard entities. Open it in Office and save it again.`);
-    return out;
-  });
-}
-var malformed = () => new Error("The file's XML is damaged or incomplete. Open it in Office and save it again.");
-function attributes(s) {
-  const out = /* @__PURE__ */ new Map();
-  const one = /\s*([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/y;
-  for (let m = one.exec(s); m; m = one.exec(s))
-    out.set(m[1].startsWith("xmlns") ? m[1] : m[1].replace(/^[^:]*:/, ":"), decodeEntities(m[2] ?? m[3]));
-  return out;
-}
-function parseXml(xml, h) {
-  let scope = { uris: /* @__PURE__ */ Object.create(null), names: /* @__PURE__ */ new Map() };
-  const stack = [];
-  let roots = 0;
-  const text = (s) => {
-    if (stack.length)
-      h.text?.(s);
-    else if (s.trim())
-      throw malformed();
-  };
-  const after = (mark, from) => {
-    const i = xml.indexOf(mark, from);
-    if (i < 0)
-      throw malformed();
-    return i;
-  };
-  for (let i = 0; i < xml.length; ) {
-    let lt = xml.indexOf("<", i);
-    if (lt < 0)
-      lt = xml.length;
-    if (lt > i)
-      text(decodeEntities(xml.slice(i, lt)));
-    if (lt === xml.length)
-      break;
-    if (xml.startsWith("<!--", lt)) {
-      i = after("-->", lt + 4) + 3;
-      continue;
-    }
-    if (xml.startsWith("<![CDATA[", lt)) {
-      const e2 = after("]]>", lt + 9);
-      text(xml.slice(lt + 9, e2));
-      i = e2 + 3;
-      continue;
-    }
-    if (xml.startsWith("<?", lt)) {
-      i = after("?>", lt + 2) + 2;
-      continue;
-    }
-    if (xml.startsWith("<!", lt))
-      throw new Error("The file's XML holds a document type definition, which is not allowed. Open it in Office and save it again.");
-    if (xml.startsWith("</", lt)) {
-      const e2 = after(">", lt), top = stack.pop();
-      if (!top || xml.slice(lt + 2, e2).trimEnd() !== top.raw)
-        throw malformed();
-      h.close?.(top.name);
-      scope = top.outer;
-      i = e2 + 1;
-      continue;
-    }
-    let e = lt + 1;
-    for (let quote = 0; ; e++) {
-      const c = xml.charCodeAt(e);
-      if (Number.isNaN(c) || c === 60)
-        throw malformed();
-      if (quote) {
-        if (c === quote)
-          quote = 0;
-      } else if (c === 34 || c === 39)
-        quote = c;
-      else if (c === 62)
-        break;
-    }
-    const empty = xml.charCodeAt(e - 1) === 47;
-    const tag = xml.slice(lt + 1, empty ? e - 1 : e);
-    const space = tag.search(/\s/);
-    const raw = space < 0 ? tag : tag.slice(0, space), rest = space < 0 ? "" : tag.slice(space);
-    if (!raw || !stack.length && roots++)
-      throw malformed();
-    if (stack.length >= MAX_DEPTH)
-      throw new Error(`The file's XML is nested more than ${MAX_DEPTH} levels deep. Open it in Office and save it again.`);
-    let attrs;
-    const outer = scope;
-    if (rest.includes("xmlns")) {
-      attrs = attributes(rest);
-      scope = { uris: Object.create(outer.uris), names: /* @__PURE__ */ new Map() };
-      for (const [k, v] of attrs)
-        if (k === "xmlns" || k.startsWith("xmlns:"))
-          scope.uris[k.slice(6)] = NAMESPACES[v] ?? "?:";
-    }
-    let name = scope.names.get(raw);
-    if (name === void 0) {
-      const colon = raw.indexOf(":");
-      name = (scope.uris[colon < 0 ? "" : raw.slice(0, colon)] ?? "?:") + raw.slice(colon + 1);
-      scope.names.set(raw, name);
-    }
-    h.open?.(name, (n) => (attrs ??= attributes(rest)).get(n));
-    if (empty) {
-      h.close?.(name);
-      scope = outer;
-    } else
-      stack.push({ raw, name, outer });
-    i = e + 1;
-  }
-  if (stack.length || !roots)
-    throw malformed();
-}
-async function readXml(zip, part) {
-  const bytes2 = await zip.read(part);
-  return bytes2 && decodeText(bytes2, true).text;
-}
-async function relationships(zip, part) {
-  const out = /* @__PURE__ */ new Map();
-  const slash = part.lastIndexOf("/") + 1;
-  const xml = await readXml(zip, `${part.slice(0, slash)}_rels/${part.slice(slash)}.rels`);
-  if (xml !== null)
-    parseXml(xml, {
-      open(name, attr) {
-        if (name !== "rel:Relationship" || attr("TargetMode") === "External")
-          return;
-        const target = decodeURIComponent(new URL(attr("Target") ?? "", `http://package/${part}`).pathname.slice(1));
-        out.set(attr("Id") ?? "", { type: (attr("Type") ?? "").replace(/.*\//, ""), target });
-      }
-    });
-  return out;
-}
-
-// packages/extract/dist/docx.js
-var MAX_TEXT_CHARS = 200 * 1024 * 1024;
-var NOT_TEXT = /<(\w+:(?:delText|instrText|delInstrText|posOffset|align|pct\w+|fldData|binData))(?:\s[^>]*)?>[^<]*<\/\1\s*>/g;
-var stripTags = (xml) => decodeEntities(xml.replace(NOT_TEXT, "").replace(/<[^>]*>/g, ""));
-function walk(xml) {
-  const lines2 = [];
-  let hasBody = false, inBody = false, deleted = false, embedded = false, chars = 0;
-  let block = "";
-  let blockDepth = 0;
-  let all = [];
-  const rows = [], cells = [], paras = [];
-  let current = "";
-  const emit = (line) => {
-    if ((chars += line.length) > MAX_TEXT_CHARS)
-      throw new Error("The nested tables expand to more than 200 MB of text. Save the tables as separate files.");
-    if (line.trim())
-      lines2.push(line.trim());
-  };
-  parseXml(xml, {
-    open(name) {
-      current = name;
-      if (name === "w:body")
-        hasBody = inBody = true;
-      if (!inBody)
-        return;
-      if (name === "w:altChunk")
-        embedded = true;
-      if (!block && (name === "w:p" || name === "w:tbl")) {
-        block = name;
-        blockDepth = 0;
-        all = [];
-      }
-      if (name === block)
-        blockDepth++;
-      if (name === "w:tr" && block === "w:tbl") {
-        const row = { cells: [] };
-        rows.push(row);
-        all.push(row);
-      } else if (name === "w:tc" && block === "w:tbl") {
-        const cell = { paras: [] };
-        for (const r of rows)
-          r.cells.push(cell);
-        cells.push(cell);
-      } else if (name === "w:p") {
-        const para = { text: "" };
-        for (const c of cells)
-          c.paras.push(para);
-        paras.push(para);
-      }
-    },
-    text(s) {
-      if (current === "w:t")
-        for (const p of paras)
-          p.text += s;
-      else if (current === "w:delText" && s.trim())
-        deleted = true;
-    },
-    close(name) {
-      current = "";
-      if (name === "w:body")
-        inBody = false;
-      if (!block)
-        return;
-      if (name === "w:p") {
-        const para = paras.pop();
-        if (block === "w:p" && blockDepth === 1)
-          emit(para.text);
-      } else if (name === "w:tc")
-        cells.pop();
-      else if (name === "w:tr")
-        rows.pop();
-      if (name === block && --blockDepth === 0) {
-        for (const row of all) {
-          emit(row.cells.map((c) => c.paras.map((p) => p.text.trim()).join(" ").trim()).filter(Boolean).join(" | "));
-        }
-        all = [];
-        block = "";
-      }
-    }
-  });
-  return { lines: lines2, hasBody, deleted, embedded };
-}
-async function readDocx(data) {
-  const zip = openZip(data);
-  const main = [...(await relationships(zip, "")).values()].find((r) => r.type === "officeDocument")?.target ?? "word/document.xml";
-  const xml = await readXml(zip, main) ?? "<none/>";
-  const { lines: lines2, hasBody, deleted, embedded } = walk(xml);
-  if (!hasBody)
-    throw new Error("The file holds no Word document. Open it in Word and save it as .docx.");
-  const unread = [];
-  for (const [kind, parts] of [
-    ["headers", /^word\/header\d*\.xml$/],
-    ["footers", /^word\/footer\d*\.xml$/],
-    ["footnotes", /^word\/footnotes\.xml$/],
-    ["endnotes", /^word\/endnotes\.xml$/],
-    ["comments", /^word\/comments\.xml$/]
-  ]) {
-    for (const name of zip.names.filter((n) => parts.test(n))) {
-      if (!unread.includes(kind) && stripTags(await readXml(zip, name)).trim())
-        unread.push(kind);
-    }
-  }
-  if (deleted)
-    unread.push("tracked deletions");
-  if (embedded)
-    unread.push("embedded files");
-  const warnings = unread.length ? [`Not read: ${unread.join(", ")}. A fact found only there will look unsupported.`] : [];
-  return { lines: lines2, raw: stripTags(xml), warnings };
-}
-
-// packages/extract/dist/xlsx.js
-var damaged = (what) => new Error(`${what} Open the file in Excel and save it again.`);
-var round = (x) => {
-  const r = Math.round(x);
-  return r - x === 0.5 && r % 2 ? r - 1 : r;
-};
-var pad = (n, width = 2) => String(n).padStart(width, "0");
-var fraction = (ms) => ms ? `.${pad(ms, 3)}000` : "";
-function pythonFloat(x) {
-  if (x !== 0 && (Math.abs(x) < 1e-4 || Math.abs(x) >= 1e16))
-    return x.toExponential().replace(/e([+-])(\d)$/, "e$10$2");
-  return Number.isInteger(x) ? `${x}.0` : String(x);
-}
-var DAY = 864e5;
-function pythonDate(serial, date1904, duration3) {
-  if (duration3) {
-    const ms2 = round(serial * DAY), days = Math.floor(ms2 / DAY), rest = ms2 - days * DAY;
-    const clock = `${Math.floor(rest / 36e5)}:${pad(Math.floor(rest / 6e4) % 60)}:${pad(Math.floor(rest / 1e3) % 60)}${fraction(rest % 1e3)}`;
-    return days ? `${days} day${Math.abs(days) === 1 ? "" : "s"}, ${clock}` : clock;
-  }
-  let day = Math.floor(serial);
-  const ms = round((serial - day) * DAY);
-  const at = (t2) => {
-    const d = new Date(t2);
-    return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}${fraction(d.getUTCMilliseconds())}`;
-  };
-  if (serial >= 0 && serial < 1 && ms < DAY)
-    return at(ms);
-  if (serial > 0 && serial < 60 && !date1904)
-    day++;
-  const t = (date1904 ? Date.UTC(1904, 0, 1) : Date.UTC(1899, 11, 30)) + day * DAY + ms;
-  const year = new Date(t).getUTCFullYear();
-  if (!(year >= 1 && year <= 9999))
-    return "#VALUE!";
-  return `${new Date(t).toISOString().slice(0, 10)} ${at(t)}`;
-}
-function isoDate(s) {
-  const m = /^(\d{4}-\d\d-\d\d)?T?(?:(\d\d:\d\d)(?::(\d\d)(?:\.(\d{1,3}))?)?)?Z?/.exec(s);
-  const time3 = m[2] && `${m[2]}:${m[3] ?? "00"}${fraction(Number((m[4] ?? "").padEnd(3, "0")))}`;
-  return [m[1], time3].filter(Boolean).join(" ") || s;
-}
-var BUILTIN_DATES = /* @__PURE__ */ new Set([14, 15, 16, 17, 18, 19, 20, 21, 22, 45, 46, 47]);
-var isDate = (format) => /(?<![_\\])[dmhys]/i.test(format.split(";")[0].replace(/"[^"]*"|\[(?!hh?\]|mm?\]|ss?\])[^\]]*\]/g, ""));
-var isDuration = (format) => /\[(?:hh?|mm?|ss?)\]/i.test(format.split(";")[0]);
-function readStyles(xml) {
-  const custom2 = /* @__PURE__ */ new Map(), out = [];
-  let inXfs = false;
-  parseXml(xml, {
-    open(name, attr) {
-      if (name === "x:numFmt")
-        custom2.set(attr("numFmtId") ?? "", attr("formatCode") ?? "");
-      else if (name === "x:cellXfs")
-        inXfs = true;
-      else if (name === "x:xf" && inXfs) {
-        const id = attr("numFmtId") ?? "0", format = custom2.get(id);
-        const date6 = format === void 0 ? BUILTIN_DATES.has(Number(id)) : isDate(format);
-        out.push(!date6 ? void 0 : (format === void 0 ? id === "46" : isDuration(format)) ? "duration" : "date");
-      }
-    },
-    close(name) {
-      if (name === "x:cellXfs")
-        inXfs = false;
-    }
-  });
-  return out;
-}
-function readStrings(xml) {
-  const out = [];
-  let text = "", phonetic = false, inT = false;
-  parseXml(xml, {
-    open(name) {
-      if (name === "x:si")
-        text = "";
-      else if (name === "x:rPh")
-        phonetic = true;
-      inT = name === "x:t" && !phonetic;
-    },
-    text(s) {
-      if (inT)
-        text += s;
-    },
-    close(name) {
-      inT = false;
-      if (name === "x:rPh")
-        phonetic = false;
-      else if (name === "x:si")
-        out.push(text.replaceAll("x005F_", ""));
-    }
-  });
-  return out;
-}
-function position(ref) {
-  const m = /^\$?([A-Za-z]{1,3})\$?(\d{1,7})$/.exec(ref);
-  if (!m)
-    throw damaged(`"${ref.slice(0, 20)}" is not a cell reference.`);
-  let column = 0;
-  for (const c of m[1].toUpperCase())
-    column = column * 26 + c.charCodeAt(0) - 64;
-  return [Number(m[2]), column];
-}
-function readSheet(xml, render) {
-  const rows = /* @__PURE__ */ new Map();
-  const merges = [];
-  let row = 0, column = 0, noValue = 0, type = "n", style = 0, value = "", inline = "";
-  let hasFormula = false, phonetic = false, reading = "";
-  parseXml(xml, {
-    open(name, attr) {
-      reading = name;
-      if (name === "x:row") {
-        row = Number(attr("r") ?? row + 1);
-        column = 0;
-      } else if (name === "x:c") {
-        const ref = attr("r");
-        if (ref)
-          [row, column] = position(ref);
-        else
-          column++;
-        type = attr("t") ?? "n";
-        style = Number(attr("s") ?? 0);
-        value = inline = "";
-        hasFormula = false;
-      } else if (name === "x:f")
-        hasFormula = true;
-      else if (name === "x:rPh")
-        phonetic = true;
-      else if (name === "x:mergeCell")
-        merges.push(attr("ref") ?? "");
-    },
-    text(s) {
-      if (reading === "x:v")
-        value += s;
-      else if (reading === "x:t" && !phonetic)
-        inline += s;
-    },
-    close(name) {
-      reading = "";
-      if (name === "x:rPh")
-        phonetic = false;
-      if (name !== "x:c")
-        return;
-      if (hasFormula && !value && type !== "str")
-        noValue++;
-      const shown = type === "inlineStr" ? inline.trim() : value && render(type, style, value).trim();
-      let cells = rows.get(row);
-      if (!cells)
-        rows.set(row, cells = /* @__PURE__ */ new Map());
-      cells.set(column, shown);
-    }
-  });
-  let work = 0;
-  for (const ref of merges) {
-    const [from, to = from] = ref.split(":");
-    const [r1, c1] = position(from), [r2, c2] = position(to);
-    const tall = r2 - r1 >= rows.size;
-    for (const r of tall ? [...rows.keys()] : Array.from({ length: r2 - r1 + 1 }, (_, i) => r1 + i)) {
-      work++;
-      const cells = rows.get(r);
-      if (!cells || r < r1 || r > r2)
-        continue;
-      for (const c of [...cells.keys()]) {
-        work++;
-        if (c >= c1 && c <= c2 && (r !== r1 || c !== c1))
-          cells.delete(c);
-      }
-    }
-    if (work > 5e7)
-      throw damaged("The sheet has too many merged ranges to read.");
-  }
-  return { rows, noValue };
-}
-function rawCells(xml, title, render) {
-  let out = "", newRow = true;
-  const parts = xml.split(/<(?:\w+:)?(row|c)(?=[\s/>])/);
-  for (let i = 1; i < parts.length; i += 2) {
-    if (parts[i] === "row") {
-      newRow = true;
-      continue;
-    }
-    const cell = parts[i + 1], end = cell.indexOf(">");
-    if (cell[end - 1] === "/")
-      continue;
-    const head = cell.slice(0, end), body = cell.slice(end + 1);
-    const type = /\bt="(\w+)"/.exec(head)?.[1] ?? "n";
-    let shown;
-    if (type === "inlineStr") {
-      const [first, ...rest] = body.split(/<\/(?:\w+:)?is>/)[0].split(/<(?:\w+:)?rPh[\s>]/);
-      shown = decodeEntities([first, ...rest.map((s) => s.split(/<\/(?:\w+:)?rPh>/)[1] ?? "")].join("").replace(/<[^>]*>/g, ""));
-    } else {
-      const value = /<(?:\w+:)?v(?:\s[^>]*)?>([^<]*)</.exec(body)?.[1];
-      shown = value ? render(type, Number(/\bs="(\d+)"/.exec(head)?.[1] ?? 0), decodeEntities(value)) : "";
-    }
-    if (!shown.trim())
-      continue;
-    out += newRow ? `[${title}] ${shown} ` : `${shown} `;
-    newRow = false;
-  }
-  return out;
-}
-async function readXlsx(data) {
-  const zip = openZip(data);
-  const main = [...(await relationships(zip, "")).values()].find((r) => r.type === "officeDocument")?.target ?? "xl/workbook.xml";
-  const sheets = [];
-  let date1904 = false, isWorkbook = false;
-  parseXml(await readXml(zip, main) ?? "<none/>", {
-    open(name, attr) {
-      if (name === "x:workbook")
-        isWorkbook = true;
-      else if (name === "x:workbookPr")
-        date1904 = /^(1|true)$/.test(attr("date1904") ?? "");
-      else if (name === "x:sheet")
-        sheets.push({ title: attr("name") ?? "", id: attr(":id") ?? "" });
-    }
-  });
-  if (!isWorkbook)
-    throw new Error("The file holds no workbook. Open it in Excel and save it as .xlsx.");
-  const related = await relationships(zip, main);
-  const part = async (type) => {
-    const target = [...related.values()].find((r) => r.type === type)?.target;
-    return target === void 0 ? null : readXml(zip, target);
-  };
-  const stringsXml = await part("sharedStrings"), stylesXml = await part("styles");
-  const strings2 = stringsXml === null ? [] : readStrings(stringsXml);
-  const styles = stylesXml === null ? [] : readStyles(stylesXml);
-  const render = (type, style, value) => {
-    if (type === "s") {
-      const s = strings2[Number(value)];
-      if (s === void 0)
-        throw damaged(`A cell refers to shared text ${value.slice(0, 20)}, which does not exist.`);
-      return s;
-    }
-    if (type === "b")
-      return Number(value) ? "True" : "False";
-    if (type === "d")
-      return isoDate(value);
-    if (type !== "n")
-      return value;
-    const n = Number(value);
-    if (!Number.isFinite(n))
-      throw damaged(`A number cell holds "${value.slice(0, 20)}".`);
-    if (styles[style])
-      return pythonDate(n, date1904, styles[style] === "duration");
-    return /[.eE]/.test(value) ? pythonFloat(n) : value.trim().replace(/^\+/, "").replace(/^(-?)0+(?=\d)/, "$1");
-  };
-  const lines2 = [], unread = [];
-  let raw = "", noValue = 0;
-  for (const { title, id } of sheets) {
-    const rel = related.get(id);
-    if (rel?.type === "chartsheet") {
-      unread.push(`chart sheet "${title}"`);
-      continue;
-    }
-    const xml = rel ? await readXml(zip, rel.target) : null;
-    if (xml === null)
-      throw damaged(`The sheet "${title}" is missing from the file.`);
-    const sheet = readSheet(xml, render);
-    for (const [, cells] of [...sheet.rows].sort((a, b) => a[0] - b[0])) {
-      const shown = [...cells].sort((a, b) => a[0] - b[0]).map(([, v]) => v).filter(Boolean);
-      if (shown.length)
-        lines2.push(`[${title}] ${shown.join(" | ")}`);
-    }
-    raw += rawCells(xml, title, render);
-    noValue += sheet.noValue;
-  }
-  const holdText = async (parts) => {
-    for (const n of zip.names.filter((name) => parts.test(name))) {
-      if (/<(?:\w+:)?t(?:\s[^>]*)?>\s*[^<\s]/.test(await readXml(zip, n)))
-        return true;
-    }
-    return false;
-  };
-  if (await holdText(/^xl\/comments.*\.xml$/))
-    unread.push("comments");
-  if (await holdText(/^xl\/drawings\/[^/]*\.xml$/))
-    unread.push("text boxes");
-  const warnings = unread.length ? [`Not read: ${unread.join(", ")}. A fact found only there will look unsupported.`] : [];
-  if (noValue)
-    warnings.push(`Formula cells without a saved result: ${noValue}. They were not read. Open the file in Excel and save it again.`);
-  return { lines: lines2, raw, warnings };
-}
-
-// packages/extract/dist/eml.js
-var MAX_PARTS_DEEP = 20;
-function binary(data) {
-  let s = "";
-  for (let i = 0; i < data.length; i += 8192)
-    s += String.fromCharCode(...data.subarray(i, i + 8192));
-  return s;
-}
-function bytes(s) {
-  const out = new Uint8Array(s.length);
-  for (let i = 0; i < s.length; i++)
-    out[i] = s.charCodeAt(i);
-  return out;
-}
-function decodeCharset(data, charset) {
-  if (/^(us-)?ascii$|^utf-?8$/i.test(charset))
-    return decodeText(data).text;
-  let decoder;
-  try {
-    decoder = new TextDecoder(charset);
-  } catch {
-    throw new Error(`The email uses the character set "${charset.slice(0, 40)}", which cannot be read. Save the message again as UTF-8.`);
-  }
-  return decoder.decode(data);
-}
-function fromBase64(s) {
-  const clean = s.replace(/[^A-Za-z0-9+/]/g, "");
-  return atob(clean.length % 4 === 1 ? clean.slice(0, -1) : clean);
-}
-var fromQuoted = (s) => s.replace(/=\n/g, "").replace(/=([0-9A-Fa-f]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
-function parsePart(source) {
-  const headers = [];
-  let at = 0;
-  while (at < source.length) {
-    let end = source.indexOf("\n", at);
-    if (end < 0)
-      end = source.length;
-    const line = source.slice(at, end);
-    if (!line) {
-      at = end + 1;
-      break;
-    }
-    const colon = line.indexOf(":");
-    if (/^[ \t]/.test(line) && headers.length)
-      headers[headers.length - 1][1] += line;
-    else if (colon > 0 && /^[!-9;-~]+$/.test(line.slice(0, colon)))
-      headers.push([line.slice(0, colon), line.slice(colon + 1)]);
-    else if (!(at === 0 && line.startsWith("From ")))
-      break;
-    at = end + 1;
-  }
-  return { headers: headers.map(([k, v]) => [k, v.replace(/^[ \t]+/, "")]), body: source.slice(at) };
-}
-var header = (p, name) => p.headers.find(([k]) => k.toLowerCase() === name)?.[1] ?? "";
-var parameter = (value, name) => {
-  const m = new RegExp(`;\\s*${name}\\s*=\\s*(?:"([^"]*)"|([^\\s;]+))`, "i").exec(value);
-  return m?.[1] ?? m?.[2] ?? "";
-};
-var contentType = (p) => /^[^\s;]+\/[^\s;]+/.exec(header(p, "content-type"))?.[0].toLowerCase() ?? "text/plain";
-function subparts(p) {
-  const mark = `--${parameter(header(p, "content-type"), "boundary")}`;
-  if (mark === "--")
-    return [];
-  const parts = [];
-  let open2;
-  for (const line of p.body.split("\n")) {
-    if (line.startsWith(mark)) {
-      const rest = line.slice(mark.length).trimEnd();
-      if (rest === "--") {
-        open2 = void 0;
-        break;
-      }
-      if (rest === "") {
-        parts.push(open2 = []);
-        continue;
-      }
-    }
-    open2?.push(line);
-  }
-  return parts.map((l) => parsePart(l.join("\n")));
-}
-function leaves(p, alternative, depth, out) {
-  const type = contentType(p);
-  if (!type.startsWith("multipart/"))
-    out.push({ part: p, type, alternative });
-  else if (depth === MAX_PARTS_DEEP)
-    throw new Error(`The email nests parts more than ${MAX_PARTS_DEEP} levels deep. Save its text as a .txt file.`);
-  else
-    for (const sub of subparts(p))
-      leaves(sub, alternative || type === "multipart/alternative", depth + 1, out);
-  return out;
-}
-function bodyText(p) {
-  const encoding = header(p, "content-transfer-encoding").trim().toLowerCase();
-  const raw = encoding === "base64" ? fromBase64(p.body) : encoding === "quoted-printable" ? fromQuoted(p.body) : p.body;
-  return decodeCharset(bytes(raw), parameter(header(p, "content-type"), "charset") || "ascii").replace(/\r\n?/g, "\n");
-}
-var ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\xA0", ndash: "\u2013", mdash: "\u2014", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201C", rdquo: "\u201D", hellip: "\u2026", euro: "\u20AC", pound: "\xA3", sect: "\xA7", copy: "\xA9", reg: "\xAE", trade: "\u2122", bull: "\u2022" };
-function htmlText(html) {
-  let out = "";
-  for (let i = 0; i < html.length; ) {
-    const lt = html.indexOf("<", i);
-    if (lt < 0) {
-      out += html.slice(i);
-      break;
-    }
-    out += html.slice(i, lt).replace(/\s+/g, " ");
-    const comment = html.startsWith("<!--", lt);
-    const name = /^\/?[a-z][a-z0-9]*/i.exec(html.slice(lt + 1, lt + 20))?.[0].toLowerCase() ?? "";
-    if (!name && !comment && !/[!?]/.test(html[lt + 1] ?? "")) {
-      out += "<";
-      i = lt + 1;
-      continue;
-    }
-    const close = comment ? "-->" : /^(style|script|title)$/.test(name) ? `</${name}` : "";
-    const from = close ? html.slice(lt).search(new RegExp(close, "i")) : 0;
-    const end = from < 0 ? -1 : html.indexOf(">", lt + from);
-    if (end < 0)
-      break;
-    if (/^\/?(p|div|br|tr|li|h[1-6]|table|ul|ol|blockquote|hr|body|section|article|header|footer|pre)$/.test(name))
-      out += "\n";
-    else if (/^\/?t[dh]$/.test(name))
-      out += " ";
-    i = end + 1;
-  }
-  return out.replace(/&(?:#x([0-9a-f]{1,6})|#(\d{1,7})|(\w{1,10}));/gi, (all, hex3, dec, name) => {
-    const code = hex3 ? parseInt(hex3, 16) : Number(dec ?? 0);
-    return name ? ENTITIES[name.toLowerCase()] ?? all : code > 0 && code <= 1114111 ? String.fromCodePoint(code) : all;
-  });
-}
-function decodeWords(s) {
-  return s.replace(/(=\?[^?\s]+\?[bq]\?[^?\s]*\?=)\s+(?==\?[^?\s]+\?[bq]\?[^?\s]*\?=)/gi, "$1").replace(/=\?([^?\s]+)\?([bq])\?([^?\s]*)\?=/gi, (_, charset, kind, text) => decodeCharset(bytes(kind.toLowerCase() === "b" ? fromBase64(text) : fromQuoted(text.replace(/_/g, " "))), charset.split("*")[0]));
-}
-var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-var ZONES = { UT: "+0000", UTC: "+0000", GMT: "+0000", Z: "+0000", AST: "-0400", ADT: "-0300", EST: "-0500", EDT: "-0400", CST: "-0600", CDT: "-0500", MST: "-0700", MDT: "-0600", PST: "-0800", PDT: "-0700" };
-function date5(value) {
-  const m = /^\s*(?:[a-z]+,?\s+)?(\d{1,2})\s+([a-z]{3})[a-z]*\s+(\d{4}|\d\d)\s+(\d{1,2}):(\d\d)(?::(\d\d))?(?:\s+([+-]\d{4}|[a-z]+))?/i.exec(value);
-  const month = m ? MONTHS.indexOf(m[2].toLowerCase()) : -1;
-  if (!m || month < 0)
-    return value;
-  const n = Number(m[3]), year = m[3].length === 4 ? n : n + (n > 68 ? 1900 : 2e3);
-  const day = new Date(Date.UTC(year, month, Number(m[1])));
-  if (day.getUTCMonth() !== month || Number(m[4]) > 23 || Number(m[5]) > 59 || Number(m[6] ?? 0) > 59)
-    return value;
-  const zone = m[7] ?? "", offset = /^[+-]/.test(zone) ? zone : ZONES[zone.toUpperCase()] ?? "-0000";
-  const name = m[2][0].toUpperCase() + m[2].slice(1).toLowerCase();
-  return `${DAYS[day.getUTCDay()]}, ${m[1].padStart(2, "0")} ${name} ${year} ${m[4].padStart(2, "0")}:${m[5]}:${m[6] ?? "00"} ${offset}`;
-}
-function splitAddresses(value) {
-  const out = [];
-  let quoted = false, comment = 0, angle = false, item = "";
-  for (let i = 0; i < value.length; i++) {
-    const c = value[i];
-    if (c === "\\" && (quoted || comment)) {
-      item += comment ? "" : c + (value[i + 1] ?? "");
-      i++;
-      continue;
-    }
-    if (c === '"' && !comment)
-      quoted = !quoted;
-    else if (!quoted && c === "(") {
-      comment++;
-      continue;
-    } else if (!quoted && comment && c === ")") {
-      comment--;
-      continue;
-    }
-    if (comment)
-      continue;
-    if (!quoted && c === "<")
-      angle = true;
-    else if (!quoted && c === ">")
-      angle = false;
-    if (!quoted && !angle && c === ":")
-      return null;
-    if (!quoted && !angle && c === ",") {
-      out.push(item);
-      item = "";
-    } else
-      item += c;
-  }
-  return [...out, item].map((s) => s.trim()).filter(Boolean);
-}
-function addresses(value) {
-  const items = splitAddresses(value);
-  let dropped = false;
-  const shown = items?.map((item) => {
-    const m = /^((?:"(?:[^"\\]|\\.)*"|[^"<>;])*)<([^<>]*)>\s*(.*)$/s.exec(item) ?? /^()([^\s<>;"]+@[^\s<>;"]+)\s*(.*)$/s.exec(item);
-    if (!m)
-      return decodeWords(item);
-    const name = decodeWords(m[1].replace(/"((?:[^"\\]|\\.)*)"/g, (_, q) => ` ${q.replace(/\\(.)/g, "$1")} `)).trim().replace(/\s+/g, " ");
-    const quoted = /[()<>@,:;.\\"[\]]/.test(name) ? `"${name.replace(/[\\"]/g, "\\$&")}"` : name;
-    if (m[3])
-      dropped = true;
-    return `${quoted ? `${quoted} <${m[2].trim()}>` : m[2].trim()}${m[3] ? ", <>" : ""}`;
-  });
-  return { text: shown ? shown.join(", ") : decodeWords(value), dropped };
-}
-async function readEml(data) {
-  const message = parsePart(binary(data).replace(/^\xef\xbb\xbf/, "").replace(/\r\n?/g, "\n"));
-  const head = [], warnings = [];
-  for (const [name, value] of message.headers) {
-    const kind = name.toLowerCase();
-    if (!["from", "to", "cc", "subject", "date"].includes(kind))
-      continue;
-    const text2 = decodeText(bytes(value)).text;
-    if (kind === "subject")
-      head.push(`${name}: ${decodeWords(text2)}`);
-    else if (kind === "date")
-      head.push(`${name}: ${date5(text2)}`);
-    else {
-      const list3 = addresses(text2);
-      head.push(`${name}: ${list3.text}`);
-      if (list3.dropped)
-        warnings.push(`Some addresses in the ${name} line were not read, because they are not separated by commas. A fact found only there will look unsupported.`);
-    }
-  }
-  const parts = leaves(message, false, 0, []);
-  const inline = parts.filter(({ part }) => !/^\s*attachment/i.test(header(part, "content-disposition")));
-  const body = inline.find((p) => p.type === "text/plain") ?? inline.find((p) => p.type === "text/html");
-  if (!head.length && !body?.part.body.trim())
-    throw new Error("This is not an email message. Export the message as .eml again, or save its text as .txt.");
-  const text = body ? body.type === "text/html" ? htmlText(bodyText(body.part)) : bodyText(body.part) : "";
-  const unread = parts.filter((p) => p !== body && !(inline.includes(p) && (p.type.startsWith("image/") || p.alternative && p.type.startsWith("text/")))).map(({ part, type }) => decodeWords(parameter(header(part, "content-disposition"), "filename") || parameter(header(part, "content-type"), "name")) || type);
-  if (unread.length)
-    warnings.push(`Attachments not read: ${unread.join(", ")}. Save them next to the email as files of their own.`);
-  return { lines: head.concat(splitLines(text)), raw: text, warnings };
-}
-
-// packages/extract/dist/pdf.js
-async function checkStreams(data) {
-  const text = new TextDecoder("latin1").decode(data);
-  let total = 0, end = 0, packed = 0;
-  for (let at = text.indexOf("stream"); at >= 0; at = text.indexOf("stream", at + 6)) {
-    const from = at + 6 + (/^\r?\n/.exec(text.slice(at + 6, at + 8))?.[0].length ?? 0);
-    if (end >= 0 && end < from)
-      end = text.indexOf("endstream", from);
-    let part = data.subarray(from, end < 0 ? data.length : end);
-    for (let layer = 0; layer < 8 && part.length > 2 && (part[0] & 15) === 8 && (part[0] << 8 | part[1]) % 31 === 0; layer++) {
-      if (!layer && (packed += part.length) > data.length)
-        throw new Error("The PDF is damaged: its streams overlap. Get a new copy, or export it to text.");
-      part = await inflate(part, MAX_INFLATED_BYTES, "deflate").catch(() => new Uint8Array());
-      const image = /\/Subtype\s*\/Image\b/.test(text.slice(Math.max(0, at - 1e3), at).split("obj").pop());
-      if (!part || (total += image ? part.length / 25 : part.length) > MAX_INFLATED_BYTES)
-        throw new Error("The PDF unpacks to more than 200 MB. Split it, or export it to text.");
-    }
-  }
-}
-async function readPdf(data) {
-  await checkStreams(data);
-  await import("./pdf.worker.mjs");
-  const pdfjs = await import("./pdf.mjs");
-  const fontMaps = /* @__PURE__ */ new Set();
-  const task = pdfjs.getDocument({
-    data: new Uint8Array(data),
-    // a copy: pdf.js takes the buffer away from its owner
-    verbosity: 0,
-    isEvalSupported: false,
-    enableXfa: false,
-    useWorkerFetch: false,
-    useSystemFonts: false,
-    disableFontFace: true,
-    disableRange: true,
-    disableStream: true,
-    disableAutoFetch: true,
-    isOffscreenCanvasSupported: false,
-    CMapReaderFactory: class {
-      async fetch({ name }) {
-        fontMaps.add(name);
-        throw new Error("not available");
-      }
-    }
-  });
-  try {
-    const pdf = await task.promise.catch((e) => {
-      throw new Error(e.name === "PasswordException" ? "The PDF is password-protected. Remove the password, or export it to text." : "The PDF is damaged or is not a PDF. Get a new copy, or export it to text.");
-    });
-    const lines2 = [], empty = [];
-    let raw = "";
-    for (let n = 1; n <= pdf.numPages; n++) {
-      const page = await pdf.getPage(n);
-      let line = "", hasText = false;
-      for (const item of (await page.getTextContent()).items) {
-        if (!("str" in item))
-          continue;
-        raw += item.str;
-        line += item.str;
-        hasText ||= !!item.str.trim();
-        if (item.hasEOL) {
-          lines2.push(line.trim());
-          line = "";
-        }
-      }
-      lines2.push(line.trim());
-      if (!hasText)
-        empty.push(n);
-      page.cleanup();
-    }
-    if (fontMaps.size)
-      throw new Error(`The PDF uses font encodings that cannot be read here (${[...fontMaps].slice(0, 3).join(", ")}). Export it to text or .docx.`);
-    if (!raw.trim())
-      throw new Error("The PDF holds no text, only images. Run text recognition (OCR) on it, or give the original document.");
-    const warnings = empty.length ? [`Pages without text: ${empty.slice(0, 20).join(", ")}${empty.length > 20 ? " and more" : ""}. If they are scans, run text recognition (OCR) on them.`] : [];
-    return { lines: lines2.filter(Boolean), raw, warnings };
-  } finally {
-    await task.destroy();
-  }
-}
-
-// packages/extract/dist/index.js
-var ExtractError = class extends Error {
-  file;
-  constructor(file2, message) {
-    super(`${file2}: ${message}`);
-    this.file = file2;
-    this.name = "ExtractError";
-  }
-};
-var SUPPORTED = [".docx", ".xlsx", ".eml", ".txt", ".md", ".pdf"];
-var MAX_FILE_BYTES = 50 * 1024 * 1024;
-var TOO_LARGE = "The file is larger than 50 MB. Split it, or convert it to text.";
-var MAX_SEGMENTS = 2e5;
-var MIN_COVERAGE = 0.98;
-async function readText(data) {
-  const { text, replaced } = decodeText(data);
-  if (text.includes("\0"))
-    throw new Error("This is not a plain text file, or it is UTF-16 without a byte order mark. Save it as UTF-8 text.");
-  return { lines: splitLines(text), raw: text, warnings: replaced ? ["Some bytes are not valid UTF-8 and were replaced. Save the file as UTF-8."] : [] };
-}
-var READERS = {
-  ".docx": readDocx,
-  ".xlsx": readXlsx,
-  ".eml": readEml,
-  ".pdf": readPdf,
-  ".txt": readText,
-  ".md": readText
-};
-async function extractBytes(name, data) {
-  try {
-    if (data.length > MAX_FILE_BYTES)
-      throw new Error(TOO_LARGE);
-    const read = READERS[/\.[a-z0-9]+$/.exec(name.toLowerCase())?.[0] ?? ""];
-    if (!read)
-      throw new Error(`This file type is not supported. Convert it to one of: ${SUPPORTED.join(", ")}.`);
-    const { lines: lines2, raw, warnings } = await read(data);
-    const segs = segments(lines2);
-    if (segs.length > MAX_SEGMENTS)
-      throw new Error("The file gives more than 200,000 segments. Split it into smaller files.");
-    const share = coverage(raw, segs);
-    const percent = (Math.floor(share * 1e3) / 10).toFixed(1);
-    if (share < MIN_COVERAGE)
-      throw new Error(`Only ${percent}% of the file's text could be read, so facts in the rest would look unsupported. Copy the missing part into a plain paragraph or table, or save the file as text.`);
-    if (share < 1)
-      warnings.push(`${percent}% of the file's text was read. A fact found only in the rest will look unsupported.`);
-    if (!segs.length)
-      warnings.push("The file holds no text.");
-    return { name, bytes: data.length, sha256: sha256(data), segments: segs, coverage: share, warnings: warnings.map((w) => `${name}: ${w}`) };
-  } catch (e) {
-    throw new ExtractError(name, e instanceof Error ? e.message : String(e));
-  }
-}
-
-// packages/extract/dist/node.js
-async function list2(dir, prefix = "", out = []) {
-  for (const entry of await readdir(dir, { withFileTypes: true })) {
-    const name = prefix + entry.name;
-    if (entry.isDirectory() && !hidden(name))
-      await list2(join(dir, entry.name), `${name}/`, out);
-    else
-      out.push(name);
-  }
-  return out;
-}
-var hidden = (name) => /(^|\/)(\.|~\$)[^/]*$/.test(name);
-var LeavesFolder = class extends ExtractError {
-};
-async function loadSources(dir) {
-  const out = { sources: {}, files: {}, skipped: [], warnings: [] };
-  let root, names;
-  try {
-    root = await realpath(dir);
-    names = (await list2(root)).sort();
-  } catch (e) {
-    throw new ExtractError(dir, `The folder cannot be read (${e.code}). Check the path and its permissions.`);
-  }
-  for (const name of names) {
-    if (hidden(name)) {
-      out.skipped.push({ name, reason: "Hidden and temporary files are not read.", unreadable: false });
-      continue;
-    }
-    const supported = SUPPORTED.some((e) => name.toLowerCase().endsWith(e));
-    try {
-      const path = await realpath(join(root, name)).catch(() => {
-        throw new ExtractError(name, "The file cannot be opened. Check its permissions, or replace the link with the file.");
-      });
-      const inside2 = relative(root, path);
-      if (inside2 === ".." || inside2.startsWith(`..${sep}`) || isAbsolute(inside2)) {
-        throw new LeavesFolder(name, "This is a link to a place outside the folder. Replace it with a copy of the file, or remove it.");
-      }
-      const info = await stat(path);
-      if (info.isDirectory()) {
-        out.skipped.push({ name, reason: "This is a link to a folder. Its files are read under their own names.", unreadable: false });
-        continue;
-      }
-      if (!supported) {
-        out.skipped.push({ name, reason: `This file type is not supported. Supported types: ${SUPPORTED.join(", ")}.`, unreadable: false });
-        continue;
-      }
-      if (!info.isFile())
-        throw new ExtractError(name, "This is not a regular file. Replace it with a copy of the file.");
-      if (info.size > MAX_FILE_BYTES)
-        throw new ExtractError(name, TOO_LARGE);
-      const data = await readFile(path).catch(() => {
-        throw new ExtractError(name, "The file cannot be opened. Check its permissions.");
-      });
-      const file2 = await extractBytes(name, data);
-      out.sources[name] = file2.segments;
-      out.files[name] = { sha256: file2.sha256, bytes: file2.bytes };
-      out.warnings.push(...file2.warnings);
-    } catch (e) {
-      if (e instanceof LeavesFolder || !(e instanceof ExtractError))
-        throw e;
-      out.skipped.push({ name, reason: e.message, unreadable: supported });
-    }
-  }
-  if (!Object.keys(out.sources).length) {
-    const why = out.skipped.filter((s) => s.unreadable).slice(0, 3).map((s) => s.reason).join(" ");
-    throw new ExtractError(dir, `No source file could be read. ${why || `Supported types: ${SUPPORTED.join(", ")}.`}`);
-  }
-  return out;
-}
-
-// packages/mcp/src/store.ts
-var Fail = class extends Error {
-};
-var sha2562 = (data) => createHash("sha256").update(data).digest("hex");
-var projectDir = (fallback = process.cwd()) => realpathSync(process.env["CLAUDE_PROJECT_DIR"] || fallback);
-var inside = (root, path) => {
-  const r = relative2(root, path);
-  return r !== ".." && !r.startsWith(`..${sep2}`) && !isAbsolute2(r);
-};
-function readBoard(root, id) {
-  if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) throw new Fail("Invalid blackboard_id. Pass the ID exactly as bb_list shows it.");
-  let store, statePath, raw;
-  try {
-    store = realpathSync(join2(root, ".blackboard"));
-    statePath = realpathSync(join2(root, ".blackboard", id, "state.json"));
-  } catch {
-    throw new Fail(`Blackboard not found: ${id}. Call bb_list to see available boards.`);
-  }
-  if (!inside(root, store) || !inside(store, statePath) || basename(statePath) !== "state.json") {
-    throw new Fail(`Blackboard ${id} is a link that leaves .blackboard/ or the project directory. Replace it with a real folder under .blackboard/.`);
-  }
-  let json2, loaded;
-  try {
-    raw = readFileSync(statePath);
-    json2 = JSON.parse(raw.toString("utf8"));
-    loaded = loadBoard(json2, "mcp");
-  } catch {
-    throw new Fail(`state.json of blackboard ${id} cannot be read as a board. Retry if a write was in progress, otherwise restore the file.`);
-  }
-  return { id, dir: dirname(statePath), statePath, hash: sha2562(raw), json: json2, board: loaded.board, embedded: loaded.sources };
-}
-function readSidecar(dir) {
-  try {
-    const json2 = JSON.parse(readFileSync(join2(dir, "kasauti.json"), "utf8"));
-    return typeof json2 === "object" && json2 !== null ? json2 : null;
-  } catch {
-    return null;
-  }
-}
-async function resolveSources(root, board, dir) {
-  if (dir === void 0) {
-    if (!Object.keys(board).length) throw new Fail("No source text. Pass sources_dir, or register documents with bb_add_document.");
-    return { sources: board, dir: null, skipped: [], warnings: [] };
-  }
-  let real;
-  try {
-    real = realpathSync(resolve(root, dir));
-  } catch {
-    throw new Fail("sources_dir does not exist. Pass a folder inside the project that holds the source documents.");
-  }
-  if (!inside(root, real)) throw new Fail("sources_dir is outside the project directory. Copy the documents into the project and pass that folder.");
-  if (!statSync(real).isDirectory()) throw new Fail("sources_dir is not a folder. Pass the folder that holds the source documents.");
-  const loaded = await loadSources(real);
-  return { ...loaded, dir: relative2(root, real).split(sep2).join("/") || "." };
-}
-async function check2(root, id, sourcesDir) {
-  const stored = readBoard(root, id);
-  const remembered = readSidecar(stored.dir)?.sources_dir;
-  const src = await resolveSources(root, stored.embedded, sourcesDir ?? (typeof remembered === "string" ? remembered : void 0));
-  return { ...stored, src, result: assay(stored.board, src.sources, { files: src.files }) };
-}
-function writeAtomic(path, data, mode = 420, beforeRename) {
-  const tmp = join2(dirname(path), `.kasauti-${randomUUID()}.tmp`);
-  try {
-    writeFileSync(tmp, data, { flag: "wx", mode });
-    beforeRename?.();
-    renameSync(tmp, path);
-  } finally {
-    rmSync(tmp, { force: true });
-  }
-}
 
 // packages/mcp/src/index.ts
 console.log = console.info = console.debug = console.warn = console.error;
@@ -38767,7 +36771,7 @@ server.registerTool("ks_assay", {
   const c = { ...stored, src, result: assay(stored.board, src.sources, { files: src.files }) };
   if (write_sidecar !== false) {
     const sidecar = toSidecar(c.result, src.sources, { boardId: blackboard_id2, stateSha256: c.hash, assayedAt: (/* @__PURE__ */ new Date()).toISOString() });
-    writeAtomic(join3(c.dir, "kasauti.json"), JSON.stringify({ ...sidecar, ...src.dir !== null && { sources_dir: src.dir } }));
+    writeAtomic(join(c.dir, "kasauti.json"), JSON.stringify({ ...sidecar, ...src.dir !== null && { sources_dir: src.dir } }));
   }
   const all = flaggedOf(c), flagged = fill(all, 50, (r) => brief(c, r));
   const s = c.result.summary, headings = c.result.entries.filter((r) => r.heading_only).length;
@@ -38798,7 +36802,7 @@ server.registerTool("ks_flagged", {
   },
   annotations: readOnly
 }, ({ blackboard_id: blackboard_id2, sources_dir: sources_dir2, verdict, offset = 0, limit = 50 }) => reply(async () => {
-  const c = await check2(projectDir(), blackboard_id2, sources_dir2);
+  const c = await check(projectDir(), blackboard_id2, sources_dir2);
   const all = flaggedOf(c, verdict), flagged = fill(all.slice(offset), limit, (r) => brief(c, r));
   const next = offset + flagged.length;
   return { ...sourcesUsed(c.src), total: all.length, offset, next_offset: next < all.length ? next : null, flagged };
@@ -38808,7 +36812,7 @@ server.registerTool("ks_explain", {
   inputSchema: { blackboard_id, sources_dir, entry: external_exports.string().describe("Entry id or uid.") },
   annotations: readOnly
 }, ({ blackboard_id: blackboard_id2, sources_dir: sources_dir2, entry }) => reply(async () => {
-  const c = await check2(projectDir(), blackboard_id2, sources_dir2);
+  const c = await check(projectDir(), blackboard_id2, sources_dir2);
   const byUid = c.result.entries.filter((r) => r.uid === entry);
   const found = byUid.length ? byUid : c.result.entries.filter((r) => r.id === entry);
   if (!found.length) throw new Fail("No entry has that id or uid. Call ks_flagged or bb_get_state to see the entries.");
@@ -38859,7 +36863,7 @@ server.registerTool("ks_safe_context", {
   },
   annotations: readOnly
 }, ({ blackboard_id: blackboard_id2, sources_dir: sources_dir2, query, max_entries, include_weak }) => reply(async () => {
-  const c = await check2(projectDir(), blackboard_id2, sources_dir2);
+  const c = await check(projectDir(), blackboard_id2, sources_dir2);
   const safe = safeContext(c.board, c.result, c.src.sources, { query, maxEntries: max_entries, includeWeak: include_weak });
   const entries = fill(safe.entries, safe.entries.length, ({ index: _, ...e }) => ({
     ...e,
@@ -38882,7 +36886,7 @@ server.registerTool("ks_gate", {
   },
   annotations: readOnly
 }, ({ blackboard_id: blackboard_id2, sources_dir: sources_dir2, ...policy }) => reply(async () => {
-  const c = await check2(projectDir(), blackboard_id2, sources_dir2);
+  const c = await check(projectDir(), blackboard_id2, sources_dir2);
   const unread = c.src.skipped.filter((s) => s.unreadable).map((s) => s.name);
   if (unread.length) throw new Fail(`The gate gives no result, because ${unread.length} of the source files could not be read: ${unread.slice(0, 5).join(", ")}. Fix the file, or take it out of the folder if no entry cites it.`);
   return { ...gate(c.result, policy), ...sourcesUsed(c.src), limits: LIMITS };
@@ -38893,19 +36897,19 @@ server.registerTool("ks_check_text", {
   annotations: readOnly
 }, ({ text, blackboard_id: blackboard_id2, sources_dir: sources_dir2 }) => reply(async () => {
   let src;
-  if (blackboard_id2 !== void 0) src = (await check2(projectDir(), blackboard_id2, sources_dir2)).src;
+  if (blackboard_id2 !== void 0) src = (await check(projectDir(), blackboard_id2, sources_dir2)).src;
   else if (sources_dir2 !== void 0) src = await resolveSources(projectDir(), {}, sources_dir2);
   else throw new Fail("Pass blackboard_id or sources_dir, so there is something to check the text against.");
-  const { sentences: sentences2, counts } = checkAnswer(text, src.sources);
+  const { sentences, counts } = checkAnswer(text, src.sources);
   const rank = (v) => v === "context" ? 99 : v === "grounded" ? 98 : SEVERITY.indexOf(v);
-  const ordered = sentences2.map((s, i) => ({ sentence: i + 1, ...s })).sort((a, b) => rank(a.verdict) - rank(b.verdict) || a.sentence - b.sentence);
+  const ordered = sentences.map((s, i) => ({ sentence: i + 1, ...s })).sort((a, b) => rank(a.verdict) - rank(b.verdict) || a.sentence - b.sentence);
   const shown = fill(ordered, 100, (s) => ({
     ...s,
     text: clip(s.text, 500),
     reasons: s.reasons.slice(0, 6).map((x) => clip(x, 300)),
     passages: s.verdict === "context" ? [] : s.passages.slice(0, 1).map((p) => passage(p, 300))
   }));
-  return { ...sourcesUsed(src), counts, sentences: shown, truncated: shown.length < sentences2.length, limits: LIMITS };
+  return { ...sourcesUsed(src), counts, sentences: shown, truncated: shown.length < sentences.length, limits: LIMITS };
 }));
 server.registerTool("ks_tag", {
   description: "Opt-in, and the only tool that changes state.json: tags each entry kasauti:<verdict>. Ask the user first. Needs a current ks_assay and confirm: true. A running blackboard-mcp keeps the board in memory and drops these tags at its next write, so tag after the analysis is finished.",
@@ -38919,7 +36923,7 @@ server.registerTool("ks_tag", {
   const changed = () => new Fail("state.json or the sources changed since the assay. Call ks_assay again, review the result, then ks_tag.");
   if (!sidecar) throw new Fail("Call ks_assay on this board first, with write_sidecar true.");
   if (sidecar.state_sha256 !== stored.hash) throw changed();
-  const c = await check2(root, blackboard_id2);
+  const c = await check(root, blackboard_id2);
   if (c.hash !== stored.hash || c.result.entries.some((r) => sidecar.entries?.[r.uid]?.verdict !== r.verdict)) throw changed();
   const entries = c.json["entries"];
   for (const r of c.result.entries) {
@@ -38927,10 +36931,10 @@ server.registerTool("ks_tag", {
     entries[r.index]["tags"] = [...Array.isArray(old) ? old.filter((t) => !String(t).startsWith("kasauti:")) : [], `kasauti:${r.verdict}`];
   }
   const next = JSON.stringify(c.json, null, 2);
-  writeAtomic(c.statePath, next, statSync2(c.statePath).mode & 511, () => {
-    if (sha2562(readFileSync2(c.statePath)) !== c.hash) throw changed();
+  writeAtomic(c.statePath, next, statSync(c.statePath).mode & 511, () => {
+    if (sha256(readFileSync(c.statePath)) !== c.hash) throw changed();
   });
-  writeAtomic(join3(c.dir, "kasauti.json"), JSON.stringify({ ...sidecar, state_sha256: sha2562(next) }));
+  writeAtomic(join(c.dir, "kasauti.json"), JSON.stringify({ ...sidecar, state_sha256: sha256(next) }));
   return { tagged: entries.length, note: "A running blackboard-mcp keeps boards in memory: its next write to this board drops these tags." };
 }));
 await server.connect(new StdioServerTransport());

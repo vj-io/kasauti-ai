@@ -161,7 +161,7 @@ The questions and rules for both are in [`bench/`](bench/README.md), written bef
 
 - `packages/core` has no dependencies. It reproduces a Python reference on 4,430 entries of the published boards, entry by entry, and on random boards in every build.
 - `packages/extract` reads the file formats with limits on size and nesting. Boards, documents and file names are treated as hostile input.
-- The MCP server, the plugin and the command line are single files. None of them uses the network.
+- The MCP server, the plugin and the command line are bundled, so they install no dependencies. None of them uses the network.
 - Decisions are recorded in [`docs/architecture/adr.md`](docs/architecture/adr.md). Changes made to the reference are listed in [`reference/README.md`](reference/README.md).
 
 ```bash
