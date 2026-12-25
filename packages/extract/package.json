@@ -25,6 +25,13 @@
     "dist"
   ],
   "dependencies": {
-    "@kasauti/core": "0.1.0"
+    "@kasauti/core": "0.1.0",
+    "pdfjs-dist": "4.8.69"
+  },
+  "imports": {
+    "#inflate": {
+      "browser": "./dist/inflate.browser.js",
+      "default": "./dist/inflate.node.js"
+    }
   }
 }
