@@ -17,7 +17,7 @@ The mutations change exactly the features the detector reads, so high recall on 
 | date_shift | 270/271 = 99.6% (95% interval 97.9% to 99.9%) | grounded 1, ungrounded 270 | met |
 | section_shift | 209/209 = 100.0% (95% interval 98.2% to 100.0%) | ungrounded 209 | met |
 | unknown_document | 300/300 = 100.0% (95% interval 98.7% to 100.0%) | ungrounded 300 | met |
-| invented_item_numbered | 298/300 = 99.3% (95% interval 97.6% to 99.8%) | unanchored 1, ungrounded 298, weak 1 | none set |
+| invented_item_numbered | 299/300 = 99.7% (95% interval 98.1% to 99.9%) | ungrounded 299, weak 1 | none set |
 
 ## False positives on controls
 
@@ -65,7 +65,7 @@ Verdict changed, by group: all numbers present 13/65; a number missing 94/94; no
 
 ## The unit rule was changed after the first run
 
-In the first run (`track_b_first_run.md`) the `unit_reformat` control missed its target: the reference read "425 bps" as 425, 4.25 and 4.25%, and asked for all three. `bare_digits` in `reference/kasauti.py` fixes that. The fix follows from what the notation means and was not fitted to cases, but it was made after seeing them, so the `unit_reformat` line is a regression check and not a held-out result. The cases are the same frozen file. Cases of this kind that still carry a number flag: 0.
+In the first run (`track_b_first_run.md`) the `unit_reformat` control missed its target: the reference read "425 bps" as 425, 4.25 and 4.25%, and asked for all three. `bare_digits` in `reference/kasauti.py` fixes that. The fix follows from what the notation means and was not fitted to cases, but it was made after seeing them, so the `unit_reformat` line is a regression check and not a held-out result. A later change stopped invented numbers from vouching for each other in the arithmetic exemption; it moved one case of `invented_item_numbered`. The cases are the same frozen file. Cases of this kind that still carry a number flag: 0.
 
 ## How much of `light_paraphrase` could fail
 
@@ -99,10 +99,9 @@ The generator labels this only for `number_swap`, `amount_scale` and `date_shift
 | case | verdict | new numbers in no source but derivable (exempt) | new numbers present in the cited document |
 |---|---|---|---|
 | date_shift-0102 | grounded | 1995 | none |
-| invented_item_numbered-0231 | unanchored | 1.02, 2051, 3237000 | 21 |
 | invented_item_numbered-0288 | weak | 187000, 2034 | 11, 2.4 |
 
-A number is exempt when some sum, difference, product or ratio of two other numbers in the entry is within tolerance of it (`_derivable` in `reference/kasauti.py`). With several numbers in an entry, an invented amount or year can pass this way.
+A number is exempt when some sum, difference, product or ratio of two other numbers in the entry, both in a source, is within tolerance of it (`_derivable` in `reference/kasauti.py`). With several numbers in an entry, an invented amount or year can pass this way.
 
 ## Limits
 

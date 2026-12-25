@@ -182,10 +182,15 @@ def check_entry(ix: Index, e: dict) -> dict:
         if typ == 'observation': nums -= bare_digits(content, ix.all_nums)
         for t in sorted(nums):
             if t in ix.doc_nums[doc]: continue
-            if t in ix.all_nums: elsewhere.append(t); continue
-            others = [v for v in vals if _fmt(v) != t[1:]]
-            if _derivable(float(t[1:]), others): continue          # computed inside the entry, not fabricated
-            absent.append(t)
+            (elsewhere if t in ix.all_nums else absent).append(t)
+        # A number computed inside the entry is not fabricated. In an observation the numbers it is computed from
+        # must come from a source or be computed themselves: an invented number cannot vouch for another.
+        known = [v for v in vals if typ != 'observation' or '#' + _fmt(v) in ix.all_nums]
+        while len(vals) <= 100:                                    # quadratic; the published entries hold at most 21 numbers
+            computed = [t for t in absent if _derivable(float(t[1:]), [v for v in known if _fmt(v) != t[1:]])]
+            if not computed: break
+            absent = [t for t in absent if t not in computed]
+            known = sorted(known + [float(t[1:]) for t in computed])
         for kind, num in SECREF.findall(content):
             ref = f'{kind.lower()} {num.lower()}'
             # 'Section 6.1' is not 'Section 6.14'. Other entries keep the looser test: their flags decide nothing, and golden/ is frozen.

@@ -55,7 +55,7 @@ def main():
 
 def summary(rows, boards):
     out = ['# Track A: hygiene of the published example boards\n',
-           f'Written by `bench/track_a_hygiene/run.py`. {len(rows)} boards, the ones in the upstream `examples/` folder. '
+           f'Written by `bench/track_a_hygiene/run.py`. {len(rows)} boards, the ones in the `examples` folder upstream. '
            'The v2.0 release archives hold no blackboards (the coordinator checked each archive\'s file list; this script did not), '
            'so nothing beyond these boards is reported. No correlation with LAB scores is claimed from this few points.\n',
            '"Unsupported" means the reference verdict `ungrounded` on an observation. It is a tool verdict, not a human label; '

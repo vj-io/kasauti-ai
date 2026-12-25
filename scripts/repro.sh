@@ -11,7 +11,8 @@ LAB_SHA="5f5ff55d1cf8d90bed61d290561912efa453da44"
 mkdir -p "$WORK"
 if [ ! -d "$WORK/irys/.git" ]; then
   git clone --filter=blob:none --no-checkout https://github.com/dl1683/irys-stateful-swarms.git "$WORK/irys"
-  git -C "$WORK/irys" sparse-checkout set --no-cone '/examples/*/swarm/blackboard_iter_12_final.json'
+  git -C "$WORK/irys" sparse-checkout set --no-cone \
+    '/examples/*/swarm/blackboard_iter_12_final.json' /src/swarm/section_index.py /src/swarm/models.py
   git -C "$WORK/irys" checkout "$IRYS_SHA" 2>/dev/null || git -C "$WORK/irys" checkout
 fi
 if [ ! -d "$WORK/lab/.git" ]; then
@@ -29,4 +30,7 @@ python3 "$ROOT/reference/run_examples.py" "$WORK/irys" "$WORK/lab" "$OUT"
 python3 "$ROOT/reference/quote_audit.py"  "$WORK/irys" "$WORK/lab" "$OUT/quote_audit.json"
 python3 "$ROOT/reference/revision_sim.py" "$WORK/irys" "$WORK/lab" "$OUT/revision_sim.json"
 if [ "${GOLDEN:-0}" = "1" ]; then python3 "$ROOT/reference/make_golden.py" "$WORK/irys" "$WORK/lab" "$ROOT/golden"; fi
+# Why one reader wrote unsupported entries. Needs pandoc, which the framework itself uses to read Word files.
+if command -v pandoc >/dev/null; then python3 -B "$ROOT/bench/root_cause/run.py" "$WORK/irys" "$WORK/lab"
+else echo "Skipped bench/root_cause: install pandoc to run it."; fi
 echo "Done. Results in $OUT"

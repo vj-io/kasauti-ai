@@ -12,6 +12,7 @@ const GENERATED = [
   "_work/",         // scripts/repro.sh downloads the public boards here
   "dist/",          // npm run build output
   "out/",           // report output folders named in the docs
+  "bench/results/reference/", // scripts/repro.sh output, compared with bench/results/reference-expected/
   "bench/_data/",   // benchmark inputs written by bench runs
   "answers/",       // the absent-content probe: answers saved by hand by whoever runs it
   ".blackboard/",   // runtime store of the agent being checked, created by blackboard-mcp

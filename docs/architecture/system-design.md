@@ -149,7 +149,9 @@ Steps 3 and 4 run only when the document was resolved.
 **Derivable.** A number is derivable if it equals, within 0.5% or 0.011 absolute, one of
 `a+b`, `|a−b|`, `a×b`, `a×b/100`, `a×b/10000`, `a/b`, `b/a`, `a/b×100`, `b/a×100` for two other
 numbers `a`, `b` in the same entry. Example: "$387,420 plus $1,245 in costs, totalling $388,665".
-This stops a sum computed inside an observation from being called a fabrication.
+This stops a sum computed inside an observation from being called a fabrication. In an observation,
+`a` and `b` must themselves be in a source, or be derivable from numbers that are: invented numbers
+cannot vouch for each other. Entries with more than 100 numbers get no derivation.
 
 **Diacritics.** `fold(text)` applies Unicode NFKD and removes combining marks U+0300–U+036F. It is
 applied to source text and to entry content before word tokenisation and before the unseen-term

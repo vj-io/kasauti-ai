@@ -71,7 +71,8 @@ export function checkEntry(corpus: Corpus, entry: Entry): Check {
   const doc = resolveDocument(corpus, cited);
   const observation = entry.type === "observation";
   const { anchors, alternates, covered, mass } = anchor(corpus, entry.content, doc);
-  const flags: string[] = [], absent: string[] = [], elsewhere: string[] = [];
+  const flags: string[] = [], elsewhere: string[] = [];
+  let absent: string[] = [];
   let missingRef = false;
 
   if (cited && doc === null) flags.push(`unknown_document:${cited}`);
@@ -82,8 +83,16 @@ export function checkEntry(corpus: Corpus, entry: Entry): Check {
     const bare = observation ? bareDigits(entry.content, corpus.allNumbers) : null;
     for (const t of hard) {
       if (source.numbers.has(t) || bare?.has(t)) continue;
-      if (corpus.allNumbers.has(t)) { elsewhere.push(t); continue; }
-      if (values.length > MAX_VALUES || !derivable(Number(t.slice(1)), values.filter((v) => formatNumber(v) !== t.slice(1)))) absent.push(t);
+      (corpus.allNumbers.has(t) ? elsewhere : absent).push(t);
+    }
+    // A number computed inside the entry is not fabricated. In an observation the numbers it is computed from
+    // must come from a source or be computed themselves: an invented number cannot vouch for another.
+    let known = values.filter((v) => !observation || corpus.allNumbers.has(`#${formatNumber(v)}`));
+    while (values.length <= MAX_VALUES) {
+      const computed = absent.filter((t) => derivable(Number(t.slice(1)), known.filter((v) => formatNumber(v) !== t.slice(1))));
+      if (!computed.length) break;
+      absent = absent.filter((t) => !computed.includes(t));
+      known = [...known, ...computed.map((t) => Number(t.slice(1)))].sort((a, b) => a - b);
     }
     for (const [, kind, num] of entry.content.matchAll(SECTION_REF)) {
       const ref = `${kind!.toLowerCase()} ${num!.toLowerCase()}`;

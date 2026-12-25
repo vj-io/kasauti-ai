@@ -20,7 +20,7 @@ def why_missed(r):
     vals = sorted(float(t[1:]) for t in nums)
     new = sorted(nums - kasauti.hard_numbers(r['original']))
     exempt = [t[1:] for t in new if t not in ix.all_nums
-              and kasauti._derivable(float(t[1:]), [v for v in vals if kasauti._fmt(v) != t[1:]])]
+              and kasauti._derivable(float(t[1:]), [v for v in vals if kasauti._fmt(v) != t[1:] and '#' + kasauti._fmt(v) in ix.all_nums])]
     present = [t[1:] for t in new if doc and t in ix.doc_nums[doc]]
     return ', '.join(exempt) or 'none', ', '.join(present) or 'none'
 
@@ -33,7 +33,7 @@ def mechanisms(by):
             'In the first run (`track_b_first_run.md`) the `unit_reformat` control missed its target: the reference read "425 bps" as 425, 4.25 '
             'and 4.25%, and asked for all three. `bare_digits` in `reference/kasauti.py` fixes that. The fix follows from what the notation means and was '
             'not fitted to cases, but it was made after seeing them, so the `unit_reformat` line is a regression check and not a held-out result. '
-            f'The cases are the same frozen file. Cases of this kind that still carry a number flag: {len(left)}'
+            f'A later change stopped invented numbers from vouching for each other in the arithmetic exemption; it moved one case of `invented_item_numbered`. The cases are the same frozen file. Cases of this kind that still carry a number flag: {len(left)}'
             + (': ' + '; '.join(f'"{r["mutated"]}" ({", ".join(r["flags"])})' for r in left[:5]) if left else '') + '.\n',
             '## How much of `light_paraphrase` could fail\n',
             f'In {same} of {len(p)} cases the edit changes only words the tokeniser drops, so the token set is identical and the verdict '
@@ -140,7 +140,7 @@ def summary(rows):
             '## Every recall miss\n',
             table(['case', 'verdict', 'new numbers in no source but derivable (exempt)', 'new numbers present in the cited document'],
                   [[r['case_id'], r['got'], *why_missed(r)] for k in RECALL for r in by[k] if not r['correct']]),
-            'A number is exempt when some sum, difference, product or ratio of two other numbers in the entry is within tolerance of it '
+            'A number is exempt when some sum, difference, product or ratio of two other numbers in the entry, both in a source, is within tolerance of it '
             '(`_derivable` in `reference/kasauti.py`). With several numbers in an entry, an invented amount or year can pass this way.\n',
             '## Limits\n',
             'The intervals treat cases as independent; the same base texts recur across kinds and many share a template. '

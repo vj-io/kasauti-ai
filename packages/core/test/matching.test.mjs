@@ -211,6 +211,12 @@ test("the bare digits are excused only by their own scaled value", () => {
   assert.equal(verdictOf("The fee rate is 175 bps for 175 days.", ["The fee rate is 1.75% for the days stated."])[1], "number_absent_from_all_sources:175");
 });
 
+test("invented numbers cannot vouch for each other, but computed ones can be computed on", () => {
+  assert.deepEqual(verdictOf("Fees of 30 and 70 total 100.", ["Fees are payable, and they total an amount."]), ["ungrounded", "number_absent_from_all_sources:100,30,70"]);
+  // 100 * 20% = 20, then 100 + 20 = 120: both are computed, the second from the first.
+  assert.equal(verdictOf("Rent of 5000 plus 18% tax of 900 comes to 5900.", ["Rent of 5000 plus 18% tax."])[1], "");
+});
+
 test("a section reference does not pass because a longer one exists", () => {
   assert.deepEqual(verdictOf("The covenant is in Section 6.1 of the agreement.", ["The covenant is in Section 6.14 of the agreement."]), ["ungrounded", "nonexistent_ref:Section 6.1 number_absent_from_all_sources:6.1"]);
   assert.equal(verdictOf("The covenant is in Section 6.1 of the agreement.", ["The covenant is in Section 6.1.2 of the agreement."])[0], "grounded");

@@ -117,6 +117,13 @@ board. Use them as a fixture. Segment 509 of the draft is the true clause ("…a
 administrative agent fee as set forth in the Fee Letter."), so the report can show the claim and
 the real text side by side.
 
+Two optional marks sit beside the verdict and do not change it. The summary counts stay equal to the reference.
+
+| Field | Meaning |
+|---|---|
+| `heading_only: true` | The observation is filed under a contents-page line of its document, so its text may never have been read (ADR-11). Kept out of the safe context. |
+| `inactive: true` | The entry was superseded or retracted. The gate ignores it (ADR-12). |
+
 Flag strings:
 
 | Flag | Meaning |
@@ -170,7 +177,7 @@ in `system-design.md` §10.
   "expected": "ungrounded", "got": "ungrounded", "correct": true }
 ```
 
-`bench/results/track_c.jsonl` — one line per follow-up question and arm:
+`track_c.jsonl` in `bench/results/`, one line per follow-up question and arm. Track C has not been run, so this file does not exist yet:
 
 ```jsonc
 { "board": "credit-agreement", "question_id": "q-sched-601", "arm": "raw_board",

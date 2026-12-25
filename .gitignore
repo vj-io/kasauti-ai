@@ -2,6 +2,7 @@ node_modules/
 dist/
 _work/
 bench/_data/
+bench/results/reference/
 *.tsbuildinfo
 __pycache__/
 .DS_Store

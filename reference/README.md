@@ -38,3 +38,7 @@ benchmark Track B, so that control's later result is not held out. No golden val
 
 Two smaller changes came from the unit tests. "2bn" is now read as two billion, as the design says. "Section 6.1" in an observation no longer passes
 because the document has a Section 6.14. No golden value changed.
+
+The last change closes a gap in the arithmetic exemption. "Fees of 30 and 70 total 100" passed against a document with none of those numbers,
+because each could be computed from the other two. In an observation, the numbers a figure is computed from must now come from a source or be
+computed themselves. The gap was found while writing the upstream patch. No golden value changed.
