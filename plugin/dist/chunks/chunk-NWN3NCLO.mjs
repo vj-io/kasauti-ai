@@ -1749,7 +1749,8 @@ async function checkStreams(data) {
     const from = at + 6 + (/^\r?\n/.exec(text.slice(at + 6, at + 8))?.[0].length ?? 0);
     if (end >= 0 && end < from)
       end = text.indexOf("endstream", from);
-    let part = data.subarray(from, end < 0 ? data.length : end);
+    const to = end < 0 ? data.length : end - (/\r?\n$|\r$/.exec(text.slice(Math.max(from, end - 2), end))?.[0].length ?? 0);
+    let part = data.subarray(from, to);
     for (let layer = 0; layer < 8 && part.length > 2 && (part[0] & 15) === 8 && (part[0] << 8 | part[1]) % 31 === 0; layer++) {
       if (!layer && (packed += part.length) > data.length)
         throw new Error("The PDF is damaged: its streams overlap. Get a new copy, or export it to text.");

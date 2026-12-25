@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-python@v7
-        with: { python-version: "3.12" }
+        with: { python-version: "3.14" # the version golden/ was made with; older ones print one email header differently }
       - run: npm ci
       - run: npm run build
       - name: Python reference and TypeScript port agree on random boards
