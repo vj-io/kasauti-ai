@@ -45,6 +45,27 @@ test("checkAnswer: a sentence with nothing to check is context", () => {
   assert.equal(checkAnswer("The loan amount stated.", {}).sentences[0].verdict, "unanchored");
 });
 
+test("checkAnswer: a one-digit amount with a unit is a fact", () => {
+  const src = { "invoice.txt": ["1. Goods: 40 boxes at Rs 500 each.", "GST at 5% is added.", "The warranty is for two years.", "A discount of 200 bps applies to the 7 regular buyers."] };
+  const one = (s, from = src) => checkAnswer(s, from).sentences[0];
+  assert.deepEqual([one("GST at 5% is added.").verdict, one("GST at five per cent is added.").reasons, one("The warranty is for 2 years.").reasons, one("The discount is 2%.").reasons], ["grounded", [], [], []]);
+  assert.deepEqual([one("GST at 7% is added.").verdict, one("GST at 7% is added.").reasons], ["weak", ['No source document says "7%". Check it yourself.']]); // 7 buyers, not 7%
+  assert.deepEqual([one("Delivery costs Rs 9.").verdict, one("Delivery costs Rs 9.").reasons], ["ungrounded", ['"Rs 9" does not appear in any source document.']]);
+  assert.equal(one("The warranty is for 9 years.").verdict, "ungrounded");
+  for (const s of ["Pay Rs 9 lakh.", "Pay $9,000.", "Pay $9.50.", "Growth was 19%.", "It is 3.9%."]) assert.ok(!one(s).reasons.some((r) => /"[^"]*9[^"]*"/.test(r)), s); // part of a longer number: the assay checks it
+  assert.deepEqual(one("One day this will matter to buyers.").reasons, []);
+  assert.equal(one("There are 9 of them.").verdict, "context"); // no unit
+  assert.match(one("The rate is 5%.", { "rates.xlsx": ["Rate | 0.05"] }).reasons[0], /No source document says "5%"/); // a percent cell holds 0.05
+  assert.equal(one("Fees rose by 5%.", { a: ["Fees were 100 and are now 105."] }).verdict === "ungrounded", true);
+  assert.equal(one("Fees rose from 100 to 105, or 5%.", { a: ["Fees were 100 and are now 105."] }).verdict, "weak"); // computed from sourced numbers
+});
+
+test("citations: code is compared only within its sentence", () => {
+  assert.deepEqual(status("The value `v1 = 1` is set at src/a.ts:1. See src/a.ts:30 for the rest."), [["exact", 1], ["unverified", null]]);
+  assert.deepEqual(status("The value is `v5 = 5`. It is set at src/a.ts:5."), [["exact", 5]]);
+  assert.deepEqual(status("The value `v5 = 5. Then` is at src/a.ts:5."), [["wrong", null]]); // a full stop in the code does not split it
+});
+
 const FILE = Array.from({ length: 40 }, (_, i) => `const v${i + 1} = ${i + 1};`).join("\n");
 const read = (p) => (p === "src/a.ts" ? FILE : p === "crlf.txt" ? "one\r\ntwo   spaced\r\nthree" : null);
 const cite = (s) => checkCitations(s, read);

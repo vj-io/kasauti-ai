@@ -704,6 +704,20 @@ ${sources[doc][i].replace(/\s+/g, " ").trim()}`).slice(0, 16);
 // packages/core/dist/answer.js
 var ALL = "sources";
 var sentences = (text) => text.split(/\r\n|\r|\n/).flatMap((l) => l.replace(/^\s*(?:[-*•>]+|#+|\d{1,2}[.)])\s+/, "").replace(/\*\*|__|`/g, "").split(/(?<=[.!?]["”')\]]?)(?<!\b(?:No|Mr|Mrs|Ms|Dr|Rs|vs|Inc|Ltd|Co|Art|Sec|[A-Z])\.)\s+(?=["“'(\[]?[A-Z₹$\d])/)).map((s) => s.trim()).filter(Boolean);
+var DIGITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+var ONE = `([0-9](?:\\.0+)?|${DIGITS.slice(1).join("|")})`;
+var SMALL = [
+  [new RegExp(`(?<![\\w.,])${ONE}\\s?(%|per\\s?cent\\b|percent\\b)`, "gi"), "%"],
+  [new RegExp(`(?:\u20B9|\\$|\u20AC|\xA3|\\b(?:Rs\\.?|INR|USD|EUR|GBP))\\s?${ONE}(?![\\d,.]*\\d|\\s?(?:%|k|m|mm|bn|b|lakhs?|crores?|thousand|million|billion)\\b)`, "gi"), "money"],
+  [new RegExp(`(?<![\\w.,])${ONE}\\s?(?:rupees?|dollars?|euros?|pounds?)\\b`, "gi"), "money"],
+  [new RegExp(`(?<![\\w.,])${ONE}[\\s-]?(year|month|week|day|hour|minute)s?\\b`, "gi"), ""]
+];
+function smallAmounts(text) {
+  return SMALL.flatMap(([re, kind]) => [...text.matchAll(re)].map((m) => {
+    const word = DIGITS.indexOf(m[1].toLowerCase()), value = word < 0 ? Number(m[1]) : word;
+    return { written: m[0].trim(), value, key: `${value}|${kind || m[2].toLowerCase()}` };
+  }));
+}
 function checkAnswer(text, sources) {
   const refs = [], merged = [];
   for (const [doc, segs] of Object.entries(sources))
@@ -724,13 +738,29 @@ function checkAnswer(text, sources) {
     supports: []
   }));
   const result = assay({ task: "", entries }, { [ALL]: merged });
+  const all = merged.join("\n"), known = numbers(all), units = new Set(smallAmounts(all).map((a) => a.key)), wordy = words(all);
   const counts = {};
   const checked = result.entries.map((r, i) => {
     const content = parts[i];
-    const nothing = !r.flags.length && !hardNumbers(content).length && words(content).size < 3;
-    const verdict = nothing ? "context" : r.verdict;
+    const amounts = smallAmounts(content).filter((a) => !/^one\b/i.test(a.written));
+    const small = amounts.filter((a) => !units.has(a.key) && !(a.key.endsWith("%") && known.has(`%${a.value}`)));
+    const nothing = !amounts.length && !r.flags.length && !hardNumbers(content).length && words(content).size < 3;
+    const others = [...numbers(content)].filter((t) => t[0] === "#" && known.has(t)).map((t) => Number(t.slice(1)));
+    const reasons = explainFlags(r.flags);
+    let verdict = nothing ? "context" : r.verdict;
+    for (const { written, value } of small) {
+      const digit = known.has(`#${formatNumber(value)}`) || known.has(`#${formatNumber(value / 100)}`) || wordy.has(DIGITS[value]);
+      if (digit || derivable(value, others.filter((v) => v !== value))) {
+        reasons.push(`No source document says "${written}". Check it yourself.`);
+        if (verdict !== "ungrounded" && verdict !== "unanchored")
+          verdict = "weak";
+      } else {
+        reasons.push(`"${written}" does not appear in any source document.`);
+        verdict = "ungrounded";
+      }
+    }
     counts[verdict] = (counts[verdict] ?? 0) + 1;
-    return { text: content, verdict, reasons: explainFlags(r.flags), passages: passagesOf(sources, r.anchors.map(([, at]) => refs[at])) };
+    return { text: content, verdict, reasons, passages: passagesOf(sources, r.anchors.map(([, at]) => refs[at])) };
   });
   return { sentences: checked, counts };
 }
