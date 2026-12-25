@@ -1,0 +1,394 @@
+From f16baed90baaa7c818ac7ef1903091f2135dd9fc Mon Sep 17 00:00:00 2001
+From: vj-io <145822955+vj-io@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 11:21:22 +0530
+Subject: [PATCH] blackboard-mcp: grounding check at write time, and a
+ convergence blocker
+
+An observation can state a number that is not in the document it cites, and
+the board still converges. bb_add_entries now records grounding on each new
+entry (exact, unsupported or unchecked) when the document text is on the
+board; bb_convergence blocks on unsupported observations and bb_synthesis
+lists them apart from the must-include entries.
+---
+ packages/blackboard-mcp/src/index.ts          | 13 ++-
+ packages/blackboard-mcp/src/logic.ts          | 61 +++++++++++++-
+ packages/blackboard-mcp/src/render/fmt.ts     | 25 +++++-
+ packages/blackboard-mcp/src/types.ts          |  4 +
+ .../blackboard-mcp/test/test_workflow.mjs     | 80 ++++++++++++++++++-
+ 5 files changed, 174 insertions(+), 9 deletions(-)
+
+diff --git a/packages/blackboard-mcp/src/index.ts b/packages/blackboard-mcp/src/index.ts
+index e7da1b7..d4671d9 100644
+--- a/packages/blackboard-mcp/src/index.ts
++++ b/packages/blackboard-mcp/src/index.ts
+@@ -9,7 +9,7 @@ import { join } from "path";
+ 
+ import type { Blackboard, Document, Signal } from "./types.js";
+ import { blackboards, saveState, loadState, listAllBlackboards, stateDir, genSignalId } from "./store.js";
+-import { bbSummary, addEntriesToBb, entryDict, signalDict, docDict } from "./logic.js";
++import { bbSummary, addEntriesToBb, entryDict, signalDict, docDict, unsupportedEntries } from "./logic.js";
+ import {
+   renderCreate, renderList, renderAddDocument, renderAddEntries,
+   renderAddSignal, renderGetState, renderMarkRead, renderSearch,
+@@ -188,7 +188,7 @@ server.tool(
+ 
+ server.tool(
+   "bb_add_entries",
+-  `Add structured findings to the blackboard. The blackboard automatically: creates signals from opens_questions, marks contradictions as disputed, resolves signals from addresses_signals, and propagates confidence.`,
++  `Add structured findings to the blackboard. The blackboard automatically: creates signals from opens_questions, marks contradictions as disputed, resolves signals from addresses_signals, propagates confidence, and marks an observation unsupported when it states a number that is not in its cited document.`,
+   {
+     blackboard_id: z.string().describe("The blackboard ID."),
+     entries: z.union([
+@@ -426,7 +426,7 @@ server.tool(
+ 
+ server.tool(
+   "bb_convergence",
+-  "Check if the blackboard analysis is complete. Returns blockers: critical signals, disputed entries, unread documents. Do NOT present a final answer while blockers exist.",
++  "Check if the blackboard analysis is complete. Returns blockers: critical signals, disputed entries, unread documents, unsupported observations. Do NOT present a final answer while blockers exist.",
+   {
+     blackboard_id: z.string().describe("The blackboard ID."),
+   },
+@@ -441,10 +441,13 @@ server.tool(
+     const unread = bb.documents.filter(d => d.read_status === "unread");
+     const partial = bb.documents.filter(d => d.read_status === "partially_read");
+ 
++    const unsupported = unsupportedEntries(bb);
++
+     const blockers: string[] = [];
+     if (critical.length) blockers.push(`${critical.length} critical signal(s) unresolved`);
+     if (disputed.length) blockers.push(`${disputed.length} disputed entry/entries`);
+     if (unread.length) blockers.push(`${unread.length} document(s) completely unread`);
++    if (unsupported.length) blockers.push(`${unsupported.length} unsupported observation(s): check the cited document, then supersede with a corrected entry`);
+ 
+     const payload = {
+       converged: blockers.length === 0,
+@@ -453,6 +456,7 @@ server.tool(
+       high_signals: high.map(signalDict),
+       disputed_entries: disputed.map(entryDict),
+       unread_documents: unread.map(docDict),
++      unsupported_observations: unsupported.map(entryDict),
+       partially_read_documents: partial.map(docDict),
+       summary: bbSummary(bb),
+     };
+@@ -474,7 +478,7 @@ server.tool(
+     if (!bb) return errorResult("Blackboard not found");
+ 
+     const active = bb.entries.filter(e => e.status === "active");
+-    const highConf = active.filter(e => e.confidence >= 0.6);
++    const highConf = active.filter(e => e.confidence >= 0.6 && e.grounding !== "unsupported");
+     const disputed = bb.entries.filter(e => e.status === "disputed");
+     const openSigs = bb.signals.filter(s => s.status === "open");
+ 
+@@ -482,6 +486,7 @@ server.tool(
+       task: bb.task,
+       must_include_entries: highConf.map(entryDict),
+       disputed_entries: disputed.map(entryDict),
++      unverified_findings: unsupportedEntries(bb).map(entryDict),
+       open_signals: openSigs.map(signalDict),
+       documents: bb.documents.map(d => ({ name: d.name, read_status: d.read_status })),
+       summary: bbSummary(bb),
+diff --git a/packages/blackboard-mcp/src/logic.ts b/packages/blackboard-mcp/src/logic.ts
+index b8f1236..8efe673 100644
+--- a/packages/blackboard-mcp/src/logic.ts
++++ b/packages/blackboard-mcp/src/logic.ts
+@@ -1,4 +1,4 @@
+-import type { Blackboard, Entry, Signal, EntrySource, BbSummary } from "./types.js";
++import type { Blackboard, Entry, Signal, Document, EntrySource, Grounding, BbSummary } from "./types.js";
+ import { genEntryId, genSignalId } from "./store.js";
+ 
+ export function bbSummary(bb: Blackboard): BbSummary {
+@@ -18,6 +18,63 @@ export function bbSummary(bb: Blackboard): BbSummary {
+   };
+ }
+ 
++// ── Grounding ─────────────────────────────────────────────────────────
++
++const NUMBER = /(\d+(?:,\d{2,3})*(?:\.\d+)?)\s?(%|(?:percent|per cent|bps|basis points|thousand|million|billion|lakhs?|crores?|k|mm?|bn?)\b)?/gi;
++const SCALE: Record<string, number> = {
++  thousand: 1e3, k: 1e3, million: 1e6, m: 1e6, mm: 1e6, billion: 1e9, b: 1e9, bn: 1e9,
++  lakh: 1e5, lakhs: 1e5, crore: 1e7, crores: 1e7, bps: 0.01, "basis points": 0.01,
++};
++
++function numbersIn(text: string) {
++  return [...text.matchAll(NUMBER)].map(m => {
++    const written = Number(m[1].replace(/,/g, ""));
++    const scale = SCALE[(m[2] || "").toLowerCase()];
++    // toPrecision removes float error: 4.1 * 1e6 is 4099999.9999999995.
++    return { written, value: Number((written * (scale ?? 1)).toPrecision(15)), scaled: scale !== undefined };
++  });
++}
++
++/** Can n be computed from two of the other numbers? */
++function derivable(n: number, others: number[]): boolean {
++  // ponytail: pairs of the first 50 operands only, which bounds the work on a very long entry
++  const ops = others.slice(0, 50);
++  return ops.some((a, i) => ops.slice(i + 1).some(b =>
++    [a + b, Math.abs(a - b), a * b, a / b, b / a, a / b * 100, b / a * 100, a * b / 100, a * b / 10000]
++      .some(v => Math.abs(v - n) <= Math.max(0.005 * Math.abs(n), 0.011))));
++}
++
++/** True if content states a number of two or more digits that the text neither contains nor implies. */
++function hasUnsupportedNumber(content: string, text: string): boolean {
++  const inText = numbersIn(text);
++  const values = new Set(inText.map(x => x.value));
++  const written = new Set(inText.map(x => x.written));
++  const unscaled = new Set(inText.filter(x => !x.scaled).map(x => x.written));
++  // "$94 million" may match "$94,000,000", or a bare 94 in a table headed "in millions", but not "$94 billion".
++  // A bare "94" may match "$94 million".
++  const stated = numbersIn(content).map(x => ({
++    value: x.value,
++    found: values.has(x.value) || (x.scaled ? unscaled : written).has(x.written),
++  }));
++  // Only numbers found in the text can be operands, so invented figures cannot vouch for each other.
++  const operands = stated.filter(x => x.found).map(x => x.value);
++  return stated.some(x => !x.found && String(x.value).replace(/\D/g, "").length >= 2 && !derivable(x.value, operands));
++}
++
++function groundingOf(type: Entry["type"], content: string, source: EntrySource | null, documents: Document[]): Grounding {
++  const doc = documents.find(d => d.id === source?.document || d.name === source?.document);
++  if (!source || !doc?.text.trim()) return "unchecked";
++  if (type === "observation" && hasUnsupportedNumber(content, doc.text)) return "unsupported";
++  const flat = (s: string) => s.replace(/\s+/g, " ").trim();
++  const quote = flat(source.evidence);
++  return quote && flat(doc.text).includes(quote) ? "exact" : "unchecked";
++}
++
++/** Unsupported observations that have not been superseded or retracted. */
++export function unsupportedEntries(bb: Blackboard): Entry[] {
++  return bb.entries.filter(e => e.grounding === "unsupported" && (e.status === "active" || e.status === "disputed"));
++}
++
+ export function addEntriesToBb(bb: Blackboard, rawEntries: unknown[], workerId: string): { newEntries: Entry[]; newSignals: Signal[] } {
+   const validTypes = new Set(["observation", "analysis", "calculation", "strategy", "gap"]);
+   const newEntries: Entry[] = [];
+@@ -65,6 +122,7 @@ export function addEntriesToBb(bb: Blackboard, rawEntries: unknown[], workerId:
+       supersedes_entries: strList(ed.supersedes_entries),
+       addresses_signals: strList(ed.addresses_signals),
+     };
++    entry.grounding = groundingOf(entry.type, entry.content, source, bb.documents);
+ 
+     bb.entries.push(entry);
+     newEntries.push(entry);
+@@ -130,6 +188,7 @@ export function entryDict(e: Entry): Record<string, unknown> {
+   };
+   if (e.label) d.label = e.label;
+   if (e.source) d.source = e.source;
++  if (e.grounding) d.grounding = e.grounding;
+   if (e.opens_questions.length) d.opens_questions = e.opens_questions;
+   if (e.supports_entries.length) d.supports_entries = e.supports_entries;
+   if (e.contradicts_entries.length) d.contradicts_entries = e.contradicts_entries;
+diff --git a/packages/blackboard-mcp/src/render/fmt.ts b/packages/blackboard-mcp/src/render/fmt.ts
+index 124e152..a4a7656 100644
+--- a/packages/blackboard-mcp/src/render/fmt.ts
++++ b/packages/blackboard-mcp/src/render/fmt.ts
+@@ -1,4 +1,5 @@
+ import type { Blackboard, Entry, Signal, Document, BbSummary } from "../types.js";
++import { unsupportedEntries } from "../logic.js";
+ 
+ // ── Theme Constants ───────────────────────────────────────────────────
+ 
+@@ -105,12 +106,15 @@ export function convergenceScore(bb: Blackboard): { score: number; status: strin
+   const disputed = bb.entries.filter(e => e.status === "disputed").length;
+   const unread = bb.documents.filter(d => d.read_status === "unread").length;
+ 
++  const unsupported = unsupportedEntries(bb).length;
++
+   const blockers: string[] = [];
+   if (critical) blockers.push(`critical ${critical === 1 ? "signal" : "signals"} ${critical}`);
+   if (disputed) blockers.push(`disputed ${disputed === 1 ? "entry" : "entries"} ${disputed}`);
+   if (unread) blockers.push(`unread ${unread === 1 ? "doc" : "docs"} ${unread}`);
++  if (unsupported) blockers.push(`unsupported ${unsupported === 1 ? "entry" : "entries"} ${unsupported}`);
+ 
+-  const score = Math.max(0, Math.min(100, 100 - critical * 22 - high * 9 - disputed * 7 - unread * 11));
++  const score = Math.max(0, Math.min(100, 100 - critical * 22 - high * 9 - disputed * 7 - unread * 11 - unsupported * 7));
+   const status = blockers.length === 0 ? "✓ converged" : "⚠ blocked";
+ 
+   return { score, status, blockers };
+@@ -277,6 +281,7 @@ export function renderAddEntries(
+     const edges = edgeStr(e);
+     if (edges) lines.push(boxLine(`     edges: ${edges}`));
+     if (e.tags.length) lines.push(boxLine(`     tags: ${e.tags.join(", ")}`));
++    if (e.grounding === "unsupported") lines.push(boxLine("     ⚠ unsupported: a number is not in the cited document"));
+     lines.push(boxLine(""));
+   }
+ 
+@@ -507,6 +512,11 @@ export function renderConvergence(bb: Blackboard): string {
+       if (contradictedBy.length) lines.push(boxLine(`   contradicted by: ${contradictedBy.join(", ")}`));
+       bNum++;
+     }
++    for (const e of unsupportedEntries(bb)) {
++      lines.push(boxLine(`${bNum}. ✕ unsupported entry ${e.id}: number not in cited document`));
++      lines.push(boxLine(`   ${truncate(e.content, BOX_W - 8)}`));
++      bNum++;
++    }
+     for (const d of unread) {
+       lines.push(boxLine(`${bNum}. ⚠ unread document ${d.id} ${truncate(d.name, BOX_W - 30)}`));
+       bNum++;
+@@ -551,6 +561,9 @@ export function renderConvergence(bb: Blackboard): string {
+     for (const e of disputed) {
+       lines.push(boxLine(`• Supersede or retract ${e.id}.`));
+     }
++    for (const e of unsupportedEntries(bb)) {
++      lines.push(boxLine(`• Check the source, then supersede ${e.id}.`));
++    }
+     for (const d of unread) {
+       lines.push(boxLine(`• Read and mark ${d.id} ${d.name}.`));
+     }
+@@ -562,8 +575,9 @@ export function renderConvergence(bb: Blackboard): string {
+ 
+ export function renderSynthesis(bb: Blackboard): string {
+   const active = bb.entries.filter(e => e.status === "active");
+-  const highConf = active.filter(e => e.confidence >= 0.6);
++  const highConf = active.filter(e => e.confidence >= 0.6 && e.grounding !== "unsupported");
+   const disputed = bb.entries.filter(e => e.status === "disputed");
++  const unsupported = unsupportedEntries(bb);
+   const openSigs = bb.signals.filter(s => s.status === "open");
+   const addressedSigs = bb.signals.filter(s => s.status === "addressed");
+   const { score, status } = convergenceScore(bb);
+@@ -589,6 +603,13 @@ export function renderSynthesis(bb: Blackboard): string {
+     }
+   }
+ 
++  if (unsupported.length) {
++    lines.push(boxMid("Unverified Findings (Do Not Cite)"));
++    for (const e of unsupported) {
++      lines.push(boxLine(`${e.id.padEnd(4)} ${badge(e.type)} ${confidenceDots(e.confidence)} ✕ ${truncate(e.content, BOX_W - 26)}`));
++    }
++  }
++
+   if (addressedSigs.length) {
+     lines.push(boxMid("Contradiction Handling"));
+     for (const s of addressedSigs) {
+diff --git a/packages/blackboard-mcp/src/types.ts b/packages/blackboard-mcp/src/types.ts
+index f7666f1..29d0d2c 100644
+--- a/packages/blackboard-mcp/src/types.ts
++++ b/packages/blackboard-mcp/src/types.ts
+@@ -20,8 +20,12 @@ export interface Entry {
+   contradicts_entries: string[];
+   supersedes_entries: string[];
+   addresses_signals: string[];
++  /** Set by bb_add_entries. Absent on entries written before the check existed; treated as unchecked. */
++  grounding?: Grounding;
+ }
+ 
++export type Grounding = "exact" | "unsupported" | "unchecked";
++
+ export interface Signal {
+   id: string;
+   type: "question" | "convergence_gap" | "contradiction_resolution" | "source_gap";
+diff --git a/packages/blackboard-mcp/test/test_workflow.mjs b/packages/blackboard-mcp/test/test_workflow.mjs
+index 411e859..1424bb8 100644
+--- a/packages/blackboard-mcp/test/test_workflow.mjs
++++ b/packages/blackboard-mcp/test/test_workflow.mjs
+@@ -1,6 +1,7 @@
+ import { spawn } from "child_process";
+ import { join, dirname } from "path";
+ import { fileURLToPath } from "url";
++import { readFileSync, writeFileSync } from "fs";
+ 
+ const __dirname = dirname(fileURLToPath(import.meta.url));
+ const SERVER_PATH = join(__dirname, "..", "dist", "index.js");
+@@ -18,9 +19,9 @@ function check(label, condition) {
+   }
+ }
+ 
+-async function runServer(messages) {
++async function runServer(messages, mode = "json") {
+   return new Promise((resolve, reject) => {
+-    const proc = spawn("node", [SERVER_PATH], { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, BLACKBOARD_MCP_OUTPUT: "json" } });
++    const proc = spawn("node", [SERVER_PATH], { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, BLACKBOARD_MCP_OUTPUT: mode } });
+     let output = "";
+     proc.stdout.on("data", d => output += d.toString());
+     proc.stderr.on("data", () => {});
+@@ -48,6 +49,79 @@ function parseToolResult(response) {
+   try { return JSON.parse(response.result.content[0].text); } catch { return null; }
+ }
+ 
++async function groundingChecks() {
++  console.log("\nPhase 6: Grounding");
++  const init = [
++    { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "test", version: "0.1" } } },
++    { jsonrpc: "2.0", method: "notifications/initialized" },
++  ];
++  const call = (id, name, args) => ({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } });
++
++  const id = parseToolResult(findById(await runServer([...init, call(2, "bb_create", { task: "Check figures" })]), 2)).blackboard_id;
++  const on = { blackboard_id: id };
++  const text = "Section 2.9 Agency Fee. The Borrower shall pay an agency fee\n   as set forth in the Fee Letter. " +
++    "Commitments are $94,000,000. The sublimit is $4.1 million and the floor is 25 bps. Drawn: 1,200,000. " +
++    "The swingline is $7,300,000. Sales ($ millions): 88.";
++  // [expected grounding, content, type, evidence, document]
++  const cases = [
++    ["exact", "An agency fee applies", "observation", "an agency fee as set forth in the Fee Letter"],
++    ["unsupported", "The annual agency fee is $50,000", "observation", "as set forth in the Fee Letter"],
++    ["unchecked", "Commitments are $94 million"],
++    ["unchecked", "The sublimit is $4,100,000"],
++    ["unchecked", "The swingline is $7.3 million"],
++    ["unchecked", "The floor is 0.25%"],
++    ["unchecked", "Sales were $88 million"],
++    ["unsupported", "Commitments are $94 billion"],
++    ["unchecked", "Commitments of $94,000,000 less $1,200,000 drawn leave $92,800,000"],
++    ["unsupported", "Commitments of $94,000,000 less $1,200,000 drawn leave $81,000,000"],
++    ["unsupported", "Fees of 30 and 70 total 100"],
++    ["unchecked", "The fee is likely near $50,000", "analysis"],
++    ["unchecked", "The fee is $50,000", "observation", "", "doc_2"],
++    ["unchecked", "The fee is $50,000", "observation", "", "doc_9"],
++  ];
++  const entries = cases.map(([, content, type = "observation", evidence = "", document = "doc_1"]) =>
++    ({ type, content, confidence: 0.9, source: { document, evidence } }));
++  // One server run per dependent step: the SDK validates arguments asynchronously, so a small call can overtake a large one.
++  await runServer([...init,
++    call(2, "bb_add_document", { ...on, name: "Credit Agreement", text }),
++    call(3, "bb_add_document", { ...on, name: "Scanned exhibit", text: "" }),
++  ]);
++  const added = await runServer([...init,
++    call(4, "bb_add_entries", { ...on, entries }),
++    call(5, "bb_mark_read", { ...on, doc_id: "doc_1" }),
++    call(6, "bb_mark_read", { ...on, doc_id: "doc_2" }),
++  ]);
++  const first = await runServer([...init, call(7, "bb_convergence", on), call(8, "bb_synthesis", on)]);
++  const made = parseToolResult(findById(added, 4))?.created_entries || [];
++  cases.forEach(([want, content], i) => check(`${want}: ${content}`, made[i]?.grounding === want));
++
++  const bad = made.filter(e => e.grounding === "unsupported").map(e => e.id);
++  const blocked = parseToolResult(findById(first, 7));
++  check("unsupported observations block convergence", blocked?.converged === false && blocked.blockers.some(b => b.startsWith(`${bad.length} unsupported`)));
++  const synthesis = parseToolResult(findById(first, 8));
++  check("synthesis lists unverified findings", synthesis?.unverified_findings?.map(e => e.id).join() === bad.join());
++  check("synthesis keeps them out of must_include", synthesis?.must_include_entries?.every(e => !bad.includes(e.id)));
++
++  const rich = await runServer([...init, call(2, "bb_convergence", on), call(3, "bb_synthesis", on)], "rich");
++  check("rich convergence is blocked", findById(rich, 2)?.result.content[0].text.includes("Not converged"));
++  check("rich synthesis has the unverified section", findById(rich, 3)?.result.content[0].text.includes("Unverified Findings"));
++
++  await runServer([...init,
++    call(2, "bb_add_entries", { ...on, entries: [{ content: "The agency fee is set in the Fee Letter", supersedes_entries: bad }] }),
++  ]);
++  const fixed = await runServer([...init, call(3, "bb_convergence", on)]);
++  check("superseding clears the blocker", parseToolResult(findById(fixed, 3))?.converged === true);
++
++  // A state file written before the field existed.
++  const file = join(process.env.CLAUDE_PROJECT_DIR || process.cwd(), ".blackboard", id, "state.json");
++  const state = JSON.parse(readFileSync(file, "utf-8"));
++  for (const e of state.entries) { delete e.grounding; e.status = "active"; }
++  writeFileSync(file, JSON.stringify(state));
++  const old = await runServer([...init, call(2, "bb_convergence", on), call(3, "bb_synthesis", on)]);
++  check("old state file converges as before", parseToolResult(findById(old, 2))?.converged === true);
++  check("old entries stay in must_include", parseToolResult(findById(old, 3))?.must_include_entries?.length === state.entries.filter(e => e.confidence >= 0.6).length);
++}
++
+ async function main() {
+   console.log("=== Blackboard MCP Server - Full Workflow Test ===\n");
+ 
+@@ -255,6 +329,8 @@ async function main() {
+   }
+ 
+   // Summary
++  await groundingChecks();
++
+   console.log(`\n=== Results: ${pass} passed, ${fail} failed ===`);
+   process.exit(fail > 0 ? 1 : 0);
+ }
+-- 
+2.54.0
+

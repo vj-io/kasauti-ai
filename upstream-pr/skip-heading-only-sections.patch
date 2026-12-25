@@ -1,0 +1,152 @@
+From 49c14bcc6e14f359668f25f43b917f5a72372dd8 Mon Sep 17 00:00:00 2001
+From: vj-io <145822955+vj-io@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 11:38:33 +0530
+Subject: [PATCH] swarm: do not send a contents-page line to a reader
+
+The section index takes each line of a contents page for a section, and the
+first reading sends every level 1 and 2 section of 50 characters or more, so
+a reader can be handed one line with no text and asked for N findings. Skip
+a section when every line in it is written again further on, and mark it
+read so later workers are not sent back to it.
+---
+ src/swarm/__init__.py                  | 20 +++++++
+ tests/test_initial_reading_sections.py | 82 ++++++++++++++++++++++++++
+ 2 files changed, 102 insertions(+)
+ create mode 100644 tests/test_initial_reading_sections.py
+
+diff --git a/src/swarm/__init__.py b/src/swarm/__init__.py
+index a1632fe..d680df5 100644
+--- a/src/swarm/__init__.py
++++ b/src/swarm/__init__.py
+@@ -2,6 +2,7 @@ from __future__ import annotations
+ 
+ import json
+ import os
++import re
+ import uuid
+ from concurrent.futures import ThreadPoolExecutor
+ from datetime import datetime, timezone
+@@ -813,6 +814,20 @@ Return JSON with these fields."""
+     return payload, tokens
+ 
+ 
++def _is_repeated_later(text: str, start: int, end: int) -> bool:
++    """True when every line of text[start:end] is written again further on.
++
++    This is what a contents-page line looks like: the section index takes it for
++    a section, but it has a heading and no text. A one-line clause is written
++    once, so it is still read.
++    """
++    def words(value: str) -> str:
++        return " ".join(["", *re.findall(r"\w+", value.lower()), ""])
++
++    rest = words(text[end:])
++    return all(line in rest for line in map(words, text[start:end].split("\n")) if line.strip())
++
++
+ def _execute_initial_reading(blackboard: Blackboard, task: Task,
+                              caller: ModelCaller,
+                              seed_plan: dict | None = None,
+@@ -844,6 +859,11 @@ def _execute_initial_reading(blackboard: Blackboard, task: Task,
+             text = ds.text[section.start_char:section.end_char]
+             if len(text.strip()) < 50:
+                 continue
++            if _is_repeated_later(ds.text, section.start_char, section.end_char):
++                # Nothing to lose by not reading it. Leaving it unread would
++                # send later workers back to the same line.
++                ds.mark_section_read(section.name)
++                continue
+             if len(text) <= CHUNK_SIZE:
+                 read_tasks.append({
+                     "doc_name": ds.name, "section_name": section.name,
+diff --git a/tests/test_initial_reading_sections.py b/tests/test_initial_reading_sections.py
+new file mode 100644
+index 0000000..f822c00
+--- /dev/null
++++ b/tests/test_initial_reading_sections.py
+@@ -0,0 +1,82 @@
++import json
++
++from src.swarm import _execute_initial_reading
++from src.swarm.blackboard import Blackboard
++from src.swarm.models import DocumentStatus, ModelResult, Task
++from src.swarm.section_index import build_section_index
++
++
++class FakeCaller:
++    def __init__(self):
++        self.prompts = []
++
++    def complete(self, prompt: str, *, max_tokens: int = 8192,
++                 temperature: float = 0.05, json_mode: bool = True) -> ModelResult:
++        self.prompts.append(prompt)
++        return ModelResult(text=json.dumps({"findings": []}), tokens_input=1, tokens_output=1,
++                           tokens_total=2, model="fake", latency_ms=1)
++
++
++def _read(text):
++    index = build_section_index(text)
++    names = [s.name for s in index.sections]
++    doc = DocumentStatus(name="agreement.docx", text=text, section_index=index,
++                         headings=names, sections_unread=list(names))
++    blackboard = Blackboard(task_instruction="Review.")
++    blackboard.documents = [doc]
++    caller = FakeCaller()
++    _execute_initial_reading(blackboard, Task(instruction="Review.", documents=[]), caller)
++    sources = sorted(p.split("SOURCE:\n")[1].split("\n\nEXTRACTION RULES")[0] for p in caller.prompts)
++    return doc, sources
++
++
++# A Word table of contents as pandoc writes it, followed by the body.
++AGREEMENT = """  **ARTICLE I**           **DEFINITIONS**
++
++  Section 1.01            Defined Terms and Rules of Usage
++
++  Section 1.02            Other Interpretive Provisions and Constructions
++
++  **ARTICLE II**          **THE COMMITMENTS AND CREDIT EXTENSIONS**
++
++  Section 2.01            The Loans Made Available to the Borrower
++
++**ARTICLE I**
++
++**DEFINITIONS**
++
++**[Section 1.01 --- Defined Terms and Rules of Usage]{.underline}**
++
++As used in this Agreement, the following terms have the following meanings.
++
++**[Section 1.02 --- Other Interpretive Provisions and Constructions]{.underline}**
++
++**ARTICLE II**
++
++**THE COMMITMENTS AND CREDIT EXTENSIONS**
++
++**[Section 2.01 --- The Loans Made Available to the Borrower]{.underline}**
++
++Each Lender severally agrees to make loans to the Borrower.
++"""
++
++
++def test_contents_lines_are_not_sent_to_a_reader():
++    doc, sources = _read(AGREEMENT)
++
++    # Only the last contents line, which the body follows, is sent.
++    assert len(sources) == 1
++    assert sources[0].lstrip().startswith("Section 2.01")
++    assert "Each Lender severally agrees" in sources[0]
++    # Skipped headings are not left as unread work for later workers.
++    assert doc.sections_unread == []
++
++
++def test_clauses_written_once_are_still_read():
++    one_line = "Section 9.07 Governing Law. This Agreement is governed by the laws of New York."
++    heading_then_text = "Section 9.08 Notices\nNotices are given in writing to the address on the signature page."
++    no_full_stop = "Section 9.09 Survival of the representations made by each Loan Party"
++
++    _, sources = _read("\n".join([one_line, heading_then_text, no_full_stop]))
++
++    assert [s.strip() for s in sources] == [one_line, heading_then_text, no_full_stop]
+-- 
+2.54.0
+
