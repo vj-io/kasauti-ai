@@ -37,6 +37,13 @@ Limits per file: 50 MB, 200 MB of decompressed data, 50 million characters of te
 A spreadsheet number is given as stored, with what the cell shows beside it when that differs: `0.185 (18.5%)`.
 File names are given in Unicode form NFC, as boards write them.
 
+What these limits and forms do not cover:
+- The PDF check runs before the PDF reader does. It does not see content packed with LZW or ASCII85, encrypted or damaged streams, or a
+  stream whose dictionary is longer than 1,000 characters.
+- A PDF page with real content near the limit can still take more than 30 seconds.
+- The shown form of spreadsheet numbers was compared with LibreOffice, not with Excel. Fractions, exponents and conditional formats stay as stored.
+- `reference/extract.py` gives the stored number only, so a formatted cell reads differently there. No golden file has one.
+
 ## `@kasauti/report`
 
 ```ts

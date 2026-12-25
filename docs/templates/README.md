@@ -57,7 +57,7 @@ git clone https://github.com/vj-io/kasauti-ai && cd kasauti-ai
 npm install && npm run build
 ```
 
-The two warnings that `npm install` prints are about a package used by the Irys server, which only the tests run.
+`npm install` may report high severity vulnerabilities. They are in a package used by the Irys server, which only the tests run.
 
 **Check an AI answer.** `examples/home-loan/` holds a bank's sanction letter and a chatbot's summary of it, both written for this example.
 
