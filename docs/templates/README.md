@@ -80,7 +80,7 @@ npx kasauti gate examples/home-loan/board/state.json
 {{run gate examples/home-loan/board/state.json}}
 ```
 
-**Repeat the finding above.** `bash scripts/repro.sh` downloads the public boards and their source documents and runs the check on them.
+**Repeat the finding above.** `bash scripts/repro.sh` downloads the public boards and their source documents and runs the Python reference on them. It needs Python with two packages: `python3 -m pip install python-docx openpyxl`.
 
 ## Where it runs
 

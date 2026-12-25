@@ -5,6 +5,7 @@
 #        GOLDEN=1 bash scripts/repro.sh   also regenerate golden/ (only after a deliberate change to reference/)
 #                                         Use Python 3.14: older versions print one Cc header of an email differently.
 set -euo pipefail
+python3 -c "import docx, openpyxl" 2>/dev/null || { echo "This script reads Word and Excel files with two Python packages. Install them first: python3 -m pip install python-docx openpyxl" >&2; exit 1; }
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$ROOT/_work"
 IRYS_SHA="df4904836f9132288ecc110192798d59ab00f943"

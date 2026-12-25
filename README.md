@@ -97,7 +97,7 @@ FAIL  2 derived entries rest on unsupported observations (limit 0).
 result: fail (2 rules violated)
 ```
 
-**Repeat the finding above.** `bash scripts/repro.sh` downloads the public boards and their source documents and runs the check on them.
+**Repeat the finding above.** `bash scripts/repro.sh` downloads the public boards and their source documents and runs the Python reference on them. It needs Python with two packages: `python3 -m pip install python-docx openpyxl`.
 
 ## Where it runs
 
