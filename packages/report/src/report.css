@@ -65,7 +65,7 @@ mark { background: none; color: inherit; }
 .supported .stone .m-found { color: var(--grounded); }
 .m-missing, .m-elsewhere, .m-unseen { color: var(--refuted); font-weight: 650; text-decoration: underline 0.18em dotted; text-underline-offset: 0.2em; }
 .m-unseen { color: var(--weak); }
-.tag { font: 500 var(--text-s)/1.2 var(--voice-memory); color: var(--refuted); }
+.tag { font: 500 var(--text-s)/1.2 var(--voice-memory); color: var(--refuted); display: inline-block; } /* moves to the next line whole, and still wraps where the panel is narrower than it */
 .m-unseen + .tag { color: var(--weak); }
 
 /* The slab */

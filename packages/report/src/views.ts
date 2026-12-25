@@ -22,7 +22,7 @@ export const badge = (v: Verdict): El => h("span", { class: `badge ${verdictClas
 const TAG: Partial<Record<Mark, string>> = { missing: "in no source", elsewhere: "in another document", unseen: "in no source" };
 const marked = (spans: Span[]): Children => spans.map((s) => {
   const tag = s.mark && TAG[s.mark];
-  return !s.mark ? s.text : [h("mark", { class: `m-${s.mark}` }, s.text), tag ? h("span", { class: "tag" }, ` ${tag}`) : null];
+  return !s.mark ? s.text : [h("mark", { class: `m-${s.mark}` }, s.text), tag ? [" ", h("span", { class: "tag" }, tag)] : null];
 });
 
 const LIST_LIMIT = 2000; // characters of one claim in a list. The entry itself shows all of it.
