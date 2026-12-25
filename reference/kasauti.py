@@ -60,6 +60,19 @@ def hard_numbers(text: str) -> set[str]:
     """Numbers worth checking: >= 2 significant chars (skips list markers like '(1)')."""
     return {t for t in numbers(text) if t[0] == '#' and len(t) > 2}
 
+def bare_digits(text: str, known: set[str]) -> set[str]:
+    """Digits that need no source of their own: '175' in '175 bps' when a source says 1.75%, '485' in '$485 million' when one
+    says $485,000,000. Not when the same digits also stand on their own in the text."""
+    bare, own = set(), set()
+    for m in NUM.finditer(text):
+        raw, unit = float(m.group(1).replace(',', '')), (m.group(2) or '').lower().replace(' ', '')
+        bps = unit in ('bps', 'basispoints')
+        if bps or unit in _MAG:
+            written = '%' + _fmt(raw / 100) if bps else '#' + _fmt(raw * _MAG[unit])
+            (bare if written in known else own).add('#' + _fmt(raw))
+        else: own.add('#' + _fmt(raw))
+    return bare - own
+
 # ----------------------------------------------------------------------------- index + anchoring
 class Index:
     def __init__(self, docs: dict[str, list[str]]):
@@ -166,6 +179,7 @@ def check_entry(ix: Index, e: dict) -> dict:
     if doc:
         nums = hard_numbers(content)
         vals = sorted(float(t[1:]) for t in nums)
+        if typ == 'observation': nums -= bare_digits(content, ix.all_nums)
         for t in sorted(nums):
             if t in ix.doc_nums[doc]: continue
             if t in ix.all_nums: elsewhere.append(t); continue

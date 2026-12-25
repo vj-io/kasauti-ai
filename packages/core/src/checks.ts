@@ -1,7 +1,7 @@
 // Hard-fact checks and the verdict for one entry. Port of check_entry() and its helpers.
 import { anchor } from "./anchor.js";
 import type { Corpus } from "./corpus.js";
-import { fold, formatNumber, hardNumbers } from "./tokens.js";
+import { bareDigits, fold, formatNumber, hardNumbers } from "./tokens.js";
 import type { Entry, EntryResult, Verdict } from "./types.js";
 import { roundHalfEven } from "./util.js";
 
@@ -69,8 +69,9 @@ export function checkEntry(corpus: Corpus, entry: Entry): Check {
     const source = corpus.docs.get(doc)!;
     const hard = hardNumbers(entry.content);
     const values = hard.map((t) => Number(t.slice(1))).sort((a, b) => a - b);
+    const bare = observation ? bareDigits(entry.content, corpus.allNumbers) : null;
     for (const t of hard) {
-      if (source.numbers.has(t)) continue;
+      if (source.numbers.has(t) || bare?.has(t)) continue;
       if (corpus.allNumbers.has(t)) { elsewhere.push(t); continue; }
       const others = values.filter((v) => formatNumber(v) !== t.slice(1));
       if (!derivable(Number(t.slice(1)), others)) absent.push(t);

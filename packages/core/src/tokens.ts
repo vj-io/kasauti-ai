@@ -34,22 +34,43 @@ export function formatNumber(f: number): string {
   return String(r);
 }
 
+/** Each written number with its unit, "" when it has none. */
+function* literals(text: string): Generator<[value: number, unit: string]> {
+  for (const m of text.matchAll(NUM)) {
+    const f = Number(m[1]!.replaceAll(",", "").replace(/[^\x00-\x7f]/gu, asciiDigit));
+    if (Number.isFinite(f * 1e9)) yield [f, (m[2] ?? "").toLowerCase().replaceAll(" ", "")]; // else hundreds of digits: not a quantity
+  }
+}
+
+const isBps = (unit: string) => unit === "bps" || unit === "basispoints";
+
 /** Canonical numeric literals. "$94 million" equals "$94,000,000"; "25 bps" equals "0.25%". */
 export function numbers(text: string): Set<string> {
   const out = new Set<string>();
-  for (const m of text.matchAll(NUM)) {
-    const raw = m[1]!.replaceAll(",", "").replace(/[^\x00-\x7f]/gu, asciiDigit);
-    const unit = (m[2] ?? "").toLowerCase().replaceAll(" ", "");
-    const f = Number(raw);
-    if (!Number.isFinite(f * 1e9)) continue; // hundreds of digits: not a quantity
+  for (const [f, unit] of literals(text)) {
     const add = (prefix: string, v: number) => out.add(prefix + formatNumber(v));
     const mag = MAG.get(unit);
     if (unit === "%" || unit.startsWith("per")) { add("%", f); add("#", f); }
-    else if (unit === "bps" || unit === "basispoints") { add("#", f); add("%", f / 100); add("#", f / 100); }
+    else if (isBps(unit)) { add("#", f); add("%", f / 100); add("#", f / 100); }
     else if (mag !== undefined) { add("#", f * mag); add("#", f); }
     else add("#", f);
   }
   return out;
+}
+
+/**
+ * Digits that need no source of their own: "175" in "175 bps" when a source says 1.75%, "485" in "$485 million" when one
+ * says $485,000,000. Not when the same digits also stand on their own in the text.
+ */
+export function bareDigits(text: string, known: Set<string>): Set<string> {
+  const bare = new Set<string>(), own = new Set<string>();
+  for (const [f, unit] of literals(text)) {
+    const mag = MAG.get(unit), digits = `#${formatNumber(f)}`;
+    const written = isBps(unit) ? `%${formatNumber(f / 100)}` : mag === undefined ? null : `#${formatNumber(f * mag)}`;
+    (written !== null && known.has(written) ? bare : own).add(digits);
+  }
+  for (const t of own) bare.delete(t);
+  return bare;
 }
 
 /** Strip diacritics so "Zürich" and "Zurich" compare equal. */
