@@ -4,11 +4,13 @@ code { font: 0.9375em/1.4 ui-monospace, Menlo, Consolas, monospace; }
 pre { margin: 0; }
 .brand a { display: flex; gap: 0.35em; align-items: center; min-height: var(--target); color: inherit; text-decoration: none; }
 .brand { padding: 0; }
-main { display: block; }
 .bar { padding: var(--space-1) 0; }
+nav a { justify-content: center; }
 
 /* Home: the claim and every streak on one slab, with the clause laid over its edge */
-.hero { padding-top: var(--space-8); }
+main { padding-top: var(--space-8); }
+.opening { display: grid; gap: var(--space-4) var(--space-8); }
+@media (min-width: 60rem) { .opening { grid-template-columns: minmax(0, 1fr) auto; } .opening .button { margin-top: var(--space-3); } }
 .touchstone { margin-top: var(--space-8); }
 .touchstone .slab { margin-top: var(--space-2); }
 .facing { display: grid; gap: var(--space-6); padding: var(--space-6) var(--space-4) 0; }
@@ -48,7 +50,7 @@ main { display: block; }
 .button.quiet { color: var(--ink); background: none; border-color: var(--muted); }
 .button.quiet:hover { background: var(--paper); border-color: var(--ink); }
 .four { counter-reset: step; display: grid; gap: var(--space-6) var(--space-12); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-.four li { counter-increment: step; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); }
+.four li { counter-increment: step; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-content: start; row-gap: var(--space-1); }
 .four li::before { content: counter(step); font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; }
 .four li > * { grid-column: 2; }
 .four li > h3 { grid-row: 1; }
@@ -60,5 +62,24 @@ main { display: block; }
 footer p { max-width: 60rem; }
 footer p + p { margin-top: var(--space-2); }
 
-/* Links in running text sit close together, so only links that stand alone get the full target size */
+/* Results: each chapter is a table with its limits beside it */
+.chapter { margin-top: var(--space-20); }
+.chapter > h2 + p { margin-top: var(--space-3); }
+.chapter > p + p { margin-top: var(--space-3); }
+.tested { display: grid; gap: var(--space-6) var(--space-12); margin-top: var(--space-6); }
+.tested .scroll { margin-top: 0; align-self: start; }
+.tested aside { max-width: 42rem; }
+.tested aside h3 { font-size: var(--text-s); }
+.tested aside ul { margin-top: var(--space-2); padding-left: 1.1em; list-style: disc; font-size: var(--text-s); color: var(--muted); }
+.tested aside li + li { margin-top: var(--space-2); }
+.tested caption { text-align: left; padding-bottom: var(--space-2); font-weight: 650; }
+.tested thead th { vertical-align: bottom; white-space: normal; font-size: var(--text-s); color: var(--muted); }
+.tested th[scope="row"] { white-space: normal; min-width: 11rem; }
+.tested td { font-variant-numeric: tabular-nums; }
+.tested tr > :last-child { padding-right: 0; }
+.raw { margin-top: var(--space-4); font-size: var(--text-s); }
+@media (min-width: 70rem) { .tested { grid-template-columns: minmax(0, 1fr) 19rem; } }
+.pending { padding-left: 1.1em; list-style: disc; max-width: 42rem; margin-top: var(--space-4); }
+.pending li + li { margin-top: var(--space-2); }
+
 @media print { .bar nav, .actions, .needs-js { display: none !important; } }

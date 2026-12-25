@@ -29,7 +29,7 @@ const pct = (a, b) => `${((100 * a) / b).toFixed(1)}%`;
 const megabytes = (s) => `${(Buffer.byteLength(s) / 1e6).toFixed(1)} MB`;
 const cells = (...xs) => xs.map((x) => `<td class="num">${typeof x === "number" ? count(x) : escapeHtml(x)}</td>`).join("");
 /** "banking-finance/compare-credit-agreement-to-commitment-letter" -> "Compare credit agreement to commitment letter" */
-const taskName = (task) => { const s = task.split("/").at(-1).replaceAll("-", " "); return s[0].toUpperCase() + s.slice(1); };
+const taskName = (task) => { const s = task.split("/").at(-1).replaceAll("-", " ").replace(/\b(safe|ucc)\b/, (w) => w.toUpperCase()); return s[0].toUpperCase() + s.slice(1); };
 const rowHead = (s) => `<th scope="row">${escapeHtml(s)}</th>`;
 
 /** The results files that the pages show or link. Copied beside the pages, so the links work from any copy of the site. */
@@ -78,7 +78,7 @@ function resultValues() {
   }
   out.searched = count(precision.size);
   out.searched_absent = count([...precision.values()].filter(Boolean).length);
-  out.track_a_rows = a.map((r) => `<tr>${rowHead(taskName(r.task))}${cells(`${r.lab_criteria_passed} of ${r.lab_criteria_total}`, r.entries, r.observations, pct(r.grounded, r.observations), r.weak, r.unanchored, r.misattributed, r.ungrounded, r.tainted)}</tr>`).join("");
+  out.track_a_rows = a.map((r) => `<tr>${rowHead(taskName(r.task))}${cells(r.ungrounded, r.observations, pct(r.grounded, r.observations), r.weak + r.unanchored + r.misattributed, r.tainted, r.entries, `${r.lab_criteria_passed} of ${r.lab_criteria_total}`)}</tr>`).join("");
   out.hygiene_rows = a.map((r) => `<tr>${rowHead(taskName(r.task))}${cells(`${r.quote_pct.toFixed(1)}%`, `${r.id_collision_pct.toFixed(1)}%`, `${r.ambiguous_link_pct.toFixed(1)}%`)}</tr>`).join("");
   for (const kind of new Set(b.map((r) => r.kind))) {
     const of = b.filter((r) => r.kind === kind);
@@ -160,8 +160,9 @@ export async function build() {
   const { metafile } = await bundle({
     ...shared, entryPoints: ["home", "try", "worker"].map((n) => join(here, "src", `${n}.ts`)), format: "esm", splitting: true, chunkNames: "chunks/[name]-[hash]",
     platform: "browser", target: "es2022", legalComments: "none", tsconfigRaw: {}, alias: noCanvas,
+    external: ["fs", "http", "https", "url"], // pdf.js asks for these in Node only
   });
-  writeLicences([metafile], DIST);
+  writeLicences(metafile, DIST);
   // The boards and the legal documents travel with the site too.
   for (const f of ["irys-stateful-swarms", "harvey-labs"]) appendFileSync(join(DIST, "THIRD_PARTY_LICENSES.txt"), `\n${"-".repeat(80)}\n\n${f}\n\n${text(`third_party/${f}-LICENSE.txt`).trim()}\n`);
 

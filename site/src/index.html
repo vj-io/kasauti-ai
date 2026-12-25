@@ -1,13 +1,18 @@
 <!-- typed: 150,000 700,000 -->
 <section class="hero" aria-labelledby="title">
+<div class="opening">
+<div>
 <h1 id="title" class="headline">Was it ever true?</h1>
 <p class="lead">An AI agent read {{flagship_files}} documents and stored {{flagship_observations}} facts in its memory. Later steps trust that memory. Kasauti compares each stored fact with the document it cites, and asks no model.</p>
+</div>
+<p><a class="button" href="try.html">Check your own files</a></p>
+</div>
 <div class="touchstone stone">
 <div class="facing">
 <section class="remembers" aria-labelledby="remembers">
 <h2 id="remembers">What the agent remembers</h2>
 {{claim_marked}}
-<div class="soft">{{claim_reason}}<p>Stored with a confidence of {{claim_confidence}}.</p></div>
+<div class="reasons soft">{{claim_reason}}<p>Stored with a confidence of {{claim_confidence}}, the top of the scale.</p></div>
 </section>
 <section class="says" aria-labelledby="says">
 <h2 id="says">What the document says</h2>

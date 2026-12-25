@@ -1,1 +1,162 @@
-<h1>x</h1>
+<!-- typed: 95 -->
+<h1 class="headline results-title">Results</h1>
+<p class="lead">Every figure here is read from a results file when this page is built. Each table links to its file, and the limits stand beside it.</p>
+
+<section class="chapter" aria-labelledby="boards">
+<h2 id="boards">Published agent boards</h2>
+<p>I ran the check on the {{boards}} example boards published with Irys Stateful Swarms. {{unsupported}} of {{observations}} observations state a number, section or document that is in no source file. They are on {{boards_with_unsupported}} of the {{boards}} boards.</p>
+<div class="tested">
+<div class="scroll" tabindex="0" role="region" aria-label="Table of verdicts by board">
+<table>
+<caption>Verdicts on observations, by board</caption>
+<thead><tr><th scope="col">Board</th><th scope="col" class="num">Unsupported</th><th scope="col" class="num">Observations</th><th scope="col" class="num">Supported</th><th scope="col" class="num">Needs review</th><th scope="col" class="num">Tainted conclusions</th><th scope="col" class="num">All entries</th><th scope="col" class="num">Benchmark criteria met</th></tr></thead>
+<tbody>{{track_a_rows}}</tbody>
+</table>
+</div>
+<aside aria-label="Limits of the board figures"><h3>Limits</h3>
+<ul>
+<li>These are verdicts of the tool, not labels by people. "Needs review" joins its verdicts weak, unanchored and possibly misattributed.</li>
+<li>All {{searched}} unsupported observations were searched for again in the raw files, by code that shares no extraction with the tool. For {{searched_absent}} of them, no flagged value was found.</li>
+<li>The boards come from one framework, and the rules were tuned while looking at them.</li>
+<li>The benchmark graded the final reports, not the memory. The boards are too few to relate the two.</li>
+</ul></aside>
+</div>
+<p class="raw">Files: <a href="data/track_a.jsonl">track_a.jsonl</a>, <a href="data/track_a_summary.md">track_a_summary.md</a>, <a href="data/track_a_precision.csv">track_a_precision.csv</a>, <a href="data/track_a_precision.md">track_a_precision.md</a></p>
+</section>
+
+<section class="chapter" aria-labelledby="cause">
+<h2 id="cause">Where the unsupported facts came from</h2>
+<p>On the credit agreement board, the framework took each line of the contents page for a section. Of the {{reader_sections}} sections sent to one reader, {{reader_sections_bare}} were a bare heading with no text, in a prompt that asked for at least {{findings_requested}} findings.</p>
+<div class="tested">
+<div class="scroll" tabindex="0" role="region" aria-label="Table of what the reader was given">
+<table>
+<caption>Observations by that reader</caption>
+<thead><tr><th scope="col">What it was given</th><th scope="col" class="num">Observations</th><th scope="col" class="num">Unsupported</th></tr></thead>
+<tbody>
+<tr><th scope="row">A heading from the contents page, no text</th><td class="num">{{bare_observations}}</td><td class="num">{{bare_unsupported}}</td></tr>
+<tr><th scope="row">A section with its text</th><td class="num">{{text_observations}}</td><td class="num">{{text_unsupported}}</td></tr>
+</tbody>
+</table>
+</div>
+<aside aria-label="Limits of this comparison"><h3>Limits</h3>
+<ul><li>This is an association on one document, not a controlled experiment.</li></ul></aside>
+</div>
+<p class="raw">File: <a href="data/root_cause.json">root_cause.json</a></p>
+</section>
+
+<section class="chapter" aria-labelledby="stayed">
+<h2 id="stayed">How long they stayed</h2>
+<p>The framework saves a snapshot of the memory after every step. Of {{lineage_unsupported}} unsupported observations, {{corrected}} were corrected before the run ended.</p>
+<div class="tested">
+<div class="scroll" tabindex="0" role="region" aria-label="Table of how long unsupported observations stayed">
+<table>
+<caption>Unsupported observations through each run</caption>
+<thead><tr><th scope="col">Board</th><th scope="col" class="num">Snapshots</th><th scope="col" class="num">Unsupported</th><th scope="col" class="num">Still there at the end</th><th scope="col" class="num">Reached a conclusion</th><th scope="col" class="num">Corrected</th></tr></thead>
+<tbody>{{lineage_rows}}</tbody>
+</table>
+</div>
+<aside aria-label="Limits of the lineage figures"><h3>Limits</h3>
+<ul>
+<li>"Corrected" is found by code: an entry withdrawn, rewritten, or named as replaced or contradicted. A correction written only in prose is not found.</li>
+<li>"Reached a conclusion" follows repeated values and unambiguous links, so it can miss some.</li>
+</ul></aside>
+</div>
+<p class="raw">Files: <a href="data/lineage.json">lineage.json</a>, <a href="data/lineage.md">lineage.md</a></p>
+</section>
+
+<section class="chapter" aria-labelledby="kept">
+<h2 id="kept">How the boards were kept</h2>
+<p>A fact is easier to check when its entry carries a quote and its links are clear. Across the boards, {{quotes_pct}} of observations carry an evidence quote, and {{quotes_exact_pct}} carry one that matches the document exactly.</p>
+<div class="tested">
+<div class="scroll" tabindex="0" role="region" aria-label="Table of quotes and links by board">
+<table>
+<caption>Quotes and links, by board</caption>
+<thead><tr><th scope="col">Board</th><th scope="col" class="num">Observations with a quote</th><th scope="col" class="num">Entries that share an ID</th><th scope="col" class="num">Support links to a shared ID</th></tr></thead>
+<tbody>{{hygiene_rows}}</tbody>
+</table>
+</div>
+<aside aria-label="What this means"><h3>Why it matters</h3>
+<ul><li>A link to an ID that several entries share does not say which entry it means, so the trace does not follow it alone.</li></ul></aside>
+</div>
+<p class="raw">File: <a href="data/track_a.jsonl">track_a.jsonl</a></p>
+</section>
+
+<section class="chapter" aria-labelledby="seeded">
+<h2 id="seeded">Seeded errors</h2>
+<p>I took supported observations, changed one thing in each, and checked them again. {{absent_caught}} of {{absent_cases}} wrong numbers, amounts, dates, sections and documents were flagged as unsupported. Of {{control_cases}} correct entries, restated or reformatted, {{control_flagged}} were.</p>
+<div class="tested">
+<div class="scroll" tabindex="0" role="region" aria-label="Table of seeded errors">
+<table>
+<caption>What was changed, and what the check said</caption>
+<thead><tr><th scope="col">Change</th><th scope="col" class="num">Cases</th><th scope="col" class="num">Flagged as unsupported</th><th scope="col" class="num">No longer supported</th></tr></thead>
+<tbody>
+<tr><th scope="row">A number replaced</th>{{b_number_swap}}</tr>
+<tr><th scope="row">An amount scaled</th>{{b_amount_scale}}</tr>
+<tr><th scope="row">A year shifted</th>{{b_date_shift}}</tr>
+<tr><th scope="row">A section reference shifted</th>{{b_section_shift}}</tr>
+<tr><th scope="row">A document that does not exist</th>{{b_unknown_document}}</tr>
+<tr><th scope="row">An invented item with a number</th>{{b_invented_item_numbered}}</tr>
+<tr><th scope="row">An invented sentence without a number</th>{{b_invented_item_numberfree}}</tr>
+<tr><th scope="row">Another real document cited</th>{{b_wrong_document}}</tr>
+<tr><th scope="row">An organisation's name replaced</th>{{b_name_swap}}</tr>
+<tr><th scope="row">Correct: units rewritten</th>{{b_unit_reformat}}</tr>
+<tr><th scope="row">Correct: light paraphrase</th>{{b_light_paraphrase}}</tr>
+<tr><th scope="row">Correct: unchanged</th>{{b_untouched}}</tr>
+</tbody>
+</table>
+</div>
+<aside aria-label="Limits of the seeded errors"><h3>Limits</h3>
+<ul>
+<li>The changes alter the features that the check reads, so a high count in the first rows is expected. The rows on invented sentences and wrong documents say more.</li>
+<li>The first run failed one control: it flagged {{units_before}} correct entries whose units were rewritten. That was a defect in the rule for units. It is fixed, and the same cases now give {{units_after}}. The fix was made after seeing them, so that row is a regression check. <a href="data/track_b_first_run.md">The first result is kept</a>.</li>
+<li>An invented sentence without a number is never called unsupported. All of the tested ones lost the "supported" verdict, but each used an invented name.</li>
+<li>These are synthetic edits, not samples of how agents invent.</li>
+</ul></aside>
+</div>
+<p class="raw">Files: <a href="data/track_b.jsonl">track_b.jsonl</a>, <a href="data/track_b_summary.md">track_b_summary.md</a>, <a href="data/track_b_first_run.md">track_b_first_run.md</a></p>
+</section>
+
+<section class="chapter" aria-labelledby="blind">
+<h2 id="blind">Is "supported" right?</h2>
+<p>Two labellers read the documents and said whether each statement is in them, without seeing the verdicts.</p>
+<div class="tested">
+<div class="scroll" tabindex="0" role="region" aria-label="Table of the blind check">
+<table>
+<caption>Entries marked supported that the labellers also found in the document</caption>
+<thead><tr><th scope="col">Where the entry is filed</th><th scope="col" class="num">Agreed</th><th scope="col" class="num">95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">A section with text</th><td class="num">{{blind_text}}</td><td class="num">{{blind_text_interval}}</td></tr>
+<tr><th scope="row">A bare heading from the contents page</th><td class="num">{{blind_bare}}</td><td class="num">{{blind_bare_interval}}</td></tr>
+</tbody>
+</table>
+</div>
+<aside aria-label="Limits of the blind check"><h3>Limits</h3>
+<ul>
+<li>The labellers were AI models, not people: {{labellers}}.</li>
+<li>Because of the second row, entries filed under a bare heading are now marked and kept out of the safe context.</li>
+<li>Observations that the check calls unsupported were mixed in as a control. The labellers found {{blind_control}} of them in the document.</li>
+</ul></aside>
+</div>
+<p class="raw">File: <a href="data/grounded_precision.json">grounded_precision.json</a></p>
+</section>
+
+<section class="chapter" aria-labelledby="pending">
+<h2 id="pending">Not run yet</h2>
+<ul class="pending">
+<li>Whether a model gives fewer invented answers when it reads the safe context instead of the raw memory: not run yet.</li>
+<li>How commercial tools answer questions whose answer is not in the documents: not run yet.</li>
+</ul>
+<p>One part of the first test needs no model. For {{exposed_raw}} of its {{questions}} follow-up questions, the {{context_entries}} entries an agent would retrieve from the raw memory include at least one unsupported entry, and up to {{worst_raw}}. From the safe context, {{exposed_safe}} do.</p>
+<p class="raw">File: <a href="data/track_c_exposure.json">track_c_exposure.json</a></p>
+</section>
+
+<section class="chapter" aria-labelledby="speed">
+<h2 id="speed">How long a check takes</h2>
+<p>The largest board, {{flagship_entries}} entries, takes about {{seconds}} seconds on the command line, and the one that takes least time {{time_smallest}} milliseconds ({{time_cpu}}, median of {{time_runs}} runs).</p>
+<p class="raw">File: <a href="data/port_time.json">port_time.json</a></p>
+</section>
+
+<section class="chapter" aria-labelledby="limits">
+<h2 id="limits">Limits of every check</h2>
+<ul class="pending">{{limits}}</ul>
+</section>
