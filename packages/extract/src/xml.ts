@@ -30,10 +30,11 @@ export function decodeEntities(s: string): string {
 
 const malformed = () => new Error("The file's XML is damaged or incomplete. Open it in Office and save it again.");
 
+/** A prefixed name such as r:id is stored as ":id", because files choose their own prefixes. */
 function attributes(s: string): Map<string, string> {
   const out = new Map<string, string>();
   const one = /\s*([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/y;
-  for (let m = one.exec(s); m; m = one.exec(s)) out.set(m[1]!, decodeEntities(m[2] ?? m[3]!));
+  for (let m = one.exec(s); m; m = one.exec(s)) out.set(m[1]!.startsWith("xmlns") ? m[1]! : m[1]!.replace(/^[^:]*:/, ":"), decodeEntities(m[2] ?? m[3]!));
   return out;
 }
 
