@@ -1,0 +1,10 @@
+{
+  "name": "kasauti",
+  "version": "0.1.0",
+  "description": "Checks an agent's blackboard against its source documents, offline and with no model calls.",
+  "license": "MIT",
+  "repository": "https://github.com/vj-io/kasauti-ai",
+  "author": {
+    "name": "Kasauti"
+  }
+}

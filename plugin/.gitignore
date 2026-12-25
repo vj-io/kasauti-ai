@@ -1,0 +1,2 @@
+# The plugin runs from these bundles; see packages/mcp/build-plugin.mjs.
+!dist/
