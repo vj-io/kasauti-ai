@@ -1,6 +1,6 @@
 // Source files to ordered text segments. See docs/BUILD_CONTRACTS.md.
 import { segments, sha256 } from "@kasauti/core";
-import { coverage, decodeText, splitLines, type Reading } from "./text.js";
+import { coverage, decodeText, splitLines, TOO_MUCH_TEXT, type Reading } from "./text.js";
 import { readDocx } from "./docx.js";
 import { readXlsx } from "./xlsx.js";
 import { readEml } from "./eml.js";
@@ -43,6 +43,8 @@ export async function extractBytes(name: string, data: Uint8Array): Promise<Extr
     if (!segs.length) warnings.push("The file holds no text.");
     return { name, bytes: data.length, sha256: sha256(data), segments: segs, coverage: share, warnings: warnings.map((w) => `${name}: ${w}`) };
   } catch (e) {
-    throw new ExtractError(name, e instanceof Error ? e.message : String(e));
+    const message = e instanceof Error ? e.message : String(e);
+    // pdf.js builds the text of a line before it hands it over, and one character of a font can stand for thousands.
+    throw new ExtractError(name, message === "Invalid string length" ? TOO_MUCH_TEXT : message);
   }
 }

@@ -1,16 +1,34 @@
 // PDFs with a text layer, read by pdf.js. It is loaded only when a PDF is read.
 import { inflate } from "#inflate";
-import type { Reading } from "./text.js";
+import type { TextContent } from "pdfjs-dist/types/src/display/api.js";
+import { textLimit, type Reading } from "./text.js";
 import { MAX_INFLATED_BYTES } from "./zip.js";
+
+/** Pages may share one stream, and pdf.js reads it again for each of them. The largest real PDF measured draws 13 MB, on 125 pages. */
+const MAX_DRAWN_BYTES = 100 * 1024 * 1024;
+/** pdf.js walks the page tree from its start for every page. The largest real PDF measured has 231 pages. */
+const MAX_PAGES = 5000;
+/** What a page or form costs beside its bytes, in bytes that take as long to read. */
+const EACH = 1000;
+/** Pieces of text with a position. The largest real PDF measured has 52,000. */
+const MAX_ITEMS = 500_000;
+
+const latin1 = (data: Uint8Array) => new TextDecoder("latin1").decode(data); // one character per byte
+const references = (s = "") => [...s.matchAll(/(\d{1,10})\s{1,9}\d{1,5}\s{1,9}R\b/g)].map((m) => Number(m[1]));
 
 /**
  * pdf.js unpacks streams without a limit, so refuse a file whose streams pass the limit before it sees them.
  * An image counts for a twenty-fifth, because pdf.js does not unpack images to read text, but a stream may lie about being one.
- * ponytail: covers Flate, also when applied twice; not LZW, ASCII85 around Flate, or damaged or encrypted streams
+ * Returns the bytes that a page draws, by the number of its page object, because pdf.js does not tell. A form (a drawing with a
+ * name) counts for each page or form that draws it: ten forms that each draw ten others, five levels deep, are 100,000 drawings.
+ * ponytail: covers Flate, also when applied twice; not LZW, ASCII85 around Flate, damaged or encrypted streams, or
+ * object numbers that the scan cannot find. A page that is not found counts as empty, so it is read, never refused by mistake.
  */
-async function checkStreams(data: Uint8Array): Promise<void> {
-  const text = new TextDecoder("latin1").decode(data); // one character per byte
-  let total = 0, end = 0, packed = 0;
+async function checkStreams(data: Uint8Array): Promise<(page: number) => number> {
+  const text = latin1(data);
+  const objects = [...text.matchAll(/(?<!\d)(\d{1,10})\s{1,9}\d{1,5}\s{1,9}obj\b/g)].map((m) => ({ id: Number(m[1]), start: m.index + m[0].length }));
+  const bodies = new Map(objects.map(({ id, start }, i) => [id, text.slice(start, objects[i + 1]?.start)])), sizes = new Map<number, number>(), draws = new Map<number, Set<string>>();
+  let total = 0, end = 0, packed = 0, next = 0;
   for (let at = text.indexOf("stream"); at >= 0; at = text.indexOf("stream", at + 6)) {
     const from = at + 6 + (/^\r?\n/.exec(text.slice(at + 6, at + 8))?.[0].length ?? 0);
     if (end >= 0 && end < from) end = text.indexOf("endstream", from);
@@ -24,11 +42,50 @@ async function checkStreams(data: Uint8Array): Promise<void> {
       const image = /\/Subtype\s*\/Image\b/.test(text.slice(Math.max(0, at - 1000), at).split("obj").pop()!);
       if (!part || (total += image ? part.length / 25 : part.length) > MAX_INFLATED_BYTES) throw new Error("The PDF unpacks to more than 200 MB. Split it, or export it to text.");
     }
+
+    if (text.startsWith("end", at - 3)) continue;
+    while (next < objects.length && objects[next]!.start <= at) next++;
+    const object = objects[next - 1];
+    if (!object) continue;
+    const head = text.slice(object.start, at);
+    bodies.set(object.id, head);
+    sizes.set(object.id, part.length);
+    draws.set(object.id, new Set([...latin1(part).matchAll(/\/([^\s/<>()[\]%]{1,127})\s{1,9}Do\b/g)].map((m) => m[1]!)));
+    if (/\/ObjStm\b/.test(head)) { // a stream of further objects: their numbers and places, then the objects
+      const inner = latin1(part), first = Number(/\/First\s+(\d+)/.exec(head)?.[1]);
+      const places = inner.slice(0, first).trim().split(/\s+/).map(Number);
+      for (let i = 1; i < places.length; i += 2) bodies.set(places[i - 1]!, inner.slice(first + places[i]!, i + 2 < places.length ? first + places[i + 2]! : undefined));
+    }
   }
+
+  /** What follows a key in a dictionary, or the object that it refers to. */
+  const value = (body: string, key: string) => {
+    const at = body.indexOf(`/${key}`), rest = at < 0 ? "" : body.slice(at + key.length + 1), id = /^\s*(\d{1,10})\s+\d{1,5}\s+R\b/.exec(rest)?.[1];
+    return id ? bodies.get(Number(id)) ?? "" : rest;
+  };
+  const known = new Map<number, number>();
+  const drawnBy = (id: number, inherited = "", level = 0): number => {
+    if (known.has(id)) return known.get(id)!;
+    known.set(id, Infinity); // for a form that draws itself
+    const body = bodies.get(id) ?? "", resources = value(body, "Resources") || inherited;
+    const names = new Map([...value(resources, "XObject").split(">>")[0]!.matchAll(/\/([^\s/<>()[\]%]+)\s+(\d{1,10})\s+\d{1,5}\s+R\b/g)].map((m) => [m[1]!, Number(m[2])]));
+    const contents = references(/\/Contents\s*(\[[^\]]*|\d+\s+\d+\s+R)/.exec(body)?.[1]).flatMap((c) => (sizes.has(c) ? [c] : references(bodies.get(c))));
+    let bytes = EACH;
+    for (const stream of sizes.has(id) ? [id] : contents) {
+      bytes += 1 + (sizes.get(stream) ?? 0);
+      for (const name of draws.get(stream) ?? []) {
+        const form = names.get(name);
+        if (form !== undefined && /\/Form\b/.test(bodies.get(form) ?? "")) bytes += level < 100 ? drawnBy(form, resources, level + 1) : Infinity;
+      }
+    }
+    known.set(id, bytes);
+    return bytes;
+  };
+  return (page) => drawnBy(page);
 }
 
 export async function readPdf(data: Uint8Array): Promise<Reading> {
-  await checkStreams(data);
+  const drawnBy = await checkStreams(data), charge = textLimit();
   // The worker module registers itself on globalThis. pdf.js then runs on this thread and never asks for a worker file.
   await import("pdfjs-dist/legacy/build/pdf.worker.mjs" as string);
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
@@ -47,12 +104,21 @@ export async function readPdf(data: Uint8Array): Promise<Reading> {
         : "The PDF is damaged or is not a PDF. Get a new copy, or export it to text.");
     });
     const lines: string[] = [], empty: number[] = [];
-    let raw = "";
+    let raw = "", drawn = 0, items = 0;
+    if (pdf.numPages > MAX_PAGES) throw new Error("The PDF has more than 5,000 pages. Split it, or export it to text.");
+    for (let n = 1; n <= pdf.numPages; n++) {
+      drawn += drawnBy((await pdf.getPage(n)).ref?.num ?? 0);
+      if (drawn > MAX_DRAWN_BYTES) throw new Error("The PDF draws more than 100 MB of page content, counting shared content each time it is used. Split it, or export it to text.");
+    }
     for (let n = 1; n <= pdf.numPages; n++) {
       const page = await pdf.getPage(n);
       let line = "", hasText = false;
-      for (const item of (await page.getTextContent()).items) {
+      // In pieces, so that a page with too much text is not read to its end.
+      const reader = (page.streamTextContent() as ReadableStream<TextContent>).getReader();
+      for (let r = await reader.read(); !r.done; r = await reader.read()) for (const item of r.value.items) {
+        if (++items > MAX_ITEMS) throw new Error("The PDF holds more than 500,000 separate pieces of text. Split it, or export it to text.");
         if (!("str" in item)) continue;
+        charge(item.str.length);
         raw += item.str;
         line += item.str;
         hasText ||= !!item.str.trim();

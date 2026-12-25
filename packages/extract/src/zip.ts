@@ -3,6 +3,9 @@ import { inflate } from "#inflate";
 
 export const MAX_INFLATED_BYTES = 200 * 1024 * 1024;
 
+/** Every tag costs time and memory, however short it is. The largest real document measured has 41,000. */
+const MAX_TAGS = 10_000_000;
+
 export interface Zip { names: string[]; read(name: string): Promise<Uint8Array | null> }
 
 const DAMAGED = "The file is damaged or incomplete. Get a new copy, or open it in Office and save it again.";
@@ -47,7 +50,7 @@ export function openZip(data: Uint8Array): Zip {
     at = nameEnd + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
   }
 
-  let budget = MAX_INFLATED_BYTES;
+  let budget = MAX_INFLATED_BYTES, tags = 0;
   return {
     names: [...entries.keys()],
     async read(name) {
@@ -64,6 +67,8 @@ export function openZip(data: Uint8Array): Zip {
       // The declared size is the limit, so an entry that lies about its size stops there.
       const out = e.method === 0 ? packed : await inflate(packed, e.size, "deflate-raw").catch(() => { throw new Error(DAMAGED); });
       if (out?.length !== e.size || crc32(out) !== e.crc) throw new Error(DAMAGED);
+      for (let i = 0; i < out.length; i++) if (out[i] === 60) tags++;
+      if (tags > MAX_TAGS) throw new Error("The file holds more than 10 million XML tags, which mark its cells and paragraphs. Split it, or export it to text.");
       return out;
     },
   };

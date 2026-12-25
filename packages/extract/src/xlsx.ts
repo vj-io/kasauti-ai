@@ -1,5 +1,5 @@
 // Spreadsheets. Port of xlsx_text() in reference/extract.py, which prints openpyxl's computed values with str().
-import type { Reading } from "./text.js";
+import { textLimit, type Reading } from "./text.js";
 import { openZip } from "./zip.js";
 import { decodeEntities, parseXml, readXml, relationships } from "./xml.js";
 
@@ -98,10 +98,11 @@ function position(ref: string): [row: number, column: number] {
 }
 
 type Render = (type: string, style: number, value: string) => string;
+type Charge = (chars: number) => void;
 
 interface Sheet { rows: Map<number, Map<number, string>>; noValue: number }
 
-function readSheet(xml: string, render: Render): Sheet {
+function readSheet(xml: string, render: Render, charge: Charge): Sheet {
   const rows: Sheet["rows"] = new Map();
   const merges: string[] = [];
   let row = 0, column = 0, noValue = 0, type = "n", style = 0, value = "", inline = "";
@@ -130,7 +131,9 @@ function readSheet(xml: string, render: Render): Sheet {
       if (name !== "x:c") return;
       if (hasFormula && !value && type !== "str") noValue++; // "str" with no text is a formula whose result is ""
       const shown = type === "inlineStr" ? inline.trim() : value && render(type, style, value).trim();
+      charge(shown.length);
       let cells = rows.get(row);
+      if (!shown) { cells?.delete(column); return; } // empty cells are not kept: a sheet can hold millions
       if (!cells) rows.set(row, cells = new Map());
       cells.set(column, shown);
     },
@@ -157,7 +160,7 @@ function readSheet(xml: string, render: Render): Sheet {
 }
 
 /** Every cell value in file order, found by splitting the XML on its tags. Independent of readSheet, for the coverage guard. */
-function rawCells(xml: string, title: string, render: Render): string {
+function rawCells(xml: string, title: string, render: Render, charge: Charge): string {
   let out = "", newRow = true;
   const parts = xml.split(/<(?:\w+:)?(row|c)(?=[\s/>])/);
   for (let i = 1; i < parts.length; i += 2) {
@@ -175,6 +178,7 @@ function rawCells(xml: string, title: string, render: Render): string {
       shown = value ? render(type, Number(/\bs="(\d+)"/.exec(head)?.[1] ?? 0), decodeEntities(value)) : "";
     }
     if (!shown.trim()) continue;
+    charge(shown.length + (newRow ? title.length : 0));
     out += newRow ? `[${title}] ${shown} ` : `${shown} `;
     newRow = false;
   }
@@ -221,18 +225,21 @@ export async function readXlsx(data: Uint8Array): Promise<Reading> {
   };
 
   const lines: string[] = [], unread: string[] = [];
+  const charge = textLimit(), chargeRaw = textLimit(); // one for each way of reading, because a file can hide its cells from the other
   let raw = "", noValue = 0;
   for (const { title, id } of sheets) {
     const rel = related.get(id);
     if (rel?.type === "chartsheet") { unread.push(`chart sheet "${title}"`); continue; }
     const xml = rel ? await readXml(zip, rel.target) : null;
     if (xml === null) throw damaged(`The sheet "${title}" is missing from the file.`);
-    const sheet = readSheet(xml, render);
+    const sheet = readSheet(xml, render, charge);
     for (const [, cells] of [...sheet.rows].sort((a, b) => a[0] - b[0])) {
-      const shown = [...cells].sort((a, b) => a[0] - b[0]).map(([, v]) => v).filter(Boolean);
-      if (shown.length) lines.push(`[${title}] ${shown.join(" | ")}`);
+      const shown = [...cells].sort((a, b) => a[0] - b[0]).map(([, v]) => v);
+      if (!shown.length) continue;
+      charge(title.length);
+      lines.push(`[${title}] ${shown.join(" | ")}`);
     }
-    raw += rawCells(xml, title, render);
+    raw += rawCells(xml, title, render, chargeRaw);
     noValue += sheet.noValue;
   }
 
