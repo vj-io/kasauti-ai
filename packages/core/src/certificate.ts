@@ -3,7 +3,7 @@ import { explainFlags, LIMITS, VERDICTS } from "./explain.js";
 import { passagesOf, type Passage } from "./gate.js";
 import { HEADING_ONLY_NOTE } from "./origin.js";
 import { words } from "./tokens.js";
-import type { AssayResult, Board, EntryResult, Sources, SourceInfo, Summary, Verdict } from "./types.js";
+import type { AssayResult, Board, Entry, EntryResult, Sources, SourceInfo, Summary, Verdict } from "./types.js";
 
 export interface FlaggedEntry {
   index: number; id: string; uid: string; type: string; verdict: Verdict;
@@ -27,17 +27,20 @@ export interface Certificate {
   limits: string[];
 }
 
+const wordCache = new WeakMap<Entry, Set<string>>();
+const wordsOf = (e: Entry) => { let w = wordCache.get(e); if (!w) wordCache.set(e, (w = words(e.content))); return w; };
+
 /** Supported observations anchored within one segment of this entry's best passage, closest wording first. */
 export function supportedSiblings(board: Board, result: AssayResult, index: number, max = 3): number[] {
   const own = result.entries[index]!, top = own.anchors[0];
   if (!top) return [];
-  const mine = words(board.entries[index]!.content);
+  const mine = wordsOf(board.entries[index]!);
   return result.entries
     .filter((r) => r.verdict === "grounded" && r.index !== index && board.entries[r.index]!.type === "observation" &&
       r.anchors[0]?.[0] === top[0] && Math.abs(r.anchors[0][1] - top[1]) <= 1)
     .map((r) => {
       let shared = 0;
-      for (const w of words(board.entries[r.index]!.content)) if (mine.has(w)) shared++;
+      for (const w of wordsOf(board.entries[r.index]!)) if (mine.has(w)) shared++;
       return { index: r.index, shared };
     })
     .filter((c) => c.shared >= 2)

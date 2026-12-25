@@ -23,7 +23,7 @@ runs `run_examples.py`, `quote_audit.py` and `revision_sim.py`, and writes to `b
 `GOLDEN=1 bash scripts/repro.sh` also runs `make_golden.py`. Use that only after a deliberate change to the
 reference, because it rewrites files that are otherwise read-only.
 
-## Two changes after import
+## Changes after import
 
 The reference was imported from the planning package unchanged, then one line of `_fmt` was changed in commit
 `18aaa85`. The original truncated scaled amounts with `int()`. Because `4.1 * 1e6` is `4099999.9999999995`,
@@ -35,3 +35,6 @@ of them, so restating a rate of 1.75% in basis points was reported as unsupporte
 said $485,000,000. Now the bare digits need no source of their own when the scaled value is in a source. The rule applies to
 observations only, because flags on other entries never decide a verdict. The defect was found by the `unit_reformat` control of
 benchmark Track B, so that control's later result is not held out. No golden value changed.
+
+Two smaller changes came from the unit tests. "2bn" is now read as two billion, as the design says. "Section 6.1" in an observation no longer passes
+because the document has a Section 6.14. No golden value changed.

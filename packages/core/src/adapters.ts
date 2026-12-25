@@ -38,7 +38,7 @@ function toEntry(e: Json, name: (cited: string) => string): Entry {
     content: str(e["content"]),
     source: source && { document: cited ? name(cited) : null, section: str(source["section"]) || null, evidence: str(source["evidence"]) },
     worker: isObject(by) ? str(by["worker_id"]) : str(by),
-    iteration: Number(isObject(by) ? by["iteration"] : e["iteration"]) || 0,
+    iteration: Number(str(isObject(by) ? by["iteration"] : e["iteration"])) || 0,
     confidence: typeof e["confidence"] === "number" ? e["confidence"] : null,
     status: str(e["status"]) || "active",
     supports: supports.length ? supports : strings(e["supports_entries"]),
@@ -56,9 +56,13 @@ function documentNames(json: Json): { id: string; name: string; text: string }[]
   const docs = (Array.isArray(json["documents"]) ? json["documents"] : []).filter(isObject);
   const used = new Map<string, number>();
   for (const d of docs) used.set(str(d["name"]), (used.get(str(d["name"])) ?? 0) + 1);
+  const taken = new Set<string>();
   return docs.map((d) => {
-    const id = str(d["id"]), name = str(d["name"]) || id;
-    return { id, name: (used.get(str(d["name"])) ?? 0) > 1 ? `${name} (${id})` : name, text: str(d["text"]) };
+    const id = str(d["id"]), own = str(d["name"]) || id, base = (used.get(str(d["name"])) ?? 0) > 1 ? `${own} (${id})` : own;
+    let name = base;
+    for (let n = 2; taken.has(name); n++) name = `${base} #${n}`;
+    taken.add(name);
+    return { id, name, text: str(d["text"]) };
   });
 }
 

@@ -16,8 +16,8 @@ const int = (n) => Math.floor(rnd() * n), pick = (a) => a[int(a.length)];
 // so the reference reads "Section 6.56İstanbul" as a reference to "6.56İ" and flags it. The port does not.
 const WORDS = "the Borrower shall pay Agent annual fee Lender Zürich Zurich naïve covenant's cross-default Schedule Estimate leverage ratio Sept straße ﬁnance ＦＵＬＬ किराया Москва 日本 😀 _x_ Notes due".split(" ");
 const NUMBERS = ["$50,000", "$4.1 million", "4,100,000", "2.01 million", "0.0078125", "0.00001", "0.0000001", "1e5", "4.25%", "425 bps", "4.25 per cent", "4.25 per\u00a0cent",
-  "₹5 crore", "12.5 lakh", "₹५,००,०००", "٣٤٥", "1.2B", "3 mm", "7 kk", "5 mé", "12345678901234567890123", "99.9999999999", "1,", "10,20", "3.5.2", "250 basis points", "$ 9", "10%", "0.5", "007", "2028", "1.0000001"];
-const REFS = ["Section 2.06", "Section 6.56", "section 6.5a", "Article 9", "Annexure 4", "Annex 12", "Schedule 6.01", "Rule 10B", "xSection 7", "éSection 8", "Clause  3.1"];
+  "₹5 crore", "12.5 lakh", "₹५,००,०००", "٣٤٥", "1.2B", "2bn", "1.5 bn", "$4.1 billion", "3 mm", "7 kk", "5 mé", "12345678901234567890123", "99.9999999999", "1,", "10,20", "3.5.2", "250 basis points", "$ 9", "10%", "0.5", "007", "2028", "1.0000001"];
+const REFS = ["Section 2.06", "Section 2.0", "Section 6.5", "Section 6.56", "section 6.5a", "Article 9", "Annexure 4", "Annex 12", "Schedule 6.01", "Rule 10B", "xSection 7", "éSection 8", "Clause  3.1"];
 const GLUE = [" ", " ", " ", " ", ". ", ": ", ", ", "\n", "\u00a0", " (", ") ", "; ", ""];
 const text = (n) => { let t = ""; for (let i = 0; i < n; i++) t += pick(rnd() < 0.55 ? WORDS : rnd() < 0.7 ? NUMBERS : REFS) + pick(GLUE); return t; };
 const DOCS = ["draft-credit-agreement.docx", "Commitment_Letter.docx", "fees.xlsx", "Ünï.txt", "😀.txt", "ﬀ.txt"];

@@ -21,7 +21,7 @@ STOP = set("the a an of to in and or for on at by with is are was were be been a
            "within without between both more less".split())
 _MAG = {'thousand': 1e3, 'k': 1e3, 'million': 1e6, 'mm': 1e6, 'm': 1e6, 'billion': 1e9, 'bn': 1e9, 'b': 1e9,
         'lakh': 1e5, 'lakhs': 1e5, 'crore': 1e7, 'crores': 1e7}
-NUM = re.compile(r'\$?\s?(\d[\d,]*(?:\.\d+)?)\s?(%|per\s?cent|percent|bps|basis points|thousand|million|billion|lakhs?|crores?|[kKmMbB]{1,2}\b)?', re.I)
+NUM = re.compile(r'\$?\s?(\d[\d,]*(?:\.\d+)?)\s?(%|per\s?cent|percent|bps|basis points|thousand|million|billion|lakhs?|crores?|bn\b|[kKmMbB]{1,2}\b)?', re.I)
 WORD = re.compile(r"[A-Za-z][A-Za-z'\-]+")
 SECREF = re.compile(r'\b(Section|Article|Clause|Schedule|Exhibit|Annex(?:ure)?|Rule|Paragraph)\s+(\d+(?:\.\d+)*[A-Z]?)', re.I)
 
@@ -188,9 +188,11 @@ def check_entry(ix: Index, e: dict) -> dict:
             absent.append(t)
         for kind, num in SECREF.findall(content):
             ref = f'{kind.lower()} {num.lower()}'
-            if ref in ix.doc_text[doc]: continue
+            # 'Section 6.1' is not 'Section 6.14'. Other entries keep the looser test: their flags decide nothing, and golden/ is frozen.
+            named = (lambda t: re.search(re.escape(ref) + r'(?!\d)', t)) if typ == 'observation' else (lambda t: ref in t)
+            if named(ix.doc_text[doc]): continue
             if re.search(r'(?<![\d.])' + re.escape(num.lower()) + r'(?![\d])', ix.doc_text[doc]): continue
-            if any(ref in t for t in ix.doc_text.values()): flags.append(f'ref_in_other_doc:{kind} {num}')
+            if any(named(t) for t in ix.doc_text.values()): flags.append(f'ref_in_other_doc:{kind} {num}')
             else: flags.append(f'nonexistent_ref:{kind} {num}')
     if absent: flags.append('number_absent_from_all_sources:' + ','.join(a[1:] for a in absent))
     if elsewhere: flags.append('number_only_in_other_doc:' + ','.join(a[1:] for a in elsewhere))

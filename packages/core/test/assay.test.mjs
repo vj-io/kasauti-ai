@@ -173,7 +173,7 @@ const S = (...segs) => ({ "a.txt": segs });
 edge("no numbers and low overlap", S("alpha bravo"), "zulu yankee xray", (r) => assert.equal(r.verdict, "unanchored"));
 edge("$94 million in source, $94,000,000 in entry", S("a loan of $94 million"), "loan of $94,000,000", (r) => assert.deepEqual([r.verdict, r.flags], ["grounded", []]));
 edge("25 bps and 0.25% share a token", S("a fee of 25 bps"), "fee of 0.25%", (r) => assert.deepEqual([r.verdict, r.flags], ["grounded", []]));
-test("section 12: 25 bps in entry, 0.25% in source", { todo: "the reference flags #25 as absent; section 12 says it matches" }, () => {
+test("section 12: 25 bps in entry, 0.25% in source", () => {
   assert.deepEqual(assay(board(entry("fee of 25 bps")), S("a fee of 0.25%")).entries[0].flags, []);
 });
 edge("sum stated inside an observation", S("judgment $387,420 costs $1,245"), "judgment $387,420 plus costs $1,245, total $388,665", (r) => assert.deepEqual([r.flags, r.poison], [[], []]));

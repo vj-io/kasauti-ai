@@ -91,7 +91,7 @@ test("citations: the file is read once", () => {
   assert.equal(reads, 1);
 });
 
-test("citations: a Windows path is not reduced to its file name", { todo: "citations.ts CITATION ignores backslashes: src\\a.ts:3 is read as a.ts:3" }, () => {
+test("citations: a Windows path is not reduced to its file name", () => {
   const got = cite("see src\\a.ts:3").map((c) => c.path);
   assert.notDeepEqual(got, ["a.ts"]);
 });
@@ -102,6 +102,18 @@ test("citations: long hostile lines finish quickly", () => {
   assert.ok(performance.now() - t < 5000);
 });
 
-test("checkAnswer: $94 million matches a source that says $94,000,000", { todo: "#94 is flagged as absent (reference does the same)" }, () => {
-  assert.equal(checkAnswer("The loan amount is $94 million.", { a: ["The loan amount is $94,000,000."] }).sentences[0].verdict, "grounded");
+test("checkAnswer: $94 million matches a source that says $94,000,000", () => {
+  assert.equal(checkAnswer("The loan amount is $94 million.", { a: ["The loan amount is $94,000,000."] }).sentences[0].reasons.length, 0);
+});
+
+test("citations: path:line:column, a trailing colon and either slash are read", () => {
+  const got = checkCitations("a.ts:2:7 and a.ts:3: error, src\\b.ts:1", (p) => ({ "a.ts": "1\n2\n3", "src/b.ts": "1" })[p] ?? null);
+  assert.deepEqual(got.map((c) => [c.path, c.line, c.endLine, c.status]), [["a.ts", 2, 2, "unverified"], ["a.ts", 3, 3, "unverified"], ["src/b.ts", 1, 1, "unverified"]]);
+});
+
+test("citations: many citations and quotes on one line stay fast on a long file", () => {
+  const start = performance.now(), file = Array.from({ length: 20_000 }, (_, i) => `line ${i} of the file`).join("\n");
+  const row = Array.from({ length: 200 }, (_, i) => `a.ts:${i + 1} \`nothing ${i}\``).join(" ");
+  assert.equal(checkCitations(row, () => file).filter((c) => c.status === "wrong").length, 200);
+  assert.ok(performance.now() - start < 10_000);
 });

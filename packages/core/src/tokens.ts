@@ -13,7 +13,7 @@ const MAG = new Map<string, number>([
 ]);
 
 // Python's \d and \b are Unicode-aware; JavaScript's are not. \p{Nd} and the lookahead restore that.
-const NUM = /\$?\s?(\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?)\s?(%|per\s?cent|percent|bps|basis points|thousand|million|billion|lakhs?|crores?|[kKmMbB]{1,2}(?![\p{L}\p{N}_]))?/giu;
+const NUM = /\$?\s?(\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?)\s?(%|per\s?cent|percent|bps|basis points|thousand|million|billion|lakhs?|crores?|bn(?![\p{L}\p{N}_])|[kKmMbB]{1,2}(?![\p{L}\p{N}_]))?/giu;
 const WORD = /[A-Za-z][A-Za-z'-]+/g;
 
 /** "५" -> "5". Unicode digit blocks are contiguous runs of ten. */

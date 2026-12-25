@@ -127,10 +127,9 @@ test("compareCodePoints orders by code point, not UTF-16 unit", () => {
   assert.equal(compareCodePoints("a", "a"), 0);
 });
 
-// Bugs and gaps found while writing these tests. Each is a failing assertion kept as a todo.
-test("bn is a billion, as system-design section 2 lists", { todo: "the unit pattern [kKmMbB] cannot match bn (reference does the same)" }, () => {
+test("bn is a billion, as system-design section 2 lists", () => {
   assert.ok(numbers("$2bn").has("#2000000000"));
 });
-test("roundHalfEven breaks ties to even at 0 places", { todo: "util.ts: returns 3 for 2.5; no caller uses 0 places" }, () => {
+test("roundHalfEven breaks ties to even at 0 places", () => {
   assert.equal(roundHalfEven(2.5, 0), 2);
 });

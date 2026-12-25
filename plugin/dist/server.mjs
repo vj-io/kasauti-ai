@@ -36709,7 +36709,7 @@ function roundHalfEven(x, d) {
   const scaled = x * 2 ** (d + 1);
   if (!Number.isInteger(scaled) || scaled % 2 === 0)
     return up;
-  const lower = x.toFixed(d + 1).slice(0, -1);
+  const lower = x.toFixed(d + 1).slice(0, d ? -1 : -2);
   return "02468".includes(lower[lower.length - 1]) ? Number(lower) : up;
 }
 function compareCodePoints(a, b) {
@@ -36812,7 +36812,7 @@ var MAG = /* @__PURE__ */ new Map([
   ["crore", 1e7],
   ["crores", 1e7]
 ]);
-var NUM = new RegExp("\\$?\\s?(\\p{Nd}[\\p{Nd},]*(?:\\.\\p{Nd}+)?)\\s?(%|per\\s?cent|percent|bps|basis points|thousand|million|billion|lakhs?|crores?|[kKmMbB]{1,2}(?![\\p{L}\\p{N}_]))?", "giu");
+var NUM = new RegExp("\\$?\\s?(\\p{Nd}[\\p{Nd},]*(?:\\.\\p{Nd}+)?)\\s?(%|per\\s?cent|percent|bps|basis points|thousand|million|billion|lakhs?|crores?|bn(?![\\p{L}\\p{N}_])|[kKmMbB]{1,2}(?![\\p{L}\\p{N}_]))?", "giu");
 var WORD = /[A-Za-z][A-Za-z'-]+/g;
 function asciiDigit(ch) {
   const cp = ch.codePointAt(0);
@@ -36832,20 +36832,23 @@ function formatNumber(f) {
     return r.toExponential().replace(/e-(\d)$/, "e-0$1");
   return String(r);
 }
+function* literals(text) {
+  for (const m of text.matchAll(NUM)) {
+    const f = Number(m[1].replaceAll(",", "").replace(/[^\x00-\x7f]/gu, asciiDigit));
+    if (Number.isFinite(f * 1e9))
+      yield [f, (m[2] ?? "").toLowerCase().replaceAll(" ", "")];
+  }
+}
+var isBps = (unit) => unit === "bps" || unit === "basispoints";
 function numbers(text) {
   const out = /* @__PURE__ */ new Set();
-  for (const m of text.matchAll(NUM)) {
-    const raw = m[1].replaceAll(",", "").replace(/[^\x00-\x7f]/gu, asciiDigit);
-    const unit = (m[2] ?? "").toLowerCase().replaceAll(" ", "");
-    const f = Number(raw);
-    if (!Number.isFinite(f * 1e9))
-      continue;
+  for (const [f, unit] of literals(text)) {
     const add = (prefix, v) => out.add(prefix + formatNumber(v));
     const mag = MAG.get(unit);
     if (unit === "%" || unit.startsWith("per")) {
       add("%", f);
       add("#", f);
-    } else if (unit === "bps" || unit === "basispoints") {
+    } else if (isBps(unit)) {
       add("#", f);
       add("%", f / 100);
       add("#", f / 100);
@@ -36856,6 +36859,17 @@ function numbers(text) {
       add("#", f);
   }
   return out;
+}
+function bareDigits(text, known) {
+  const bare = /* @__PURE__ */ new Set(), own2 = /* @__PURE__ */ new Set();
+  for (const [f, unit] of literals(text)) {
+    const mag = MAG.get(unit), digits = `#${formatNumber(f)}`;
+    const written = isBps(unit) ? `%${formatNumber(f / 100)}` : mag === void 0 ? null : `#${formatNumber(f * mag)}`;
+    (written !== null && known.has(written) ? bare : own2).add(digits);
+  }
+  for (const t of own2)
+    bare.delete(t);
+  return bare;
 }
 var fold = (text) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
 function words(text) {
@@ -36962,9 +36976,16 @@ function unseenTerms(corpus, content) {
   }
   return [...out].sort();
 }
+function occurs(text, s, alsoBefore = false) {
+  for (let at = text.indexOf(s); at >= 0; at = text.indexOf(s, at + 1)) {
+    const end = at + s.length;
+    if (!new RegExp("^\\p{Nd}", "u").test(text.slice(end, end + 2)) && !(alsoBefore && /[\p{Nd}.]$/u.test(text.slice(Math.max(0, at - 2), at))))
+      return true;
+  }
+  return false;
+}
+var MAX_VALUES = 100;
 function derivable(n, others) {
-  if (others.length > 400)
-    return true;
   const eq = (v) => Math.abs(v - n) <= Math.max(5e-3 * Math.abs(n), 0.011);
   for (let i = 0; i < others.length; i++) {
     for (let j = i; j < others.length; j++) {
@@ -36992,25 +37013,23 @@ function checkEntry(corpus, entry) {
     const source = corpus.docs.get(doc);
     const hard = hardNumbers(entry.content);
     const values = hard.map((t) => Number(t.slice(1))).sort((a, b) => a - b);
+    const bare = observation ? bareDigits(entry.content, corpus.allNumbers) : null;
     for (const t of hard) {
-      if (source.numbers.has(t))
+      if (source.numbers.has(t) || bare?.has(t))
         continue;
       if (corpus.allNumbers.has(t)) {
         elsewhere.push(t);
         continue;
       }
-      const others = values.filter((v) => formatNumber(v) !== t.slice(1));
-      if (!derivable(Number(t.slice(1)), others))
+      if (values.length > MAX_VALUES || !derivable(Number(t.slice(1)), values.filter((v) => formatNumber(v) !== t.slice(1))))
         absent.push(t);
     }
     for (const [, kind, num] of entry.content.matchAll(SECTION_REF)) {
       const ref = `${kind.toLowerCase()} ${num.toLowerCase()}`;
-      if (source.text.includes(ref))
+      const named = (text) => observation ? occurs(text, ref) : text.includes(ref);
+      if (named(source.text) || occurs(source.text, num.toLowerCase(), true))
         continue;
-      const bare = num.toLowerCase().replaceAll(".", "\\.");
-      if (new RegExp(`(?<![\\p{Nd}.])${bare}(?!\\p{Nd})`, "u").test(source.text))
-        continue;
-      if ([...corpus.docs.values()].some((d) => d.text.includes(ref)))
+      if ([...corpus.docs.values()].some((d) => named(d.text)))
         flags.push(`ref_in_other_doc:${kind} ${num}`);
       else {
         flags.push(`nonexistent_ref:${kind} ${num}`);
@@ -37307,7 +37326,7 @@ function toEntry(e, name) {
     content: str(e["content"]),
     source: source && { document: cited ? name(cited) : null, section: str(source["section"]) || null, evidence: str(source["evidence"]) },
     worker: isObject2(by) ? str(by["worker_id"]) : str(by),
-    iteration: Number(isObject2(by) ? by["iteration"] : e["iteration"]) || 0,
+    iteration: Number(str(isObject2(by) ? by["iteration"] : e["iteration"])) || 0,
     confidence: typeof e["confidence"] === "number" ? e["confidence"] : null,
     status: str(e["status"]) || "active",
     supports: supports.length ? supports : strings(e["supports_entries"])
@@ -37322,9 +37341,14 @@ function documentNames(json2) {
   const used = /* @__PURE__ */ new Map();
   for (const d of docs)
     used.set(str(d["name"]), (used.get(str(d["name"])) ?? 0) + 1);
+  const taken = /* @__PURE__ */ new Set();
   return docs.map((d) => {
-    const id = str(d["id"]), name = str(d["name"]) || id;
-    return { id, name: (used.get(str(d["name"])) ?? 0) > 1 ? `${name} (${id})` : name, text: str(d["text"]) };
+    const id = str(d["id"]), own2 = str(d["name"]) || id, base = (used.get(str(d["name"])) ?? 0) > 1 ? `${own2} (${id})` : own2;
+    let name = base;
+    for (let n = 2; taken.has(name); n++)
+      name = `${base} #${n}`;
+    taken.add(name);
+    return { id, name, text: str(d["text"]) };
   });
 }
 function fromMcpState(json2) {

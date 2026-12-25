@@ -94,11 +94,11 @@ test("a long stored document is segmented", () => {
   assert.equal(mcpSources({ documents: [{ id: "d", name: "n", text }] }).n.length, 2);
 });
 
-test("a name that looks like a generated name keeps both documents", { todo: "adapters.ts documentNames: 'a (d1)' collides and one text is lost" }, () => {
+test("a name that looks like a generated name keeps both documents", () => {
   const src = mcpSources({ documents: [{ id: "d1", name: "a", text: "one" }, { id: "d2", name: "a", text: "two" }, { id: "d3", name: "a (d1)", text: "three" }] });
   assert.equal(Object.keys(src).length, 3);
 });
 
-test("a hostile iteration value does not throw a TypeError", { todo: "adapters.ts toEntry: Number() of an object with no primitive throws" }, () => {
+test("a hostile iteration value does not throw a TypeError", () => {
   assert.doesNotThrow(() => loadBoard(JSON.parse('{"entries":[{"iteration":{"toString":1,"valueOf":1}}]}')));
 });

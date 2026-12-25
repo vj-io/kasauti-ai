@@ -6,6 +6,8 @@ import { assay, gate, parsePolicy, safeContext, passagesOf, entry, board, cites 
 
 const result = (summary) => ({
   summary: { observations: 10, observations_ungrounded: 0, tainted_derived_entries: 0, observations_grounded_pct: 50, entries_sharing_an_id: 0, observation_verdicts: {}, ...summary },
+  // The gate counts live entries, so the counts are backed by entries.
+  entries: [["ungrounded", summary.observations_ungrounded], ["tainted", summary.tainted_derived_entries]].flatMap(([verdict, n = 0]) => Array.from({ length: n }, () => ({ verdict }))),
 });
 const rules = (summary, policy) => gate(result(summary), policy).violations.map((v) => v.rule);
 

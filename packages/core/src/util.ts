@@ -5,7 +5,7 @@ export function roundHalfEven(x: number, d: number): number {
   const up = Number(x.toFixed(d)); // toFixed is exact, but sends ties up
   const scaled = x * 2 ** (d + 1); // exact: only the exponent changes
   if (!Number.isInteger(scaled) || scaled % 2 === 0) return up;
-  const lower = x.toFixed(d + 1).slice(0, -1);
+  const lower = x.toFixed(d + 1).slice(0, d ? -1 : -2);
   return "02468".includes(lower[lower.length - 1]!) ? Number(lower) : up;
 }
 

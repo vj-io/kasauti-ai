@@ -198,10 +198,10 @@ test("citations: first and last lines, neighbouring lines, several quotes, messa
   assert.deepEqual(cite("a.ts:20 `v1 = 1;`"), ["wrong", 1, "The quoted code is on line 1, not near the cited line."]);
 });
 
-test("citations: a line number followed by a letter or a column is not read", () => {
-  assert.deepEqual(checkCitations("a.ts:3x a.ts:3:7 a.ts:12345678", () => FILE), []);
+test("citations: a line number followed by a letter, or too long to be one, is not read", () => {
+  assert.deepEqual(checkCitations("a.ts:3x a.ts:12345678", () => FILE), []);
 });
 
-test("a very long section number does not crash the assay", { todo: "checks.ts: new RegExp(bare) throws 'Regular expression too large'" }, () => {
+test("a very long section number does not crash the assay", () => {
   assert.doesNotThrow(() => assay(board(entry(`Section ${"1".repeat(100_000)}`)), SRC));
 });

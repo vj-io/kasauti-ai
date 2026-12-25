@@ -1,7 +1,7 @@
 // Corpus weights, anchoring thresholds, document resolution, derivable numbers, references, unseen terms.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildCorpus, resolveDocument, unseenTerms, derivable, anchor, checkEntry, entry, cites } from "./helpers.mjs";
+import { assay, buildCorpus, resolveDocument, unseenTerms, derivable, anchor, checkEntry, entry, cites } from "./helpers.mjs";
 
 test("weights are integer milli-IDF, numbers times three", () => {
   const c = buildCorpus({ "a.txt": ["alpha 250 beta", "beta", "gamma beta"], "b.txt": ["beta gamma"] });
@@ -137,9 +137,6 @@ test("derivable: each operation, both tolerances, and values that are not deriva
   assert.equal(derivable(0.5111, [0.25, 0.25]), false);
   assert.equal(derivable(3, [0, 1000]), false); // no division by zero
   assert.equal(derivable(0, [0, 7]), true);
-  // Past 400 values the check gives up and does not accuse.
-  assert.equal(derivable(-1, Array(400).fill(1000)), false);
-  assert.equal(derivable(-1, Array(401).fill(1000)), true);
 });
 
 const SRC = {
@@ -188,4 +185,39 @@ test("checkEntry trims the cited name and tolerates a missing source", () => {
   assert.deepEqual(checkEntry(c, entry("fee 250", cites("  a.txt  "))).flags, []);
   assert.equal(checkEntry(c, entry("fee 250", { source: null })).verdict, "no_document");
   assert.equal(checkEntry(c, entry("fee 250", cites(null))).verdict, "no_document");
+});
+
+const verdictOf = (content, source, type = "observation") => {
+  const r = assay({ task: "", entries: [{ id: "e", type, content, source: { document: "a.txt", section: null, evidence: "" }, worker: "", iteration: 0, confidence: 1, status: "active", supports: [] }] }, { "a.txt": source }).entries[0];
+  return [r.verdict, r.flags.join(" ")];
+};
+
+test("a scaled number and its written-out form are one value, in both directions", () => {
+  const pairs = [["The unused fee rate is 175 bps.", "The unused fee rate is 1.75%."], ["The unused fee rate is 1.75%.", "The unused fee rate is 175 basis points."],
+    ["The loan amount is $485 million.", "The loan amount is $485,000,000."], ["The loan amount is $485,000,000.", "The loan amount is $485 million."],
+    ["The loan amount is Rs 12.5 crore.", "The loan amount is Rs 12,50,00,000."], ["The loan amount is $2bn.", "The loan amount is $2 billion."]];
+  for (const [entry, source] of pairs) {
+    const [verdict, flags] = verdictOf(entry, [source]);
+    assert.equal(flags, "", entry);
+    assert.match(verdict, /^(grounded|weak)$/, entry); // the different spelling still lowers word coverage
+  }
+});
+
+test("the bare digits are excused only by their own scaled value", () => {
+  // An invented rate or amount, although the digits or a small number occur in the source.
+  assert.equal(verdictOf("The unused fee rate is 100 bps.", ["The unused fee rate in clause 1 is 2.00%."])[0], "ungrounded");
+  assert.equal(verdictOf("The loan amount is $485 million.", ["The loan amount in clause 485 is unstated."])[0], "ungrounded");
+  // The same digits also stand alone, as a different fact.
+  assert.equal(verdictOf("The fee rate is 175 bps for 175 days.", ["The fee rate is 1.75% for the days stated."])[1], "number_absent_from_all_sources:175");
+});
+
+test("a section reference does not pass because a longer one exists", () => {
+  assert.deepEqual(verdictOf("The covenant is in Section 6.1 of the agreement.", ["The covenant is in Section 6.14 of the agreement."]), ["ungrounded", "nonexistent_ref:Section 6.1 number_absent_from_all_sources:6.1"]);
+  assert.equal(verdictOf("The covenant is in Section 6.1 of the agreement.", ["The covenant is in Section 6.1.2 of the agreement."])[0], "grounded");
+});
+
+test("a list of numbers too long to test for arithmetic is not excused, and stays fast", () => {
+  const start = performance.now(), many = Array.from({ length: 16_000 }, (_, i) => 100_000 + i * 7);
+  assert.equal(verdictOf(`The amounts are ${many.join(", ")}.`, ["The amounts are listed."])[0], "ungrounded");
+  assert.ok(performance.now() - start < 10_000);
 });

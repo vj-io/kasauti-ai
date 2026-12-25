@@ -38,10 +38,20 @@ export function unseenTerms(corpus: Corpus, content: string): string[] {
   return [...out].sort();
 }
 
+/** Does `s` occur in the text as a whole number or reference, not as the start of a longer one? */
+function occurs(text: string, s: string, alsoBefore = false): boolean {
+  for (let at = text.indexOf(s); at >= 0; at = text.indexOf(s, at + 1)) {
+    const end = at + s.length;
+    if (!/^\p{Nd}/u.test(text.slice(end, end + 2)) && !(alsoBefore && /[\p{Nd}.]$/u.test(text.slice(Math.max(0, at - 2), at)))) return true;
+  }
+  return false;
+}
+
+/** The arithmetic test is quadratic. The published entries hold at most 21 numbers; a longer list gets no benefit of the doubt. */
+const MAX_VALUES = 100;
+
 /** True when n is simple arithmetic on two other numbers in the entry: computed, not invented. */
 export function derivable(n: number, others: number[]): boolean {
-  // Quadratic. Past this size nearly any value is derivable, so do not accuse and do not hang.
-  if (others.length > 400) return true;
   const eq = (v: number) => Math.abs(v - n) <= Math.max(0.005 * Math.abs(n), 0.011);
   for (let i = 0; i < others.length; i++) {
     for (let j = i; j < others.length; j++) {
@@ -73,15 +83,14 @@ export function checkEntry(corpus: Corpus, entry: Entry): Check {
     for (const t of hard) {
       if (source.numbers.has(t) || bare?.has(t)) continue;
       if (corpus.allNumbers.has(t)) { elsewhere.push(t); continue; }
-      const others = values.filter((v) => formatNumber(v) !== t.slice(1));
-      if (!derivable(Number(t.slice(1)), others)) absent.push(t);
+      if (values.length > MAX_VALUES || !derivable(Number(t.slice(1)), values.filter((v) => formatNumber(v) !== t.slice(1)))) absent.push(t);
     }
     for (const [, kind, num] of entry.content.matchAll(SECTION_REF)) {
       const ref = `${kind!.toLowerCase()} ${num!.toLowerCase()}`;
-      if (source.text.includes(ref)) continue;
-      const bare = num!.toLowerCase().replaceAll(".", "\\.");
-      if (new RegExp(`(?<![\\p{Nd}.])${bare}(?!\\p{Nd})`, "u").test(source.text)) continue;
-      if ([...corpus.docs.values()].some((d) => d.text.includes(ref))) flags.push(`ref_in_other_doc:${kind} ${num}`);
+      // Entries other than observations keep a looser test, as the reference does. Their flags decide nothing.
+      const named = (text: string) => (observation ? occurs(text, ref) : text.includes(ref));
+      if (named(source.text) || occurs(source.text, num!.toLowerCase(), true)) continue;
+      if ([...corpus.docs.values()].some((d) => named(d.text))) flags.push(`ref_in_other_doc:${kind} ${num}`);
       else { flags.push(`nonexistent_ref:${kind} ${num}`); missingRef = true; }
     }
   }
