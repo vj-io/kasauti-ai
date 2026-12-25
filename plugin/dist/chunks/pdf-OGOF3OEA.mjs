@@ -1,4 +1,5 @@
 import { createRequire as __cr } from "node:module"; const require = __cr(import.meta.url);
+import "./chunk-Q43NPL74.mjs";
 
 // node_modules/pdfjs-dist/legacy/build/pdf.mjs
 var __webpack_modules__ = {
@@ -9412,14 +9413,14 @@ if (isNodeJS) {
     try {
       canvas = await import(
         /*webpackIgnore: true*/
-        "./no-canvas.mjs"
+        "./no-canvas-VIDWOCB2.mjs"
       );
     } catch {
     }
     try {
       path2d = await import(
         /*webpackIgnore: true*/
-        "./no-canvas.mjs"
+        "./no-canvas-VIDWOCB2.mjs"
       );
     } catch {
     }

@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildPlugin } from "../build-plugin.mjs";
@@ -383,8 +383,10 @@ test("the committed plugin bundles match the source", async () => {
   const fresh = temp();
   try {
     await buildPlugin(fresh);
-    assert.deepEqual(readdirSync(fresh).sort(), readdirSync(join(root, "plugin/dist")).sort());
-    for (const f of readdirSync(fresh)) {
+    const files = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => relative(dir, join(f.parentPath ?? f.path, f.name))).sort();
+    assert.ok(files(fresh).length > 2);
+    assert.deepEqual(files(fresh), files(join(root, "plugin/dist")));
+    for (const f of files(fresh)) {
       assert.ok(readFileSync(join(fresh, f)).equals(readFileSync(join(root, "plugin/dist", f))), `plugin/dist/${f} is stale: run node packages/mcp/build-plugin.mjs and commit it`);
     }
   } finally {
