@@ -61,12 +61,14 @@ addEventListener("drop", (e) => {
 /* ---------- Running ---------- */
 
 function problem(message: string, field: Field = null) {
-  byId("problem").textContent = message;
-  if (field === "answer") text.focus(); else if (field) inputs[field].focus();
+  const line = byId("problem");
+  line.textContent = message;
+  if (field) (field === "answer" ? text : inputs[field]).focus({ preventScroll: true });
+  if (message) line.scrollIntoView({ block: "nearest" }); // on a phone it stands below the field
 }
 function step(message: string, at?: number, of?: number) {
-  progress.hidden = false;
   byId("step").textContent = message;
+  if (progress.hidden) { progress.hidden = false; progress.scrollIntoView({ block: "nearest" }); } // a sample's button is far above it on a phone
   if (at === undefined) bar.removeAttribute("value"); else { bar.max = of!; bar.value = at; }
 }
 /** End whatever is running and clear the last result. */

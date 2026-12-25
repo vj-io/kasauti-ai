@@ -40,7 +40,7 @@ async function read(documents: Doc[]): Promise<Read> {
       unread.push((e as Error).name === "ExtractError" ? (e as Error).message : `${d.name}: The browser cannot open this file. Check that it still exists, then add it again.`);
     }
   }
-  if (documents.length && !sources.length) throw new Problem("documents", `No document could be read, so nothing was checked. ${unread.slice(0, 3).join(" ")}`);
+  if (documents.length && !sources.length) throw new Problem("documents", `No document could be read, so nothing was checked.\n${unread.slice(0, 5).join("\n")}`);
   return { sources: Object.fromEntries(sources), files: Object.fromEntries(files), unread, warnings };
 }
 
@@ -116,7 +116,7 @@ const words = (el: Children): string => (Array.isArray(el) ? el.map(words).join(
 
 /* ---------- An AI answer ---------- */
 
-const marked = (text: string, facts: Facts): Children => annotate(text, facts).map((s) => (s.mark ? [h("mark", { class: `m-${s.mark}` }, s.text), s.mark === "missing" && h("span", { class: "tag" }, " in no source")] : s.text));
+const marked = (text: string, facts: Facts): Children => annotate(text, facts).map((s) => (s.mark ? [h("mark", { class: `m-${s.mark}` }, s.text), s.mark === "missing" && [" ", h("span", { class: "tag" }, "in no source")]] : s.text));
 
 function headline({ sentences, counts }: AnswerCheck): string[] {
   const bad = counts["ungrounded"] ?? 0, checked = sentences.length - (counts["context"] ?? 0), open = checked - bad - (counts["grounded"] ?? 0);

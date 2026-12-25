@@ -258,6 +258,21 @@ test("a sample can be run and saved with the keyboard alone", { skip }, async ()
   await close();
 });
 
+test("on a phone, progress and problems are on screen when they appear", { skip }, async () => {
+  const { page, close } = await open("try.html", { viewport: { width: 390, height: 700 } });
+  const onScreen = (id) => page.evaluate((i) => { const r = document.getElementById(i).getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }, id);
+  await page.getByRole("button", { name: /^Credit agreement/ }).click();
+  await page.locator("#step", { hasText: "Comparing" }).waitFor(LONG);
+  assert.equal(await onScreen("progress"), true);
+  await page.getByRole("button", { name: "Stop" }).click();
+  await page.getByRole("button", { name: /^Remove credit/ }).click();
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.evaluate(() => document.getElementById("check").requestSubmit());
+  await page.locator("#problem", { hasText: "Choose the board file first" }).waitFor();
+  assert.equal(await onScreen("problem"), true);
+  await close();
+});
+
 test("a run can be stopped, and progress and results are announced", { skip }, async () => {
   const { page, close } = await open("try.html");
   await page.evaluate(() => { globalThis.said = []; new MutationObserver(() => globalThis.said.push(document.getElementById("status").textContent)).observe(document.getElementById("status"), { childList: true }); });

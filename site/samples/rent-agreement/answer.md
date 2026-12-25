@@ -1,4 +1,4 @@
-- The rent is ₹38,500 a month, to be paid on or before the 5th day of the month.
+- The rent is ₹38,500 a month, due on or before the 5th day of the month.
 - You have paid a refundable deposit of ₹1.5 lakh, and it is returned within 15 days after you leave the flat.
 - The licence runs for 11 months, until 31 December 2026.
 - After the lock-in, either side may end the agreement with 60 days of written notice.

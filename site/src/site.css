@@ -102,11 +102,11 @@ form { margin-top: var(--space-8); }
 .drop:hover .look { text-decoration-thickness: 2px; }
 .stone textarea { font: inherit; width: 100%; min-height: 12rem; padding: var(--space-3); color: var(--on-stone); background: var(--stone-2); border: 1px solid var(--on-stone-muted); border-radius: var(--radius-control); resize: vertical; }
 .chosen:empty { display: none; }
-.chosen li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; border-bottom: 1px solid var(--line); }
+.chosen li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-1) 0; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
 .stone .chosen li { border-color: var(--stone-2); }
 .refused { color: var(--refuted); display: block; font-size: var(--text-s); }
 .remove { font: inherit; font-size: var(--text-s); min-height: var(--target); min-width: var(--target); padding: 0; color: var(--link); background: none; border: 0; text-decoration: underline 1px; text-underline-offset: 0.18em; cursor: pointer; }
-.problem { color: var(--refuted); font-weight: 600; max-width: 46rem; margin-top: var(--space-4); }
+.problem { white-space: pre-line; overflow-wrap: anywhere; color: var(--refuted); font-weight: 600; max-width: 46rem; margin-top: var(--space-4); }
 .problem:empty { display: none; }
 .run { margin-top: var(--space-4); gap: var(--space-4) var(--space-6); }
 #progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); min-width: 0; }
