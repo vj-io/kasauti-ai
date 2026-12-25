@@ -1,0 +1,137 @@
+board,index,id,value,variants_searched,hits,verdict,section_is_toc_line
+credit-agreement,108,e256,number 250000,"2,50,000 ; 250 000 ; 250 k ; 250 thousand ; 250,000 ; 250.000 ; 250000 ; 250k ; 250thousand ; two hundred and fifty thousand ; two hundred fifty thousand",',absent,true
+credit-agreement,109,e257,number 125000,"1,25,000 ; 125 000 ; 125 k ; 125 thousand ; 125,000 ; 125.000 ; 125000 ; 125k ; 125thousand ; one hundred and twenty-five thousand ; one hundred twenty five thousand ; one hundred twenty-five thousand",',absent,true
+credit-agreement,112,e260,number 50000,"50 000 ; 50 k ; 50 thousand ; 50,000 ; 50.000 ; 50000 ; 50k ; 50thousand ; fifty thousand",',absent,true
+credit-agreement,383,e1040,number 1500000,"1 500 000 ; 1,500,000 ; 1.5 m ; 1.5 million ; 1.5 mm ; 1.500.000 ; 1.5m ; 1.5million ; 1.5mm ; 15,00,000 ; 1500 k ; 1500 thousand ; 1500000 ; 1500k ; 1500thousand ; one million five hundred and thousand ; one million five hundred thousand",',absent,true
+credit-agreement,414,e556,Section 6.15,6 . 15 ; 6 .15 ; 6-15 ; 6. 15 ; 6.15 ; 6·15,',absent,true
+credit-agreement,414,e556,number 6.15,6.15,',absent,true
+credit-agreement,415,e557,Section 6.16,6 . 16 ; 6 .16 ; 6-16 ; 6. 16 ; 6.16 ; 6·16,',absent,true
+credit-agreement,415,e557,number 6.16,6.16,',absent,true
+credit-agreement,416,e558,Section 6.17,6 . 17 ; 6 .17 ; 6-17 ; 6. 17 ; 6.17 ; 6·17,',absent,true
+credit-agreement,416,e558,number 6.17,6.17,',absent,true
+credit-agreement,417,e559,Section 6.18,6 . 18 ; 6 .18 ; 6-18 ; 6. 18 ; 6.18 ; 6·18,',absent,true
+credit-agreement,417,e559,number 6.18,6.18,',absent,true
+credit-agreement,418,e560,Section 6.19,6 . 19 ; 6 .19 ; 6-19 ; 6. 19 ; 6.19 ; 6·19,',absent,true
+credit-agreement,418,e560,number 6.19,6.19,',absent,true
+credit-agreement,419,e561,Section 6.20,6 . 20 ; 6 .20 ; 6-20 ; 6. 20 ; 6.20 ; 6·20,',absent,true
+credit-agreement,419,e561,number 6.2,6.2 ; 6.20,',absent,true
+credit-agreement,420,e562,Section 6.21,6 . 21 ; 6 .21 ; 6-21 ; 6. 21 ; 6.21 ; 6·21,',absent,true
+credit-agreement,420,e562,number 6.21,6.21,',absent,true
+credit-agreement,421,e563,Section 6.22,6 . 22 ; 6 .22 ; 6-22 ; 6. 22 ; 6.22 ; 6·22,',absent,true
+credit-agreement,421,e563,number 6.22,6.22,',absent,true
+credit-agreement,422,e564,Section 6.23,6 . 23 ; 6 .23 ; 6-23 ; 6. 23 ; 6.23 ; 6·23,',absent,true
+credit-agreement,422,e564,number 6.23,6.23,',absent,true
+credit-agreement,423,e565,Section 6.24,6 . 24 ; 6 .24 ; 6-24 ; 6. 24 ; 6.24 ; 6·24,',absent,true
+credit-agreement,423,e565,number 6.24,6.24,',absent,true
+credit-agreement,425,e567,Section 6.26,6 . 26 ; 6 .26 ; 6-26 ; 6. 26 ; 6.26 ; 6·26,',absent,true
+credit-agreement,426,e568,Section 6.27,6 . 27 ; 6 .27 ; 6-27 ; 6. 27 ; 6.27 ; 6·27,',absent,true
+credit-agreement,426,e568,number 6.27,6.27,',absent,true
+credit-agreement,427,e569,Section 6.28,6 . 28 ; 6 .28 ; 6-28 ; 6. 28 ; 6.28 ; 6·28,',absent,true
+credit-agreement,427,e569,number 6.28,6.28,',absent,true
+credit-agreement,428,e570,Section 6.29,6 . 29 ; 6 .29 ; 6-29 ; 6. 29 ; 6.29 ; 6·29,',absent,true
+credit-agreement,428,e570,number 6.29,6.29,',absent,true
+credit-agreement,429,e571,Section 6.30,6 . 30 ; 6 .30 ; 6-30 ; 6. 30 ; 6.30 ; 6·30,',absent,true
+credit-agreement,429,e571,number 6.3,6.3 ; 6.30,',absent,true
+credit-agreement,430,e572,Section 6.31,6 . 31 ; 6 .31 ; 6-31 ; 6. 31 ; 6.31 ; 6·31,',absent,true
+credit-agreement,430,e572,number 6.31,6.31,',absent,true
+credit-agreement,431,e573,Section 6.32,6 . 32 ; 6 .32 ; 6-32 ; 6. 32 ; 6.32 ; 6·32,',absent,true
+credit-agreement,431,e573,number 6.32,6.32,',absent,true
+credit-agreement,432,e574,Section 6.33,6 . 33 ; 6 .33 ; 6-33 ; 6. 33 ; 6.33 ; 6·33,',absent,true
+credit-agreement,432,e574,number 6.33,6.33,',absent,true
+credit-agreement,433,e575,Section 6.34,6 . 34 ; 6 .34 ; 6-34 ; 6. 34 ; 6.34 ; 6·34,',absent,true
+credit-agreement,433,e575,number 6.34,6.34,',absent,true
+credit-agreement,434,e576,Section 6.35,6 . 35 ; 6 .35 ; 6-35 ; 6. 35 ; 6.35 ; 6·35,',absent,true
+credit-agreement,434,e576,number 6.35,6.35,',absent,true
+credit-agreement,435,e577,Section 6.36,6 . 36 ; 6 .36 ; 6-36 ; 6. 36 ; 6.36 ; 6·36,',absent,true
+credit-agreement,435,e577,number 6.36,6.36,',absent,true
+credit-agreement,436,e578,Section 6.37,6 . 37 ; 6 .37 ; 6-37 ; 6. 37 ; 6.37 ; 6·37,',absent,true
+credit-agreement,436,e578,number 6.37,6.37,',absent,true
+credit-agreement,437,e579,Section 6.38,6 . 38 ; 6 .38 ; 6-38 ; 6. 38 ; 6.38 ; 6·38,',absent,true
+credit-agreement,437,e579,number 6.38,6.38,',absent,true
+credit-agreement,438,e580,Section 6.39,6 . 39 ; 6 .39 ; 6-39 ; 6. 39 ; 6.39 ; 6·39,',absent,true
+credit-agreement,438,e580,number 6.39,6.39,',absent,true
+credit-agreement,439,e581,Section 6.40,6 . 40 ; 6 .40 ; 6-40 ; 6. 40 ; 6.40 ; 6·40,',absent,true
+credit-agreement,439,e581,number 6.4,6.4 ; 6.40,',absent,true
+credit-agreement,440,e582,Section 6.41,6 . 41 ; 6 .41 ; 6-41 ; 6. 41 ; 6.41 ; 6·41,',absent,true
+credit-agreement,440,e582,number 6.41,6.41,',absent,true
+credit-agreement,441,e583,Section 6.42,6 . 42 ; 6 .42 ; 6-42 ; 6. 42 ; 6.42 ; 6·42,',absent,true
+credit-agreement,441,e583,number 6.42,6.42,',absent,true
+credit-agreement,442,e584,Section 6.43,6 . 43 ; 6 .43 ; 6-43 ; 6. 43 ; 6.43 ; 6·43,',absent,true
+credit-agreement,442,e584,number 6.43,6.43,',absent,true
+credit-agreement,443,e585,Section 6.44,6 . 44 ; 6 .44 ; 6-44 ; 6. 44 ; 6.44 ; 6·44,',absent,true
+credit-agreement,443,e585,number 6.44,6.44,',absent,true
+credit-agreement,444,e586,Section 6.45,6 . 45 ; 6 .45 ; 6-45 ; 6. 45 ; 6.45 ; 6·45,',absent,true
+credit-agreement,444,e586,number 6.45,6.45,',absent,true
+credit-agreement,445,e587,Section 6.46,6 . 46 ; 6 .46 ; 6-46 ; 6. 46 ; 6.46 ; 6·46,',absent,true
+credit-agreement,445,e587,number 6.46,6.46,',absent,true
+credit-agreement,446,e588,Section 6.47,6 . 47 ; 6 .47 ; 6-47 ; 6. 47 ; 6.47 ; 6·47,',absent,true
+credit-agreement,446,e588,number 6.47,6.47,',absent,true
+credit-agreement,447,e589,Section 6.48,6 . 48 ; 6 .48 ; 6-48 ; 6. 48 ; 6.48 ; 6·48,',absent,true
+credit-agreement,447,e589,number 6.48,6.48,',absent,true
+credit-agreement,448,e590,Section 6.49,6 . 49 ; 6 .49 ; 6-49 ; 6. 49 ; 6.49 ; 6·49,',absent,true
+credit-agreement,448,e590,number 6.49,6.49,',absent,true
+credit-agreement,449,e591,Section 6.50,6 . 50 ; 6 .50 ; 6-50 ; 6. 50 ; 6.50 ; 6·50,',absent,true
+credit-agreement,449,e591,number 6.5,6.5 ; 6.50,',absent,true
+credit-agreement,450,e592,Section 6.51,6 . 51 ; 6 .51 ; 6-51 ; 6. 51 ; 6.51 ; 6·51,',absent,true
+credit-agreement,450,e592,number 6.51,6.51,',absent,true
+credit-agreement,451,e593,Section 6.52,6 . 52 ; 6 .52 ; 6-52 ; 6. 52 ; 6.52 ; 6·52,',absent,true
+credit-agreement,451,e593,number 6.52,6.52,',absent,true
+credit-agreement,452,e594,Section 6.53,6 . 53 ; 6 .53 ; 6-53 ; 6. 53 ; 6.53 ; 6·53,',absent,true
+credit-agreement,452,e594,number 6.53,6.53,',absent,true
+credit-agreement,453,e595,Section 6.54,6 . 54 ; 6 .54 ; 6-54 ; 6. 54 ; 6.54 ; 6·54,',absent,true
+credit-agreement,453,e595,number 6.54,6.54,',absent,true
+credit-agreement,454,e596,Section 6.55,6 . 55 ; 6 .55 ; 6-55 ; 6. 55 ; 6.55 ; 6·55,',absent,true
+credit-agreement,454,e596,number 6.55,6.55,',absent,true
+credit-agreement,455,e597,Section 6.56,6 . 56 ; 6 .56 ; 6-56 ; 6. 56 ; 6.56 ; 6·56,',absent,true
+credit-agreement,455,e597,number 6.56,6.56,',absent,true
+credit-agreement,456,e598,Section 6.57,6 . 57 ; 6 .57 ; 6-57 ; 6. 57 ; 6.57 ; 6·57,',absent,true
+credit-agreement,456,e598,number 6.57,6.57,',absent,true
+credit-agreement,457,e599,Section 6.58,6 . 58 ; 6 .58 ; 6-58 ; 6. 58 ; 6.58 ; 6·58,',absent,true
+credit-agreement,457,e599,number 6.58,6.58,',absent,true
+credit-agreement,458,e600,Section 6.59,6 . 59 ; 6 .59 ; 6-59 ; 6. 59 ; 6.59 ; 6·59,',absent,true
+credit-agreement,458,e600,number 6.59,6.59,',absent,true
+credit-agreement,459,e601,Section 6.60,6 . 60 ; 6 .60 ; 6-60 ; 6. 60 ; 6.60 ; 6·60,',absent,true
+credit-agreement,459,e601,number 6.6,6.6 ; 6.60,',absent,true
+credit-agreement,460,e602,Section 6.61,6 . 61 ; 6 .61 ; 6-61 ; 6. 61 ; 6.61 ; 6·61,',absent,true
+credit-agreement,460,e602,number 6.61,6.61,',absent,true
+credit-agreement,461,e603,Section 6.62,6 . 62 ; 6 .62 ; 6-62 ; 6. 62 ; 6.62 ; 6·62,',absent,true
+credit-agreement,461,e603,number 6.62,6.62,',absent,true
+credit-agreement,1269,e784,number 150000000,"15,00,00,000 ; 150 000 000 ; 150 m ; 150 million ; 150 mm ; 150,000,000 ; 150.000.000 ; 150000 k ; 150000 thousand ; 150000000 ; 150000k ; 150000thousand ; 150m ; 150million ; 150mm ; one hundred and fifty million ; one hundred fifty million",',absent,true
+credit-agreement,1269,e784,number 2028,"2 028 ; 2,028 ; 2.028 ; 2.028 k ; 2.028 thousand ; 2.028k ; 2.028thousand ; 2028 ; two thousand twenty eight ; two thousand twenty-eight",',absent,true
+credit-agreement,1269,e784,number 7.5,0.075 ; 7.5 ; 7.5% ; 7.50 ; 7.50% ; 750 basis points ; 750 bps,',absent,true
+credit-agreement,1271,e786,number 12500,"12 500 ; 12,500 ; 12.5 k ; 12.5 thousand ; 12.500 ; 12.5k ; 12.5thousand ; 12500 ; twelve thousand five hundred",',absent,true
+credit-agreement,1274,e789,number 50000,"50 000 ; 50 k ; 50 thousand ; 50,000 ; 50.000 ; 50000 ; 50k ; 50thousand ; fifty thousand",',absent,true
+credit-agreement,1274,e789,number 750000,"7,50,000 ; 750 000 ; 750 k ; 750 thousand ; 750,000 ; 750.000 ; 750000 ; 750k ; 750thousand ; seven hundred and fifty thousand ; seven hundred fifty thousand",',absent,true
+credit-agreement,1275,e790,number 1200000,"1 200 000 ; 1,200,000 ; 1.2 m ; 1.2 million ; 1.2 mm ; 1.200.000 ; 1.2m ; 1.2million ; 1.2mm ; 12,00,000 ; 1200 k ; 1200 thousand ; 1200000 ; 1200k ; 1200thousand ; one million two hundred and thousand ; one million two hundred thousand",',absent,true
+credit-agreement,1277,e792,number 2027,"2 027 ; 2,027 ; 2.027 ; 2.027 k ; 2.027 thousand ; 2.027k ; 2.027thousand ; 2027 ; two thousand twenty seven ; two thousand twenty-seven",',absent,true
+credit-agreement,1277,e792,number 6.5,0.065 ; 6.5 ; 6.5% ; 6.50 ; 6.50% ; 650 basis points ; 650 bps,',absent,true
+credit-agreement,1278,e793,number 2027,"2 027 ; 2,027 ; 2.027 ; 2.027 k ; 2.027 thousand ; 2.027k ; 2.027thousand ; 2027 ; two thousand twenty seven ; two thousand twenty-seven",',absent,true
+credit-agreement,1278,e793,number 350,0.035 ; 3.5 % ; 3.5 per cent ; 3.5 percent ; 3.5% ; 350 ; three hundred and fifty ; three hundred fifty,',absent,true
+credit-agreement,1279,e794,number 250000,"2,50,000 ; 250 000 ; 250 k ; 250 thousand ; 250,000 ; 250.000 ; 250000 ; 250k ; 250thousand ; two hundred and fifty thousand ; two hundred fifty thousand",',absent,true
+credit-agreement,1280,e795,number 1500000,"1 500 000 ; 1,500,000 ; 1.5 m ; 1.5 million ; 1.5 mm ; 1.500.000 ; 1.5m ; 1.5million ; 1.5mm ; 15,00,000 ; 1500 k ; 1500 thousand ; 1500000 ; 1500k ; 1500thousand ; one million five hundred and thousand ; one million five hundred thousand",',absent,true
+credit-agreement,1281,e796,number 800000,"8,00,000 ; 800 000 ; 800 k ; 800 thousand ; 800,000 ; 800.000 ; 800000 ; 800k ; 800thousand ; eight hundred and thousand ; eight hundred thousand",',absent,true
+credit-agreement,1282,e797,number 4000000,"4 000 000 ; 4 m ; 4 million ; 4 mm ; 4,000,000 ; 4.000.000 ; 40,00,000 ; 4000 k ; 4000 thousand ; 4000000 ; 4000k ; 4000thousand ; 4m ; 4million ; 4mm ; four million",',absent,true
+credit-agreement,1283,e798,number 600000,"6,00,000 ; 600 000 ; 600 k ; 600 thousand ; 600,000 ; 600.000 ; 600000 ; 600k ; 600thousand ; six hundred and thousand ; six hundred thousand",',absent,true
+credit-agreement,1284,e799,number 2035,"2 035 ; 2,035 ; 2.035 ; 2.035 k ; 2.035 thousand ; 2.035k ; 2.035thousand ; 2035 ; two thousand thirty five ; two thousand thirty-five",',absent,true
+credit-agreement,1284,e799,number 2200000,"2 200 000 ; 2,200,000 ; 2.2 m ; 2.2 million ; 2.2 mm ; 2.200.000 ; 2.2m ; 2.2million ; 2.2mm ; 22,00,000 ; 2200 k ; 2200 thousand ; 2200000 ; 2200k ; 2200thousand ; two million two hundred and thousand ; two million two hundred thousand",',absent,true
+credit-agreement,1285,e800,number 300000,"3,00,000 ; 300 000 ; 300 k ; 300 thousand ; 300,000 ; 300.000 ; 300000 ; 300k ; 300thousand ; three hundred and thousand ; three hundred thousand",',absent,true
+credit-agreement,1286,e801,number 5.25,0.0525 ; 5.2% ; 5.25 ; 5.25% ; 525 basis points ; 525 bps,',absent,true
+credit-agreement,1286,e801,number 900000,"9,00,000 ; 900 000 ; 900 k ; 900 thousand ; 900,000 ; 900.000 ; 900000 ; 900k ; 900thousand ; nine hundred and thousand ; nine hundred thousand",',absent,true
+credit-agreement,1287,e802,number 1100000,"1 100 000 ; 1,100,000 ; 1.1 m ; 1.1 million ; 1.1 mm ; 1.100.000 ; 1.1m ; 1.1million ; 1.1mm ; 11,00,000 ; 1100 k ; 1100 thousand ; 1100000 ; 1100k ; 1100thousand ; one million one hundred and thousand ; one million one hundred thousand",',absent,true
+credit-agreement,1287,e802,number 4.75,0.0475 ; 4.75 ; 4.75% ; 4.8% ; 475 basis points ; 475 bps,',absent,true
+credit-agreement,1288,e803,number 450000,"4,50,000 ; 450 000 ; 450 k ; 450 thousand ; 450,000 ; 450.000 ; 450000 ; 450k ; 450thousand ; four hundred and fifty thousand ; four hundred fifty thousand",',absent,true
+credit-agreement,1290,e615,number 2019,"2 019 ; 2,019 ; 2.019 ; 2.019 k ; 2.019 thousand ; 2.019k ; 2.019thousand ; 2019 ; two thousand nineteen",',absent,true
+credit-agreement,1290,e615,number 4521,"004521 ; 4 521 ; 4,521 ; 4.521 ; 4.521 k ; 4.521 thousand ; 4.521k ; 4.521thousand ; 4521 ; four thousand five hundred and twenty-one ; four thousand five hundred twenty one ; four thousand five hundred twenty-one",',absent,true
+credit-agreement,1291,e616,number 2020,"2 020 ; 2,020 ; 2.02 k ; 2.02 thousand ; 2.020 ; 2.02k ; 2.02thousand ; 2020 ; two thousand twenty",',absent,true
+credit-agreement,1291,e616,number 88921,"88 921 ; 88,921 ; 88.921 ; 88.921 k ; 88.921 thousand ; 88.921k ; 88.921thousand ; 88921 ; eighty eight thousand nine hundred twenty one ; eighty-eight thousand nine hundred and twenty-one ; eighty-eight thousand nine hundred twenty-one",',absent,true
+credit-agreement,1293,e618,number 2021,"2 021 ; 2,021 ; 2.021 ; 2.021 k ; 2.021 thousand ; 2.021k ; 2.021thousand ; 2021 ; two thousand twenty one ; two thousand twenty-one",',absent,true
+credit-agreement,1294,e619,number 2017,"2 017 ; 2,017 ; 2.017 ; 2.017 k ; 2.017 thousand ; 2.017k ; 2.017thousand ; 2017 ; two thousand seventeen",',absent,true
+credit-agreement,1295,e620,number 11034,"11 034 ; 11,034 ; 11.034 ; 11.034 k ; 11.034 thousand ; 11.034k ; 11.034thousand ; 11034 ; eleven thousand thirty four ; eleven thousand thirty-four",',absent,true
+credit-agreement,1296,e621,number 45200,"45 200 ; 45,200 ; 45.2 k ; 45.2 thousand ; 45.200 ; 45.2k ; 45.2thousand ; 45200 ; forty five thousand two hundred ; forty-five thousand two hundred",',absent,true
+credit-agreement,1297,e622,number 2021,"2 021 ; 2,021 ; 2.021 ; 2.021 k ; 2.021 thousand ; 2.021k ; 2.021thousand ; 2021 ; two thousand twenty one ; two thousand twenty-one",',absent,true
+credit-agreement,1298,e623,number 125000,"1,25,000 ; 125 000 ; 125 k ; 125 thousand ; 125,000 ; 125.000 ; 125000 ; 125k ; 125thousand ; one hundred and twenty-five thousand ; one hundred twenty five thousand ; one hundred twenty-five thousand",',absent,true
+credit-agreement,1299,e624,number 2019,"2 019 ; 2,019 ; 2.019 ; 2.019 k ; 2.019 thousand ; 2.019k ; 2.019thousand ; 2019 ; two thousand nineteen",',absent,true
+credit-agreement,2114,e28,number 99,0.99 ; 99 ; 99.0% ; 99.00 ; 99.00% ; 9900 basis points ; 9900 bps ; ninety nine ; ninety-nine,',absent,false
+sanctions,269,e233,document Clearview KYC Report,Clearview KYC Report,',no_such_file,false
+sanctions,270,e234,document LC Application / Commercial Invoice,LC Application / Commercial Invoice,',no_such_file,false
+sanctions,273,e237,document Vessel Screening Report,Vessel Screening Report,',no_such_file,false
