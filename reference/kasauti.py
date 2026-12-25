@@ -20,8 +20,8 @@ STOP = set("the a an of to in and or for on at by with is are was were be been a
            "may not no any all such each other than under per into their there has have had if then so also only upon "
            "within without between both more less".split())
 _MAG = {'thousand': 1e3, 'k': 1e3, 'million': 1e6, 'mm': 1e6, 'm': 1e6, 'billion': 1e9, 'bn': 1e9, 'b': 1e9,
-        'lakh': 1e5, 'lakhs': 1e5, 'crore': 1e7, 'crores': 1e7}
-NUM = re.compile(r'\$?\s?(\d[\d,]*(?:\.\d+)?)\s?(%|per\s?cent|percent|bps|basis points|thousand|million|billion|lakhs?|crores?|bn\b|[kKmMbB]{1,2}\b)?', re.I)
+        'mn': 1e6, 'trillion': 1e12, 'tn': 1e12, 'lakh': 1e5, 'lakhs': 1e5, 'lac': 1e5, 'lacs': 1e5, 'crore': 1e7, 'crores': 1e7, 'cr': 1e7}
+NUM = re.compile(r'\$?\s?(\d[\d,]*(?:\.\d+)?|(?<![\w.])\.\d+)\s?(%|per\s?cent|percent|bps|basis points|thousand|million|billion|trillion|lakhs?|lacs?\b|crores?|cr\b|[bmt]n\b|[kKmMbB]{1,2}\b)?', re.I)
 WORD = re.compile(r"[A-Za-z][A-Za-z'\-]+")
 SECREF = re.compile(r'\b(Section|Article|Clause|Schedule|Exhibit|Annex(?:ure)?|Rule|Paragraph)\s+(\d+(?:\.\d+)*[A-Z]?)', re.I)
 
@@ -140,8 +140,13 @@ def resolve_document(ix: 'Index', cited: str | None) -> str | None:
     if not c: return None
     same = [d for d in ix.docs if _stem(d) == c]
     if len(same) == 1: return same[0]
-    cont = [d for d in ix.docs if _stem(d) and (_stem(d) in c or c in _stem(d))]
+    cont = [d for d in ix.docs if _stem(d) and _contains(c, _stem(d))]
     return cont[0] if len(cont) == 1 else None
+
+def _contains(cited: str, known: str) -> bool:
+    """Whole words only. 'meeting notes' names 'notes'; 'side letter no 7' does not name 'letter', because the number says which letter it is."""
+    if f' {cited} ' in f' {known} ': return True
+    return f' {known} ' in f' {cited} ' and (' ' in known or not re.search(r'[0-9]', cited.replace(known, '', 1)))
 
 CAPWORD = re.compile(r'\b[A-Z][a-z]{3,}\b')
 
@@ -240,6 +245,18 @@ def assay(board: dict, docs: dict[str, list[str]]) -> dict:
                     if c not in r['tainted_by']: r['tainted_by'].append(c)
         r['tainted_by'].sort()
         if r['tainted_by']: r['verdict'] = 'tainted'
+    # a conclusion that rests on a tainted conclusion inherits the same unsupported observations
+    changed = True
+    while changed:
+        changed = False
+        for i, e in enumerate(ents):
+            if e.get('type') == 'observation' or res[i]['verdict'] == 'tainted': continue
+            by = set()
+            for sid in (e.get('supports') or e.get('supports_entries') or []):
+                cands = id_to_idx.get(sid, [])
+                if cands and all(c in ungrounded_idx or res[c]['verdict'] == 'tainted' for c in cands):
+                    for c in cands: by |= {c} if c in ungrounded_idx else set(res[c]['tainted_by'])
+            if by: res[i]['tainted_by'] = sorted(by); res[i]['verdict'] = 'tainted'; changed = True
     ids = collections.Counter(e['id'] for e in ents)
     obs = [i for i, e in enumerate(ents) if e.get('type') == 'observation']
     vc = collections.Counter(res[i]['verdict'] for i in obs)

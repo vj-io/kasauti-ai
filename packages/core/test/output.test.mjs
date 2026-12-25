@@ -30,7 +30,7 @@ test("flagged entries come most serious first, with reasons and the nearest pass
   assert.deepEqual([mis.section, mis.document, low.worker, low.iteration], ["3.1", "a.txt", "w2", 4]);
   assert.deepEqual(low.reasons, [VERDICTS.unanchored.meaning]);
   assert.deepEqual(low.nearest, []);
-  assert.deepEqual(c.trace, [{ index: 3, id: "trace", content: "alpha bravo so 7777", from: [{ index: 2, id: "bad", content: "alpha bravo charlie 7777" }] }]);
+  assert.deepEqual(c.trace, [{ index: 3, id: "trace", content: "alpha bravo so 7777", from: [{ index: 2, id: "bad", content: "alpha bravo charlie 7777" }], more: 0 }]);
   assert.deepEqual([c.kasauti_version, c.assayed_at, c.task, c.limits], [VERSION, null, "t", LIMITS]);
 });
 

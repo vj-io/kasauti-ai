@@ -11,6 +11,7 @@ export function parsePolicy(json: unknown): GatePolicy {
   const rules: Record<keyof GatePolicy, (v: unknown) => boolean> = {
     maxUngrounded: (v) => Number.isInteger(v) && (v as number) >= 0,
     maxTainted: (v) => Number.isInteger(v) && (v as number) >= 0,
+    maxUnconfirmed: (v) => Number.isInteger(v) && (v as number) >= 0,
     minGroundedPct: (v) => typeof v === "number" && v >= 0 && v <= 100,
     failOnIdCollision: (v) => typeof v === "boolean",
   };
@@ -22,7 +23,7 @@ export function parsePolicy(json: unknown): GatePolicy {
 }
 
 export function gate(result: AssayResult, policy: GatePolicy = {}): GateResult {
-  const { maxUngrounded = 0, maxTainted = 0, minGroundedPct, failOnIdCollision = false } = policy;
+  const { maxUngrounded = 0, maxTainted = 0, maxUnconfirmed, minGroundedPct, failOnIdCollision = false } = policy;
   const live = (verdict: Verdict) => result.entries.filter((r) => r.verdict === verdict && !r.inactive).length;
   const ungrounded = live("ungrounded"), tainted = live("tainted");
   const s = result.summary, uncited = s.observation_verdicts["no_document"] ?? 0, violations: Violation[] = [], notes: string[] = [];
@@ -31,6 +32,11 @@ export function gate(result: AssayResult, policy: GatePolicy = {}): GateResult {
   if (s.observations === uncited) fail("nothing_to_check", 0, null, "No observation names a source document, so nothing was checked. Record findings with the document they come from, then run the gate again.");
   if (ungrounded > maxUngrounded) fail("maxUngrounded", ungrounded, maxUngrounded, `${ungrounded} unsupported observations (limit ${maxUngrounded}).`);
   if (tainted > maxTainted) fail("maxTainted", tainted, maxTainted, `${tainted} derived entries rest on unsupported observations (limit ${maxTainted}).`);
+  const unconfirmed = result.entries.filter((r) => r.unconfirmed && r.verdict !== "tainted" && !r.inactive).length;
+  if (maxUnconfirmed !== undefined && unconfirmed > maxUnconfirmed) fail("maxUnconfirmed", unconfirmed, maxUnconfirmed, `${unconfirmed} derived entries state a number or section found in no source (limit ${maxUnconfirmed}).`);
+  else if (unconfirmed) notes.push(`${unconfirmed} derived ${unconfirmed === 1 ? "entry states" : "entries state"} a number or section found in no source and not computed from the entry's other numbers. The safe context leaves ${unconfirmed === 1 ? "it" : "them"} out. Set maxUnconfirmed to fail on ${unconfirmed === 1 ? "it" : "them"}.`);
+  const retired = result.entries.filter((r) => r.inactive && (r.verdict === "ungrounded" || r.verdict === "tainted")).length;
+  if (retired) notes.push(`${retired} unsupported or tainted ${retired === 1 ? "entry is" : "entries are"} not counted, because the board marks ${retired === 1 ? "it" : "them"} as superseded or retracted.`);
   if (minGroundedPct !== undefined && s.observations_grounded_pct < minGroundedPct) fail("minGroundedPct", s.observations_grounded_pct, minGroundedPct, `${s.observations_grounded_pct}% of observations are supported (minimum ${minGroundedPct}%).`);
   if (failOnIdCollision && s.entries_sharing_an_id > 0) fail("failOnIdCollision", s.entries_sharing_an_id, 0, `${s.entries_sharing_an_id} entries share an ID with another entry.`);
   if (uncited) notes.push(`${uncited} observations name no document, so they could not be checked.`);
@@ -42,7 +48,7 @@ export function gate(result: AssayResult, policy: GatePolicy = {}): GateResult {
 export interface Passage { document: string; segment: number; text: string }
 export interface SafeEntry { id: string; uid: string; index: number; type: string; verdict: Verdict; content: string; passages: Passage[] }
 /** Why an entry is held back: its verdict, or a reason that applies to supported entries. */
-export type Withheld = Verdict | "inactive" | "heading_only";
+export type Withheld = Verdict | "inactive" | "heading_only" | "unconfirmed";
 export interface SafeContext {
   entries: SafeEntry[];
   /** Entries that qualified, before max_entries was applied. */
@@ -64,17 +70,17 @@ export function safeContext(board: Board, result: AssayResult, sources: Sources,
   const wanted = toks(query);
   const counts: Record<string, number> = {}, examples: SafeContext["withheld"]["examples"] = [];
   const kept: { index: number; score: number }[] = [];
-  const severity = ["ungrounded", "tainted", "misattributed?"];
+  const severity = ["ungrounded", "tainted", "unconfirmed", "misattributed?"];
   const held: { index: number; why: Withheld }[] = [];
   for (const r of result.entries) {
     const entry = board.entries[r.index]!;
     const usable = r.verdict === "grounded" || (includeWeak && r.verdict === "weak");
-    if (usable && !r.inactive && !r.heading_only) {
+    if (usable && !r.inactive && !r.heading_only && !r.unconfirmed) {
       let score = 0;
       if (wanted.size) for (const t of toks(entry.content)) if (wanted.has(t)) score++;
       kept.push({ index: r.index, score });
     } else {
-      const why = !usable ? r.verdict : r.inactive ? "inactive" : "heading_only";
+      const why = !usable ? r.verdict : r.inactive ? "inactive" : r.unconfirmed ? "unconfirmed" : "heading_only";
       counts[why] = (counts[why] ?? 0) + 1;
       held.push({ index: r.index, why });
     }

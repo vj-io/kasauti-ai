@@ -56,7 +56,7 @@ test("damaged input is refused with a message that says what to do", () => {
 
 test("wrong field types become empty values", () => {
   const [e] = fromSwarmSnapshot({ entries: [{ id: {}, content: null, source: "a.txt", created_by: null, confidence: "0.9", supports: "e1", iteration: "x" }] }).entries;
-  assert.deepEqual(e, { id: "", type: "", content: "", source: null, worker: "", iteration: 0, confidence: null, status: "active", supports: [] });
+  assert.deepEqual(e, { id: "", type: "observation", content: "", source: null, worker: "", iteration: 0, confidence: null, status: "active", supports: [] });
   assert.deepEqual(fromSwarmSnapshot({ entries: [{ source: {} }] }).entries[0].source, { document: null, section: null, evidence: "" });
 });
 

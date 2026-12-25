@@ -51,6 +51,7 @@ Same inputs as `assay`, plus:
 |---|---|
 | `--max-ungrounded <n>` | 0 |
 | `--max-tainted <n>` | 0 |
+| `--max-unconfirmed <n>` | no limit, reported as a note |
 | `--min-grounded-pct <p>` | none |
 | `--fail-on-id-collision` | off |
 | `--policy <file>` | — (JSON matching `gate-policy.schema.json`) |

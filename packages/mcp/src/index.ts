@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
-  assay, checkAnswer, explainFlags, gate, HEADING_ONLY_NOTE, LIMITS, safeContext, toSidecar, VERDICTS, VERSION,
+  assay, checkAnswer, explainFlags, gate, HEADING_ONLY_NOTE, LIMITS, meaningOf, safeContext, toSidecar, VERDICTS, VERSION,
   type EntryResult, type Passage, type Verdict,
 } from "@kasauti/core";
 import { z } from "zod";
@@ -46,7 +46,7 @@ const SEVERITY: Verdict[] = ["ungrounded", "tainted", "misattributed?", "unancho
 /** Everything not supported, worst first. A derived entry that names no document is normal, not a finding. */
 const flaggedOf = (c: Checked, verdict?: Verdict) =>
   c.result.entries
-    .filter((r) => r.verdict !== "grounded" && (r.verdict !== "no_document" || c.board.entries[r.index]!.type === "observation"))
+    .filter((r) => r.unconfirmed || (r.verdict !== "grounded" && (r.verdict !== "no_document" || c.board.entries[r.index]!.type === "observation")))
     .filter((r) => !verdict || r.verdict === verdict)
     .sort((a, b) => SEVERITY.indexOf(a.verdict) - SEVERITY.indexOf(b.verdict) || a.index - b.index);
 
@@ -103,9 +103,9 @@ server.registerTool("ks_assay", {
     writeAtomic(join(c.dir, "kasauti.json"), JSON.stringify({ ...sidecar, ...(src.dir !== null && { sources_dir: src.dir }) }));
   }
   const all = flaggedOf(c), flagged = fill(all, 50, (r) => brief(c, r));
-  const s = c.result.summary, headings = c.result.entries.filter((r) => r.heading_only).length;
+  const s = c.result.summary, headings = c.result.entries.filter((r) => r.heading_only).length, unconfirmed = c.result.entries.filter((r) => r.unconfirmed && r.verdict !== "tainted").length;
   return {
-    summary: s, ...(headings && { filed_under_bare_headings: headings }), ...sourcesUsed(src), flagged, flagged_total: all.length, flagged_truncated: flagged.length < all.length,
+    summary: s, ...(headings && { filed_under_bare_headings: headings }), ...(unconfirmed && { derived_with_unconfirmed_facts: unconfirmed }), ...sourcesUsed(src), flagged, flagged_total: all.length, flagged_truncated: flagged.length < all.length,
     next_steps: [
       "Call ks_safe_context before synthesis.",
       ...(s.observations_ungrounded ? [`Review ${s.observations_ungrounded} unsupported observations.`] : []),
@@ -143,7 +143,7 @@ server.registerTool("ks_explain", {
     const e = c.board.entries[r.index]!;
     return {
       id: clip(r.id, 100), uid: r.uid, position: r.index, type: e.type, status: e.status,
-      verdict: r.verdict, meaning: VERDICTS[r.verdict].meaning, content: clip(e.content, 2000),
+      verdict: r.verdict, meaning: meaningOf(r), content: clip(e.content, 2000),
       cited_document: e.source?.document ? clip(e.source.document, 200) : null,
       reasons: [...(r.heading_only ? [HEADING_ONLY_NOTE] : []), ...explainFlags(r.flags).slice(0, 8)].map((x) => clip(x, 300)),
       anchors: r.anchors.flatMap(([document, segment]) => {
@@ -192,6 +192,7 @@ server.registerTool("ks_gate", {
   inputSchema: {
     blackboard_id, sources_dir,
     maxUngrounded: z.number().int().min(0).optional(), maxTainted: z.number().int().min(0).optional(),
+    maxUnconfirmed: z.number().int().min(0).optional().describe("Derived entries that state a number or section found in no source. Not limited by default: ks_gate reports them as a note."),
     minGroundedPct: z.number().min(0).max(100).optional(), failOnIdCollision: z.boolean().optional(),
   },
   annotations: readOnly,

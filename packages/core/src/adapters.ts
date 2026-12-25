@@ -13,6 +13,8 @@ export interface LoadedBoard {
 }
 
 type Json = Record<string, unknown>;
+/** Types whose content is worked out from other entries. Anything else, also a misspelt type, gets the strict checks of an observation. */
+const DERIVED = new Set<string>(["analysis", "calculation", "strategy", "gap"]);
 const isObject = (v: unknown): v is Json => typeof v === "object" && v !== null && !Array.isArray(v);
 const str = (v: unknown): string => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.map(str).filter(Boolean) : []);
@@ -34,9 +36,9 @@ function toEntry(e: Json, name: (cited: string) => string): Entry {
   const cited = source ? str(source["document"]) : "";
   return {
     id: str(e["id"]),
-    type: str(e["type"]) as EntryType,
+    type: DERIVED.has(str(e["type"])) ? (e["type"] as EntryType) : "observation",
     content: str(e["content"]),
-    source: source && { document: cited ? name(cited) : null, section: str(source["section"]) || null, evidence: str(source["evidence"]) },
+    source: source && { document: cited ? name(cited).normalize("NFC") : null, section: str(source["section"]) || null, evidence: str(source["evidence"]) },
     worker: isObject(by) ? str(by["worker_id"]) : str(by),
     iteration: Number(str(isObject(by) ? by["iteration"] : e["iteration"])) || 0,
     confidence: typeof e["confidence"] === "number" ? e["confidence"] : null,
@@ -58,7 +60,7 @@ function documentNames(json: Json): { id: string; name: string; text: string }[]
   for (const d of docs) used.set(str(d["name"]), (used.get(str(d["name"])) ?? 0) + 1);
   const taken = new Set<string>();
   return docs.map((d) => {
-    const id = str(d["id"]), own = str(d["name"]) || id, base = (used.get(str(d["name"])) ?? 0) > 1 ? `${own} (${id})` : own;
+    const id = str(d["id"]), own = str(d["name"]).normalize("NFC") || id, base = (used.get(str(d["name"])) ?? 0) > 1 ? `${own} (${id})` : own;
     let name = base;
     for (let n = 2; taken.has(name); n++) name = `${base} #${n}`;
     taken.add(name);

@@ -213,6 +213,30 @@ test("check: exit codes, plain words, stdin, byte order mark", () => {
   expect(2, ["check", "-"], { input: note });
 });
 
+test("check: what could not be confirmed is said, and --strict fails on it", () => {
+  const open = "The parties also agreed on several further unspecified commitments.";
+  const loose = expect(0, ["check", "-", "--sources", src], { input: `${note}\n${open}` }).stdout;
+  assert.match(loose, /1 sentence could not be confirmed from the documents\. Check it yourself\. Use --strict/);
+  expect(1, ["check", "-", "--sources", src, "--strict"], { input: `${note}\n${open}` });
+  assert.doesNotMatch(expect(0, ["check", "-", "--sources", src, "--strict"], { input: note }).stdout, /could not be confirmed/);
+});
+
+test("an answer that is not text is refused, not read as noise", () => {
+  const pdf = file("answer.pdf", "%PDF-1.4\nBT (The fee is 5) Tj ET"), image = file("answer.png", "\x89PNG\0\0 5,000");
+  for (const path of [pdf, image]) {
+    assert.match(expect(2, ["check", path, "--sources", src]).stderr, /is not a text file\. Save the answer as \.md or \.txt/);
+    expect(2, ["cite-check", path, "--root", src]);
+  }
+});
+
+test("each command is a file that exists before the build, so npm links it on the first install", () => {
+  for (const name of ["cli", "mcp"]) {
+    for (const path of Object.values(read(join(root, "packages", name, "package.json")).bin)) {
+      assert.ok(existsSync(join(root, "packages", name, path)) && !path.includes("dist"), path);
+    }
+  }
+});
+
 test("lineage says which snapshot each flagged entry first appears in", () => {
   const dir = join(work, "swarm");
   const snap = (name, list) => file(`swarm/${name}`, { task_instruction: "t", entries: list });

@@ -12,9 +12,10 @@
     "url": "git+https://github.com/vj-io/kasauti-ai.git"
   },
   "bin": {
-    "kasauti": "./dist/index.js"
+    "kasauti": "./bin/kasauti.js"
   },
   "files": [
+    "bin",
     "dist"
   ],
   "devDependencies": {

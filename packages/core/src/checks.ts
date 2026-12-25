@@ -22,9 +22,13 @@ export function resolveDocument(corpus: Corpus, cited: string): string | null {
   const names = [...corpus.docs.keys()];
   const same = names.filter((d) => stem(d) === c);
   if (same.length === 1) return same[0]!;
-  const contained = names.filter((d) => stem(d) && (c.includes(stem(d)) || stem(d).includes(c)));
+  const contained = names.filter((d) => stem(d) && contains(c, stem(d)));
   return contained.length === 1 ? contained[0]! : null;
 }
+
+/** Whole words only. "meeting notes" names "notes"; "side letter no 7" does not name "letter", because the number says which letter it is. */
+const contains = (cited: string, known: string): boolean =>
+  ` ${known} `.includes(` ${cited} `) || (` ${cited} `.includes(` ${known} `) && (known.includes(" ") || !/\d/.test(cited.replace(known, ""))));
 
 /** Capitalised words, not sentence-initial, that occur in no source in any letter case. Sorted. */
 export function unseenTerms(corpus: Corpus, content: string): string[] {

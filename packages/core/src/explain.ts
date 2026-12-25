@@ -1,5 +1,5 @@
 // Plain-word meaning of every verdict and flag, and the limits text that travels with every report.
-import type { Verdict } from "./types.js";
+import type { EntryResult, Verdict } from "./types.js";
 
 export const VERDICTS: Record<Verdict, { label: string; mark: string; meaning: string }> = {
   grounded: { label: "Supported", mark: "✓", meaning: "The cited document contains most of what this entry says, and every checkable fact in it." },
@@ -7,9 +7,15 @@ export const VERDICTS: Record<Verdict, { label: string; mark: string; meaning: s
   unanchored: { label: "Unanchored", mark: "?", meaning: "Too little of this entry occurs in the cited document to call it supported." },
   "misattributed?": { label: "Possibly misattributed", mark: "⇄", meaning: "A number in this entry is missing from the cited document but occurs in another source." },
   ungrounded: { label: "Unsupported", mark: "✕", meaning: "It cites a document, number or section reference that occurs in no source file." },
-  tainted: { label: "Tainted", mark: "☍", meaning: "This conclusion repeats, or rests only on, an unsupported observation." },
+  tainted: { label: "Tainted", mark: "☍", meaning: "This conclusion repeats, or rests on, an unsupported observation." },
   no_document: { label: "No document", mark: "–", meaning: "It names no document that can be checked." },
 };
+
+/** What the verdict means for this entry. A supported conclusion with an unconfirmed fact must not read as fully checked. */
+export const meaningOf = (r: Pick<EntryResult, "verdict" | "unconfirmed">): string =>
+  r.unconfirmed && r.verdict !== "tainted"
+    ? "It states a number or section that is in no source and cannot be computed from its own other numbers. It may be worked out over several entries, so check it. The safe context leaves it out."
+    : VERDICTS[r.verdict].meaning;
 
 const FLAGS: Record<string, (value: string) => string> = {
   unknown_document: (v) => `It cites "${v}", which is not among the source files.`,

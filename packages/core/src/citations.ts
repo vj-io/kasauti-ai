@@ -13,9 +13,23 @@ const QUOTED = /`([^`\n]{2,200})`/g;
 const NEAR = 10;
 const squash = (s: string) => s.replace(/\s+/g, " ").trim();
 
+/** Each sentence of a line with the code its citations are compared with: its own, or that of the sentences before it that cite nothing. */
+function claims(row: string): { text: string; quotes: string[] }[] {
+  let waiting: string[] = [];
+  // A full stop inside inline code does not end a sentence, so code is blanked before looking for the ends.
+  const blank = row.replace(QUOTED, (m) => `\`${"_".repeat(m.length - 2)}\``);
+  const starts = [0, ...[...blank.matchAll(/[.!?]\s+(?=[A-Z`"'(\[])/g)].map((m) => m.index + m[0].length)];
+  return starts.map((from, i) => row.slice(from, starts[i + 1])).map((text) => {
+    const own = [...text.matchAll(QUOTED)].map((m) => squash(m[1]!)).filter((q) => q && !new RegExp(CITATION.source).test(q));
+    const cites = new RegExp(CITATION.source).test(text), quotes = own.length ? own : waiting;
+    waiting = cites ? [] : [...waiting, ...own];
+    return { text, quotes };
+  });
+}
+
 /**
  * Compare each citation with the file it names. `read` returns the file text, or null when there is none.
- * The expected content is the inline code on the same line of the answer. Without any, the citation
+ * The expected content is the inline code in the same sentence of the answer. Without any, the citation
  * can only be shown to point at an existing line, which is reported as "unverified".
  */
 export function checkCitations(answer: string, read: (path: string) => string | null): Citation[] {
@@ -24,9 +38,8 @@ export function checkCitations(answer: string, read: (path: string) => string | 
     if (!files.has(path)) files.set(path, read(path)?.split(/\r\n|\r|\n/).map(squash) ?? null);
     return files.get(path)!;
   };
-  return answer.split(/\r\n|\r|\n/).flatMap((row) => {
-    const quotes = [...row.matchAll(QUOTED)].map((m) => squash(m[1]!)).filter((q) => q && !new RegExp(CITATION.source).test(q));
-    const found = new Map<string, Set<number>>(); // per file, the lines that hold any of this row's quotes
+  return answer.split(/\r\n|\r|\n/).flatMap(claims).flatMap(({ text: row, quotes }) => {
+    const found = new Map<string, Set<number>>(); // per file, the lines that hold any of these quotes
     return [...row.matchAll(CITATION)].map((m): Citation => {
       const path = m[1]!.replaceAll("\\", "/"), line = Number(m[2]), endLine = m[3] ? Number(m[3]) : line;
       const done = (status: CitationStatus, foundAt: number | null, message: string): Citation => ({ path, line, endLine, status, foundAt, message });

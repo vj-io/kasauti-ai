@@ -122,6 +122,7 @@ Two optional marks sit beside the verdict and do not change it. The summary coun
 | Field | Meaning |
 |---|---|
 | `heading_only: true` | The observation is filed under a contents-page line of its document, so its text may never have been read (ADR-11). Kept out of the safe context. |
+| `unconfirmed: true` | The entry is not an observation, and it states a number or section that is in no source and cannot be computed from its other numbers. The verdict stays, because it may be worked out over several entries. Kept out of the safe context. The gate reports it as a note, or fails on it with `maxUnconfirmed`. |
 | `inactive: true` | The entry was superseded or retracted. The gate ignores it (ADR-12). |
 
 Flag strings:

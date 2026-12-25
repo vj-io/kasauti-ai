@@ -3,13 +3,13 @@ import {
   Fail,
   HEADING_ONLY_NOTE,
   LIMITS,
-  VERDICTS,
   VERSION,
   assay,
   check,
   checkAnswer,
   explainFlags,
   gate,
+  meaningOf,
   projectDir,
   readBoard,
   readSidecar,
@@ -18,7 +18,7 @@ import {
   sha256,
   toSidecar,
   writeAtomic
-} from "./chunks/chunk-NWN3NCLO.mjs";
+} from "./chunks/chunk-TX5VTIXO.mjs";
 import {
   __commonJS,
   __export,
@@ -36718,7 +36718,7 @@ function fill(items, max, shape, budget = BUDGET) {
   return out;
 }
 var SEVERITY = ["ungrounded", "tainted", "misattributed?", "unanchored", "weak", "no_document"];
-var flaggedOf = (c, verdict) => c.result.entries.filter((r) => r.verdict !== "grounded" && (r.verdict !== "no_document" || c.board.entries[r.index].type === "observation")).filter((r) => !verdict || r.verdict === verdict).sort((a, b) => SEVERITY.indexOf(a.verdict) - SEVERITY.indexOf(b.verdict) || a.index - b.index);
+var flaggedOf = (c, verdict) => c.result.entries.filter((r) => r.unconfirmed || r.verdict !== "grounded" && (r.verdict !== "no_document" || c.board.entries[r.index].type === "observation")).filter((r) => !verdict || r.verdict === verdict).sort((a, b) => SEVERITY.indexOf(a.verdict) - SEVERITY.indexOf(b.verdict) || a.index - b.index);
 function brief(c, r) {
   const near = r.anchors[0], text = near && c.src.sources[near[0]]?.[near[1]];
   return {
@@ -36774,10 +36774,11 @@ server.registerTool("ks_assay", {
     writeAtomic(join(c.dir, "kasauti.json"), JSON.stringify({ ...sidecar, ...src.dir !== null && { sources_dir: src.dir } }));
   }
   const all = flaggedOf(c), flagged = fill(all, 50, (r) => brief(c, r));
-  const s = c.result.summary, headings = c.result.entries.filter((r) => r.heading_only).length;
+  const s = c.result.summary, headings = c.result.entries.filter((r) => r.heading_only).length, unconfirmed = c.result.entries.filter((r) => r.unconfirmed && r.verdict !== "tainted").length;
   return {
     summary: s,
     ...headings && { filed_under_bare_headings: headings },
+    ...unconfirmed && { derived_with_unconfirmed_facts: unconfirmed },
     ...sourcesUsed(src),
     flagged,
     flagged_total: all.length,
@@ -36825,7 +36826,7 @@ server.registerTool("ks_explain", {
       type: e.type,
       status: e.status,
       verdict: r.verdict,
-      meaning: VERDICTS[r.verdict].meaning,
+      meaning: meaningOf(r),
       content: clip(e.content, 2e3),
       cited_document: e.source?.document ? clip(e.source.document, 200) : null,
       reasons: [...r.heading_only ? [HEADING_ONLY_NOTE] : [], ...explainFlags(r.flags).slice(0, 8)].map((x) => clip(x, 300)),
@@ -36881,6 +36882,7 @@ server.registerTool("ks_gate", {
     sources_dir,
     maxUngrounded: external_exports.number().int().min(0).optional(),
     maxTainted: external_exports.number().int().min(0).optional(),
+    maxUnconfirmed: external_exports.number().int().min(0).optional().describe("Derived entries that state a number or section found in no source. Not limited by default: ks_gate reports them as a note."),
     minGroundedPct: external_exports.number().min(0).max(100).optional(),
     failOnIdCollision: external_exports.boolean().optional()
   },

@@ -12,6 +12,8 @@ An MCP server that checks an agent's blackboard against its source documents. It
 }
 ```
 
+To run it from a clone, use `"command": "node", "args": ["/path/to/kasauti-ai/packages/mcp/bin/kasauti-mcp.js"]`.
+
 | Tool | What it does |
 |---|---|
 | `ks_assay` | Checks every entry and writes the result beside the board, in `kasauti.json` |

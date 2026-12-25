@@ -36,6 +36,7 @@
           "coverage": { "type": "number" },
           "flags": { "type": "array", "items": { "type": "string" } },
           "heading_only": { "const": true },
+          "unconfirmed": { "const": true },
           "anchors": {
             "type": "array",
             "items": { "type": "object", "required": ["doc", "i", "sha256_16"], "properties": { "doc": { "type": "string" }, "i": { "type": "integer" }, "sha256_16": { "type": "string" } } }

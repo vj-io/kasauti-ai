@@ -7,7 +7,7 @@ runs offline and gives the same answer every time.
 
 *Kasauti (कसौटी) is a touchstone: the black stone a goldsmith rubs a metal on to see whether it is gold.*
 
-Agents now read a set of documents once, save what they learned to a shared memory, and answer the next question from it.
+Agents now read a set of documents once, save what they learned to a shared memory (Irys calls it a blackboard, or board), and answer the next question from it.
 Later steps check the answer against that memory. Nothing checks the memory against the documents.
 
 ## What it found
@@ -50,6 +50,8 @@ Needs Node 18 or newer.
 git clone https://github.com/vj-io/kasauti-ai && cd kasauti-ai
 npm install && npm run build
 ```
+
+The two warnings that `npm install` prints are about a package used by the Irys server, which only the tests run.
 
 **Check an AI answer.** `examples/home-loan/` holds a bank's sanction letter and a chatbot's summary of it, both written for this example.
 
@@ -108,7 +110,7 @@ It reads `.docx`, `.xlsx`, `.pdf` with a text layer, `.eml`, `.txt` and `.md`. I
 ## How it decides
 
 1. **Anchor.** Find the passage of the cited document that shares the most distinctive words and numbers with the entry.
-2. **Check the hard facts.** Does the cited document exist? Is each number and section reference in a source, in any written form
+2. **Check the hard facts.** Does the cited document exist? Is each number and section reference in a source, in any common written form
    (`₹48.5 lakh` and `Rs 48,50,000`, `175 bps` and `1.75%`)? Could a number be arithmetic on others that are?
 3. **Trace.** Mark the conclusions that repeat an unsupported value or rest only on unsupported entries.
 4. **Withhold.** Give the agent the supported entries, and a list of what was left out and why.
@@ -117,7 +119,7 @@ It reads `.docx`, `.xlsx`, `.pdf` with a text layer, `.eml`, `.txt` and `.md`. I
 |---|---|
 | Supported | A passage of the cited document contains the facts and most of the words |
 | Unsupported | It cites a document that does not exist, or a number or section that is in no source |
-| Needs review | Too little overlap, a name found in no source, or a fact found only in another document |
+| Weak, Unanchored, Possibly misattributed | Could not be confirmed. Too little overlap, a name found in no source, or a fact found only in another document. Read it yourself |
 | Tainted | A conclusion that rests on an unsupported observation |
 
 Anchoring uses integer arithmetic, so the output is byte-identical across runs and machines. The largest board, 2,400 entries, takes about
@@ -150,7 +152,10 @@ The questions and rules for both are in [`bench/`](bench/README.md), written bef
 
 ## What it does not do
 
-- It does not catch an invented statement that has no document, number or section to check. Those can pass as "needs review".
+- It does not catch an invented statement that has no document, number or section to check. Those are reported as "Weak" or "Unanchored", not as unsupported.
+  `check --strict` fails on them too.
+- A number that the documents use for something else can pass. If a brochure has 500 copies, "a fee of Rs 500" may be called supported.
+- In a memory, a number of one digit is not checked. In an answer, `check` tests it when it has a unit, such as "2%" or "Rs 6".
 - "Supported" is not "correct". A passage holds the facts and most of the words. A guess that sounds like a standard clause can pass.
 - A conclusion that depends on an unsupported fact without repeating it is not traced.
 - Text in images, scans, footnotes, headers and text boxes is not read.

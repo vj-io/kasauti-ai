@@ -6,6 +6,7 @@
   "properties": {
     "maxUngrounded": { "type": "integer", "minimum": 0, "default": 0 },
     "maxTainted": { "type": "integer", "minimum": 0, "default": 0 },
+    "maxUnconfirmed": { "type": "integer", "minimum": 0 },
     "minGroundedPct": { "type": "number", "minimum": 0, "maximum": 100 },
     "failOnIdCollision": { "type": "boolean", "default": false }
   },

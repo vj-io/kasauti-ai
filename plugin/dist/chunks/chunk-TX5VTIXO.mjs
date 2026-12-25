@@ -3,8 +3,8 @@ import { createRequire as __cr } from "node:module"; const require = __cr(import
 // packages/core/dist/util.js
 function roundHalfEven(x, d) {
   const up = Number(x.toFixed(d));
-  const scaled = x * 2 ** (d + 1);
-  if (!Number.isInteger(scaled) || scaled % 2 === 0)
+  const scaled2 = x * 2 ** (d + 1);
+  if (!Number.isInteger(scaled2) || scaled2 % 2 === 0)
     return up;
   const lower = x.toFixed(d + 1).slice(0, d ? -1 : -2);
   return "02468".includes(lower[lower.length - 1]) ? Number(lower) : up;
@@ -104,12 +104,18 @@ var MAG = /* @__PURE__ */ new Map([
   ["billion", 1e9],
   ["bn", 1e9],
   ["b", 1e9],
+  ["mn", 1e6],
+  ["trillion", 1e12],
+  ["tn", 1e12],
   ["lakh", 1e5],
   ["lakhs", 1e5],
+  ["lac", 1e5],
+  ["lacs", 1e5],
   ["crore", 1e7],
-  ["crores", 1e7]
+  ["crores", 1e7],
+  ["cr", 1e7]
 ]);
-var NUM = new RegExp("\\$?\\s?(\\p{Nd}[\\p{Nd},]*(?:\\.\\p{Nd}+)?)\\s?(%|per\\s?cent|percent|bps|basis points|thousand|million|billion|lakhs?|crores?|bn(?![\\p{L}\\p{N}_])|[kKmMbB]{1,2}(?![\\p{L}\\p{N}_]))?", "giu");
+var NUM = new RegExp("\\$?\\s?(\\p{Nd}[\\p{Nd},]*(?:\\.\\p{Nd}+)?|(?<![\\p{L}\\p{N}_.])\\.\\p{Nd}+)\\s?(%|per\\s?cent|percent|bps|basis points|thousand|million|billion|trillion|lakhs?|lacs?(?![\\p{L}\\p{N}_])|crores?|(?:cr|[bmt]n)(?![\\p{L}\\p{N}_])|[kKmMbB]{1,2}(?![\\p{L}\\p{N}_]))?", "giu");
 var WORD = /[A-Za-z][A-Za-z'-]+/g;
 function asciiDigit(ch) {
   const cp = ch.codePointAt(0);
@@ -168,6 +174,7 @@ function bareDigits(text, known) {
     bare.delete(t);
   return bare;
 }
+var visible = (text) => text.replace(new RegExp("\\p{Default_Ignorable_Code_Point}", "gu"), "");
 var fold = (text) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
 function words(text) {
   const out = /* @__PURE__ */ new Set();
@@ -257,9 +264,10 @@ function resolveDocument(corpus, cited) {
   const same = names.filter((d) => stem(d) === c);
   if (same.length === 1)
     return same[0];
-  const contained = names.filter((d) => stem(d) && (c.includes(stem(d)) || stem(d).includes(c)));
+  const contained = names.filter((d) => stem(d) && contains(c, stem(d)));
   return contained.length === 1 ? contained[0] : null;
 }
+var contains = (cited, known) => ` ${known} `.includes(` ${cited} `) || ` ${cited} `.includes(` ${known} `) && (known.includes(" ") || !/\d/.test(cited.replace(known, "")));
 function unseenTerms(corpus, content) {
   const text = fold(content), out = /* @__PURE__ */ new Set();
   for (const m of text.matchAll(CAPITALISED)) {
@@ -428,8 +436,8 @@ function buildCorpus(sources) {
     for (const [w] of text.matchAll(/[a-z]+/g))
       vocab.add(w);
   }
-  const N = Math.max(1, segments2.length);
-  const milli = (df) => Math.round(1e3 * Math.log(1 + N / df));
+  const N2 = Math.max(1, segments2.length);
+  const milli = (df) => Math.round(1e3 * Math.log(1 + N2 / df));
   const unseen = milli(1);
   const cache = /* @__PURE__ */ new Map();
   for (const [t, list3] of inverted)
@@ -448,16 +456,21 @@ var isNumeric = (t) => t[0] === "#" || t[0] === "%";
 // packages/core/dist/assay.js
 var VERSION = "0.1.0";
 var TAINT_MIN_SHARED_WORDS = 2;
+var UNCONFIRMED = /^(number_absent_from_all_sources|nonexistent_ref):/;
 function assay(board, sources, options = {}) {
-  const corpus = buildCorpus(sources);
+  const corpus = buildCorpus(Object.fromEntries(Object.entries(sources).map(([name, segments2]) => [name, segments2.map(visible)])));
   const uid = uidFactory();
   const results = board.entries.map((e, index) => {
-    const { verdict, ...rest } = checkEntry(corpus, e);
+    const { verdict, ...rest } = checkEntry(corpus, { ...e, content: visible(e.content) });
     return { index, id: e.id, uid: uid(e), verdict, ...rest, tainted_by: [] };
   });
   traceTaint(board.entries, results);
   for (const i of headingOnly(board, sources, corpus))
     results[i].heading_only = true;
+  board.entries.forEach((e, i) => {
+    if (e.type !== "observation" && results[i].flags.some((f) => UNCONFIRMED.test(f)))
+      results[i].unconfirmed = true;
+  });
   board.entries.forEach((e, i) => {
     if (e.status === "superseded" || e.status === "retracted")
       results[i].inactive = true;
@@ -528,6 +541,28 @@ function traceTaint(entries, results) {
     r.tainted_by = by;
     r.verdict = "tainted";
   }
+  for (let changed = tainted.length > 0; changed; ) {
+    changed = false;
+    entries.forEach((e, index) => {
+      const r = results[index];
+      if (e.type === "observation" || r.verdict === "tainted")
+        return;
+      const by = /* @__PURE__ */ new Set();
+      for (const id of e.supports) {
+        const targets = byId.get(id) ?? [];
+        if (!targets.length || !targets.every((t) => unsupported.has(t) || results[t].verdict === "tainted"))
+          continue;
+        for (const t of targets)
+          for (const root of unsupported.has(t) ? [t] : results[t].tainted_by)
+            by.add(root);
+      }
+      if (!by.size)
+        return;
+      r.tainted_by = [...by].sort((a, b) => a - b);
+      r.verdict = "tainted";
+      changed = true;
+    });
+  }
 }
 function push(map, key, value) {
   const list3 = map.get(key);
@@ -568,7 +603,7 @@ function summarise(entries, results, segments2) {
 
 // packages/core/dist/gate.js
 function gate(result, policy = {}) {
-  const { maxUngrounded = 0, maxTainted = 0, minGroundedPct, failOnIdCollision = false } = policy;
+  const { maxUngrounded = 0, maxTainted = 0, maxUnconfirmed, minGroundedPct, failOnIdCollision = false } = policy;
   const live = (verdict) => result.entries.filter((r) => r.verdict === verdict && !r.inactive).length;
   const ungrounded = live("ungrounded"), tainted = live("tainted");
   const s = result.summary, uncited = s.observation_verdicts["no_document"] ?? 0, violations = [], notes = [];
@@ -579,6 +614,14 @@ function gate(result, policy = {}) {
     fail("maxUngrounded", ungrounded, maxUngrounded, `${ungrounded} unsupported observations (limit ${maxUngrounded}).`);
   if (tainted > maxTainted)
     fail("maxTainted", tainted, maxTainted, `${tainted} derived entries rest on unsupported observations (limit ${maxTainted}).`);
+  const unconfirmed = result.entries.filter((r) => r.unconfirmed && r.verdict !== "tainted" && !r.inactive).length;
+  if (maxUnconfirmed !== void 0 && unconfirmed > maxUnconfirmed)
+    fail("maxUnconfirmed", unconfirmed, maxUnconfirmed, `${unconfirmed} derived entries state a number or section found in no source (limit ${maxUnconfirmed}).`);
+  else if (unconfirmed)
+    notes.push(`${unconfirmed} derived ${unconfirmed === 1 ? "entry states" : "entries state"} a number or section found in no source and not computed from the entry's other numbers. The safe context leaves ${unconfirmed === 1 ? "it" : "them"} out. Set maxUnconfirmed to fail on ${unconfirmed === 1 ? "it" : "them"}.`);
+  const retired = result.entries.filter((r) => r.inactive && (r.verdict === "ungrounded" || r.verdict === "tainted")).length;
+  if (retired)
+    notes.push(`${retired} unsupported or tainted ${retired === 1 ? "entry is" : "entries are"} not counted, because the board marks ${retired === 1 ? "it" : "them"} as superseded or retracted.`);
   if (minGroundedPct !== void 0 && s.observations_grounded_pct < minGroundedPct)
     fail("minGroundedPct", s.observations_grounded_pct, minGroundedPct, `${s.observations_grounded_pct}% of observations are supported (minimum ${minGroundedPct}%).`);
   if (failOnIdCollision && s.entries_sharing_an_id > 0)
@@ -599,12 +642,12 @@ function safeContext(board, result, sources, options = {}) {
   const wanted = toks(query);
   const counts = {}, examples = [];
   const kept = [];
-  const severity = ["ungrounded", "tainted", "misattributed?"];
+  const severity = ["ungrounded", "tainted", "unconfirmed", "misattributed?"];
   const held = [];
   for (const r of result.entries) {
     const entry = board.entries[r.index];
     const usable = r.verdict === "grounded" || includeWeak && r.verdict === "weak";
-    if (usable && !r.inactive && !r.heading_only) {
+    if (usable && !r.inactive && !r.heading_only && !r.unconfirmed) {
       let score = 0;
       if (wanted.size) {
         for (const t of toks(entry.content))
@@ -613,7 +656,7 @@ function safeContext(board, result, sources, options = {}) {
       }
       kept.push({ index: r.index, score });
     } else {
-      const why = !usable ? r.verdict : r.inactive ? "inactive" : "heading_only";
+      const why = !usable ? r.verdict : r.inactive ? "inactive" : r.unconfirmed ? "unconfirmed" : "heading_only";
       counts[why] = (counts[why] ?? 0) + 1;
       held.push({ index: r.index, why });
     }
@@ -642,9 +685,10 @@ var VERDICTS = {
   unanchored: { label: "Unanchored", mark: "?", meaning: "Too little of this entry occurs in the cited document to call it supported." },
   "misattributed?": { label: "Possibly misattributed", mark: "\u21C4", meaning: "A number in this entry is missing from the cited document but occurs in another source." },
   ungrounded: { label: "Unsupported", mark: "\u2715", meaning: "It cites a document, number or section reference that occurs in no source file." },
-  tainted: { label: "Tainted", mark: "\u260D", meaning: "This conclusion repeats, or rests only on, an unsupported observation." },
+  tainted: { label: "Tainted", mark: "\u260D", meaning: "This conclusion repeats, or rests on, an unsupported observation." },
   no_document: { label: "No document", mark: "\u2013", meaning: "It names no document that can be checked." }
 };
+var meaningOf = (r) => r.unconfirmed && r.verdict !== "tainted" ? "It states a number or section that is in no source and cannot be computed from its own other numbers. It may be worked out over several entries, so check it. The safe context leaves it out." : VERDICTS[r.verdict].meaning;
 var FLAGS = {
   unknown_document: (v) => `It cites "${v}", which is not among the source files.`,
   number_absent_from_all_sources: (v) => `${list(v)} not appear in any source document.`,
@@ -696,10 +740,96 @@ ${sources[doc][i].replace(/\s+/g, " ").trim()}`).slice(0, 16);
       coverage: r.coverage,
       flags: r.flags,
       ...r.heading_only && { heading_only: true },
+      ...r.unconfirmed && { unconfirmed: true },
       anchors: r.anchors.map(([doc, i]) => ({ doc, i, sha256_16: hash(doc, i) }))
     }]))
   };
 }
+
+// packages/core/dist/amounts.js
+var TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+var TO_19 = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+var NUMBER_WORD = new RegExp(`\\b(?:(${TENS.slice(2).join("|")})(?:[\\s-](${TO_19.slice(1, 10).join("|")}))?|(${TO_19.slice(2).join("|")})|(one)(?=[\\s-](?:year|month|week|hour|hundred|thousand|million|billion|lakh|crore|per\\s?cent)))\\b`, "gi");
+var plain = (text) => visible(text).replace(NUMBER_WORD, (_, ten, unit, small, one) => String(one ? 1 : small ? TO_19.indexOf(small.toLowerCase()) : TENS.indexOf(ten.toLowerCase()) * 10 + (unit ? TO_19.indexOf(unit.toLowerCase()) : 0))).replace(/\b(\d)[\s-]hundred\b(?:(?:\s+and)?\s+(\d{1,2})\b(?![.,]\d))?/gi, (_, h, rest) => String(h * 100 + Number(rest ?? 0))).replace(/(?<![\d.,])\d{1,3}(?:\.\d{3})+,\d{1,2}(?![\d,])/g, (n) => n.replaceAll(".", "").replace(",", ".")).replace(/(?<![\d.,])(\d+),(\d{1,2})(?![\d,]|\.\d)/g, "$1.$2").replace(/\b(1[0-2]|0?[1-9])(?::([0-5]\d))?\s?([ap])\.?m\b\.?/gi, (_, h, m, half) => `${h % 12 + (half.toLowerCase() === "p" ? 12 : 0)}:${m ?? "00"}`).replace(/\b((?:19|20)\d\d)([-–/])(\d\d)\b(?![-–/\d])/g, (all, year, dash, next) => Number(next) === year % 100 + 1 ? `${year}${dash}${year.slice(0, 2)}${next}` : all);
+var N = "(\\d[\\d,]*(?:\\.\\d+)?|(?<![\\w.])\\.\\d+)";
+var MAG2 = "(thousand|million|billion|trillion|lakhs?|lacs?|crores?|cr|[bmt]n|mm|[kmb])?(?![\\p{L}\\p{N}_])";
+var SCALE = { thousand: 1e3, k: 1e3, million: 1e6, mm: 1e6, mn: 1e6, m: 1e6, billion: 1e9, bn: 1e9, b: 1e9, trillion: 1e12, tn: 1e12, lakh: 1e5, lakhs: 1e5, lac: 1e5, lacs: 1e5, crore: 1e7, crores: 1e7, cr: 1e7 };
+var SIGN = "(\u20B9|\\$|\u20AC|\xA3|(?<![\\p{L}\\p{N}_])(?:Rs\\.?|INR|USD|EUR|GBP))";
+var NAME = "(rupees?|dollars?|euros?|pounds?|INR|USD|EUR|GBP)\\b";
+var PERCENT = new RegExp(`${N}\\s?(%|per\\s?cent\\b|bps\\b|basis points\\b)`, "giu");
+var MONEY = new RegExp(`${SIGN}\\s?${N}(?:\\s?${MAG2})?`, "giu");
+var MONEY_NAMED = new RegExp(`${N}(?:\\s?${MAG2})?\\s${NAME}`, "giu");
+var TIME = new RegExp(`${N}(?:\\s*\\(\\d+\\))?[\\s-](?:(?:business|working|calendar|consecutive|full)\\s)?(year|month|week|day|hour|minute)s?\\b`, "giu");
+var MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+var MONTH = "(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?";
+var MONTH_DAY = new RegExp(`\\b${MONTH}\\s(\\d{1,2})(?:st|nd|rd|th)?\\b(?![:.,]?\\d)`, "g");
+var DAY_MONTH = new RegExp(`(?<![\\d.,:])(\\d{1,2})(?:st|nd|rd|th)?(?:\\sof)?[\\s-]${MONTH}(?![a-z])`, "g");
+var NUMERIC_DATE = /(?<![\d./-])(?:(\d{4})-(\d\d)-(\d\d)|(\d{1,2})([./-])(\d{1,2})\5(?:\d{4}|\d\d))(?![\d./-]\d)/g;
+var number = (s) => Number(s.replaceAll(",", ""));
+var currency = (s) => /₹|rs|inr|rup/i.test(s) ? "\u20B9" : /\$|usd|dol/i.test(s) ? "$" : /€|eur/i.test(s) ? "\u20AC" : "\xA3";
+var scale = (s) => s ? SCALE[s.toLowerCase()] : 1;
+var PER_TIME = { year: ["month", 12], month: ["month", 1], week: ["day", 7], day: ["day", 1], hour: ["hour", 1], minute: ["minute", 1] };
+function amounts(text) {
+  const out = [], add = (written, shown, value, unit) => {
+    out.push({ written: written.trim(), shown, value, unit });
+  };
+  for (const m of text.matchAll(PERCENT)) {
+    const n = number(m[1]);
+    add(m[0], n, /^b/i.test(m[2]) ? n / 100 : n, "%");
+  }
+  for (const m of text.matchAll(MONEY)) {
+    const n = number(m[2]);
+    add(m[0], n, n * scale(m[3]), currency(m[1]));
+  }
+  for (const m of text.matchAll(MONEY_NAMED)) {
+    const n = number(m[1]);
+    add(m[0], n, n * scale(m[2]), currency(m[3]));
+  }
+  for (const m of text.matchAll(TIME)) {
+    const n = number(m[1]), [unit, factor] = PER_TIME[m[2].toLowerCase()];
+    add(m[0], n, n * factor, unit);
+  }
+  const date2 = (written, month, day) => {
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31)
+      add(written, day, month * 100 + day, "date");
+  };
+  const named = (s) => MONTHS.indexOf(s.slice(0, 3).toLowerCase()) + 1;
+  for (const m of text.matchAll(MONTH_DAY))
+    date2(m[0], named(m[1]), Number(m[2]));
+  for (const m of text.matchAll(DAY_MONTH))
+    date2(m[0], named(m[2]), Number(m[1]));
+  return out;
+}
+function uses(segments2) {
+  const map = /* @__PURE__ */ new Map(), add = (value, unit) => {
+    const set = map.get(value);
+    if (set)
+      set.add(unit);
+    else
+      map.set(value, /* @__PURE__ */ new Set([unit]));
+  };
+  for (const s of segments2) {
+    let rest = s;
+    for (const a of amounts(s)) {
+      add(a.value, a.unit);
+      rest = rest.replace(a.written, " ");
+    }
+    for (const m of rest.matchAll(new RegExp(`${N}(?:\\s?${MAG2})?`, "giu")))
+      add(number(m[1]) * scale(m[2]), "");
+    for (const m of s.matchAll(NUMERIC_DATE)) {
+      const pairs = m[1] ? [[m[2], m[3]]] : [[m[4], m[6]], [m[6], m[4]]];
+      for (const [month, day] of pairs)
+        add(Number(month) * 100 + Number(day), "date");
+    }
+  }
+  return map;
+}
+function* scaled(text) {
+  for (const m of text.matchAll(new RegExp(`${N}\\s?${MAG2}`, "giu")))
+    if (m[2])
+      yield [number(m[1]), scale(m[2]), m[1].split(".")[1]?.length ?? 0];
+}
+var grouped = (n) => String(n).replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
 
 // packages/core/dist/answer.js
 var ALL = "sources";
@@ -723,14 +853,59 @@ function checkAnswer(text, sources) {
     status: "active",
     supports: []
   }));
-  const result = assay({ task: "", entries }, { [ALL]: merged });
-  const counts = {};
+  const plainSources = merged.map(plain), result = assay({ task: "", entries: entries.map((e) => ({ ...e, content: plain(e.content) })) }, { [ALL]: plainSources });
+  const known = /* @__PURE__ */ new Set(), use = uses(plainSources), counts = {};
+  for (const s of plainSources)
+    for (const t of numbers(s))
+      known.add(t);
+  const values = [...known].filter((t) => t[0] === "#").map((t) => Number(t.slice(1)));
   const checked = result.entries.map((r, i) => {
-    const content = parts[i];
-    const nothing = !r.flags.length && !hardNumbers(content).length && words(content).size < 3;
-    const verdict = nothing ? "context" : r.verdict;
+    const text2 = parts[i], content = plain(text2), found = amounts(content);
+    const notes = [], missing = [], absent = new Set(r.poison);
+    const others = [...numbers(content)].filter((t) => t[0] === "#" && known.has(t)).map((t) => Number(t.slice(1)));
+    for (const a of found) {
+      const units = use.get(a.value);
+      if (units?.has(a.unit)) {
+        absent.delete(`#${formatNumber(a.shown)}`);
+        continue;
+      }
+      const loose = a.shown >= 10 || !Number.isInteger(a.shown) || a.value !== a.shown && "\u20B9$\u20AC\xA3".includes(a.unit);
+      if (loose && (!units || units.has("")))
+        continue;
+      if (loose || units || values.includes(a.shown) || a.unit === "%" && known.has(`#${formatNumber(a.value / 100)}`) || derivable(a.shown, others.filter((v) => v !== a.shown)))
+        notes.push(`No source document says "${a.written}". Check it yourself.`);
+      else
+        missing.push(`"${a.written}" does not appear in any source document.`);
+    }
+    for (const [f, mag, decimals] of scaled(content)) {
+      const token = `#${formatNumber(f * mag)}`, near = values.find((v) => Math.abs(v - f * mag) <= mag / 10 ** decimals / 2);
+      if (!absent.has(token))
+        continue;
+      if (near !== void 0)
+        notes.push(`${grouped(f * mag)} is a rounded figure. The documents say ${grouped(near)}.`);
+      else if (known.has(`#${formatNumber(f)}`))
+        notes.push(`The documents have ${f}, but not with this unit beside it. The unit may stand in a column heading. Check it yourself.`);
+      else
+        continue;
+      absent.delete(token);
+      absent.delete(`#${formatNumber(f)}`);
+    }
+    const bare = bareDigits(content, known), hard = [...hardNumbers(content)];
+    const computed = hard.filter((t) => !known.has(t) && !bare.has(t) && !r.poison.includes(t));
+    if (computed.length)
+      notes.push(`${computed.map((t) => grouped(Number(t.slice(1)))).join(", ")}: not in the documents, but it follows from other numbers in this sentence. Check the calculation.`);
+    const flags = r.flags.flatMap((f) => !f.startsWith("number_absent") ? [f] : absent.size ? [`number_absent_from_all_sources:${[...absent].map((t) => t.slice(1)).join(",")}`] : []);
+    let verdict = r.verdict;
+    if (missing.length)
+      verdict = "ungrounded";
+    else if (r.poison.length && !absent.size && !flags.some((f) => f.startsWith("nonexistent_ref")))
+      verdict = r.coverage >= 0.6 ? "grounded" : r.coverage >= 0.4 ? "weak" : "unanchored";
+    if (verdict === "grounded" && (notes.length || flags.length))
+      verdict = "weak";
+    if (!found.length && !flags.length && !hard.length && words(content).size < 3)
+      verdict = "context";
     counts[verdict] = (counts[verdict] ?? 0) + 1;
-    return { text: content, verdict, reasons: explainFlags(r.flags), passages: passagesOf(sources, r.anchors.map(([, at]) => refs[at])) };
+    return { text: text2, verdict, reasons: [...explainFlags(flags), ...missing, ...notes], passages: passagesOf(sources, r.anchors.map(([, j]) => refs[j])) };
   });
   return { sentences: checked, counts };
 }
@@ -772,6 +947,7 @@ function segments(paragraphs, maxLen = 600) {
 var lines = (text) => text.split(/\r\n|\r|\n/).map((l) => l.trim()).filter(Boolean);
 
 // packages/core/dist/adapters.js
+var DERIVED = /* @__PURE__ */ new Set(["analysis", "calculation", "strategy", "gap"]);
 var isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var str = (v) => typeof v === "string" ? v : typeof v === "number" ? String(v) : "";
 var strings = (v) => Array.isArray(v) ? v.map(str).filter(Boolean) : [];
@@ -792,9 +968,9 @@ function toEntry(e, name) {
   const cited = source ? str(source["document"]) : "";
   return {
     id: str(e["id"]),
-    type: str(e["type"]),
+    type: DERIVED.has(str(e["type"])) ? e["type"] : "observation",
     content: str(e["content"]),
-    source: source && { document: cited ? name(cited) : null, section: str(source["section"]) || null, evidence: str(source["evidence"]) },
+    source: source && { document: cited ? name(cited).normalize("NFC") : null, section: str(source["section"]) || null, evidence: str(source["evidence"]) },
     worker: isObject(by) ? str(by["worker_id"]) : str(by),
     iteration: Number(str(isObject(by) ? by["iteration"] : e["iteration"])) || 0,
     confidence: typeof e["confidence"] === "number" ? e["confidence"] : null,
@@ -813,7 +989,7 @@ function documentNames(json) {
     used.set(str(d["name"]), (used.get(str(d["name"])) ?? 0) + 1);
   const taken = /* @__PURE__ */ new Set();
   return docs.map((d) => {
-    const id = str(d["id"]), own = str(d["name"]) || id, base = (used.get(str(d["name"])) ?? 0) > 1 ? `${own} (${id})` : own;
+    const id = str(d["id"]), own = str(d["name"]).normalize("NFC") || id, base = (used.get(str(d["name"])) ?? 0) > 1 ? `${own} (${id})` : own;
     let name = base;
     for (let n = 2; taken.has(name); n++)
       name = `${base} #${n}`;
@@ -841,7 +1017,7 @@ function loadBoard(json, format = "auto") {
 
 // packages/mcp/src/store.ts
 import { createHash, randomUUID } from "node:crypto";
-import { readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { lstatSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute as isAbsolute2, join as join2, relative as relative2, resolve, sep as sep2 } from "node:path";
 
 // packages/extract/dist/node.js
@@ -1644,12 +1820,12 @@ function htmlText(html) {
 function decodeWords(s) {
   return s.replace(/(=\?[^?\s]+\?[bq]\?[^?\s]*\?=)\s+(?==\?[^?\s]+\?[bq]\?[^?\s]*\?=)/gi, "$1").replace(/=\?([^?\s]+)\?([bq])\?([^?\s]*)\?=/gi, (_, charset, kind, text) => decodeCharset(bytes(kind.toLowerCase() === "b" ? fromBase64(text) : fromQuoted(text.replace(/_/g, " "))), charset.split("*")[0]));
 }
-var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+var MONTHS2 = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 var ZONES = { UT: "+0000", UTC: "+0000", GMT: "+0000", Z: "+0000", AST: "-0400", ADT: "-0300", EST: "-0500", EDT: "-0400", CST: "-0600", CDT: "-0500", MST: "-0700", MDT: "-0600", PST: "-0800", PDT: "-0700" };
 function date(value) {
   const m = /^\s*(?:[a-z]+,?\s+)?(\d{1,2})\s+([a-z]{3})[a-z]*\s+(\d{4}|\d\d)\s+(\d{1,2}):(\d\d)(?::(\d\d))?(?:\s+([+-]\d{4}|[a-z]+))?/i.exec(value);
-  const month = m ? MONTHS.indexOf(m[2].toLowerCase()) : -1;
+  const month = m ? MONTHS2.indexOf(m[2].toLowerCase()) : -1;
   if (!m || month < 0)
     return value;
   const n = Number(m[3]), year = m[3].length === 4 ? n : n + (n > 68 ? 1900 : 2e3);
@@ -1978,7 +2154,9 @@ function readBoard(root, id) {
 }
 function readSidecar(dir) {
   try {
-    const json = JSON.parse(readFileSync(join2(dir, "kasauti.json"), "utf8"));
+    const path = join2(dir, "kasauti.json"), info = lstatSync(path);
+    if (!info.isFile() || info.size > 64 * 2 ** 20) return null;
+    const json = JSON.parse(readFileSync(path, "utf8"));
     return typeof json === "object" && json !== null ? json : null;
   } catch {
     return null;
@@ -2023,7 +2201,7 @@ export {
   assay,
   gate,
   safeContext,
-  VERDICTS,
+  meaningOf,
   explainFlags,
   LIMITS,
   toSidecar,

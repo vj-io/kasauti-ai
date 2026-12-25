@@ -1,5 +1,5 @@
 // Every view of the report as data. index.ts renders the static ones to HTML; the client renders the rest to DOM.
-import { FLAGGED_VERDICTS, flaggedEntry, numbers, toks, VERDICTS, type Certificate, type FlaggedEntry, type Verdict } from "@kasauti/core";
+import { FLAGGED_VERDICTS, flaggedEntry, numbers, toks, meaningOf, VERDICTS, type Certificate, type FlaggedEntry, type Verdict } from "@kasauti/core";
 import type { Context } from "./data.js";
 import { h, type Children, type El } from "./h.js";
 import { annotate, disputed, type Facts, type Mark, type Span } from "./marks.js";
@@ -199,7 +199,7 @@ export function entriesView(ctx: Context): El {
 export function entryRow(ctx: Context, index: number, position: number, total: number): El {
   const e = ctx.board.entries[index]!, r = ctx.result.entries[index]!;
   return h("li", { "aria-posinset": position + 1, "aria-setsize": total },
-    h("a", { href: `#entry-${index}` }, h("span", { class: "line" }, badge(r.verdict), " ", name(e.id, index), " ", h("span", { class: "soft" }, e.type, r.heading_only && ", filed under a contents line without text", r.inactive && ", no longer active")), h("span", { class: "claim", dir: "auto" }, clip(e.content, 300))));
+    h("a", { href: `#entry-${index}` }, h("span", { class: "line" }, badge(r.verdict), " ", name(e.id, index), " ", h("span", { class: "soft" }, e.type, r.heading_only && ", filed under a contents line without text", r.unconfirmed && r.verdict !== "tainted" && ", states a fact found in no source", r.inactive && ", no longer active")), h("span", { class: "claim", dir: "auto" }, clip(e.content, 300))));
 }
 
 /* ---------- One entry ---------- */
@@ -220,10 +220,10 @@ export function entryView(ctx: Context, index: number): El {
   const resolved = !!f.document && !r.flags.some((x) => x.startsWith("unknown_document:"));
   const mine = toks(e.content);
   // Everything core says about this entry beyond the meaning of its verdict, which already stands under the title.
-  const notes = f.reasons.filter((x) => x !== VERDICTS[r.verdict].meaning);
+  const notes = f.reasons.filter((x) => x !== meaningOf(r));
   return h("div", {},
     h("h1", { tabindex: -1, class: "entry-title" }, badge(r.verdict), " ", name(e.id, index)),
-    h("p", { class: "lead" }, VERDICTS[r.verdict].meaning),
+    h("p", { class: "lead" }, meaningOf(r)),
     h("div", { class: `beside${r.verdict === "grounded" ? " supported" : ""}` },
       h("section", { class: "memory", "aria-labelledby": "memory-title" },
         h("h2", { id: "memory-title" }, "What the board remembers"),

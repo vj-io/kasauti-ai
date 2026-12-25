@@ -18,10 +18,10 @@ Usage: kasauti <command> [options]
 
   assay <board> [--sources <dir>] [--out <file>] [--report <dir>]
   gate <board> [same as assay] [--max-ungrounded <n>] [--max-tainted <n>]
-       [--min-grounded-pct <p>] [--fail-on-id-collision] [--policy <file>]
+       [--max-unconfirmed <n>] [--min-grounded-pct <p>] [--fail-on-id-collision] [--policy <file>]
   report <assay.json> <board> [--sources <dir>] --out <dir>
-  verify <certificate.json> <board> [--sources <dir>]
-  check <answer.md|-> --sources <dir>
+  verify <assay.json> <board> [--sources <dir>]
+  check <answer.md|-> --sources <dir> [--strict]
   lineage <snapshot folder> --sources <dir> [--out <file>]
   anchors <board> [--sources <dir>] --export <quotes|witness|sidecar> [--out <file>]
   cite-check <answer.md> --root <dir>
@@ -34,8 +34,8 @@ Exit codes: 0 done or passed, 1 findings (gate, check, verify, report, cite-chec
 const OPTIONS = {
   sources: { type: "string" }, out: { type: "string" }, report: { type: "string" }, root: { type: "string" },
   export: { type: "string" }, format: { type: "string" }, policy: { type: "string" },
-  "max-ungrounded": { type: "string" }, "max-tainted": { type: "string" }, "min-grounded-pct": { type: "string" },
-  "fail-on-id-collision": { type: "boolean" }, "no-source-text": { type: "boolean" }, verbose: { type: "boolean" },
+  "max-ungrounded": { type: "string" }, "max-tainted": { type: "string" }, "max-unconfirmed": { type: "string" }, "min-grounded-pct": { type: "string" },
+  "fail-on-id-collision": { type: "boolean" }, "no-source-text": { type: "boolean" }, strict: { type: "boolean" }, verbose: { type: "boolean" },
   json: { type: "boolean" }, help: { type: "boolean", short: "h" }, version: { type: "boolean" },
 } satisfies ParseArgsConfig["options"];
 
@@ -45,10 +45,10 @@ type Values = { [K in Name]?: (typeof OPTIONS)[K]["type"] extends "boolean" ? bo
 const ASSAY: Name[] = ["sources", "out", "report", "format", "no-source-text", "verbose"];
 const COMMANDS: Record<string, { args: string[]; options: Name[]; run: (args: string[], v: Values) => Promise<number> }> = {
   assay: { args: ["<board>"], options: ASSAY, run: runAssay },
-  gate: { args: ["<board>"], options: [...ASSAY, "policy", "max-ungrounded", "max-tainted", "min-grounded-pct", "fail-on-id-collision"], run: runGate },
+  gate: { args: ["<board>"], options: [...ASSAY, "policy", "max-ungrounded", "max-tainted", "max-unconfirmed", "min-grounded-pct", "fail-on-id-collision"], run: runGate },
   report: { args: ["<assay.json>", "<board>"], options: ["sources", "out", "format", "no-source-text", "verbose"], run: runReport },
-  verify: { args: ["<certificate.json>", "<board>"], options: ["sources", "format", "verbose"], run: runVerify },
-  check: { args: ["<answer.md|->"], options: ["sources", "no-source-text"], run: runCheck },
+  verify: { args: ["<assay.json>", "<board>"], options: ["sources", "format", "verbose"], run: runVerify },
+  check: { args: ["<answer.md|->"], options: ["sources", "no-source-text", "strict"], run: runCheck },
   lineage: { args: ["<snapshot folder>"], options: ["sources", "out"], run: runLineage },
   anchors: { args: ["<board>"], options: ["sources", "export", "out", "format", "verbose"], run: runAnchors },
   "cite-check": { args: ["<answer.md>"], options: ["root"], run: runCiteCheck },
@@ -174,16 +174,17 @@ async function runAssay([boardPath]: string[], v: Values) {
 }
 
 async function policyFrom(v: Values): Promise<GatePolicy> {
-  const number = (name: "max-ungrounded" | "max-tainted" | "min-grounded-pct", pattern: RegExp) => {
+  const number = (name: "max-ungrounded" | "max-tainted" | "max-unconfirmed" | "min-grounded-pct", pattern: RegExp) => {
     const raw = v[name];
     if (raw === undefined) return undefined;
     if (!pattern.test(raw)) throw new UsageError(`--${name} needs a number such as 0, not "${raw}".`);
     return Number(raw);
   };
   const flags: GatePolicy = {};
-  const u = number("max-ungrounded", /^\d+$/), t = number("max-tainted", /^\d+$/), p = number("min-grounded-pct", /^\d+(\.\d+)?$/);
+  const u = number("max-ungrounded", /^\d+$/), t = number("max-tainted", /^\d+$/), c = number("max-unconfirmed", /^\d+$/), p = number("min-grounded-pct", /^\d+(\.\d+)?$/);
   if (u !== undefined) flags.maxUngrounded = u;
   if (t !== undefined) flags.maxTainted = t;
+  if (c !== undefined) flags.maxUnconfirmed = c;
   if (p !== undefined) flags.minGroundedPct = p;
   if (v["fail-on-id-collision"]) flags.failOnIdCollision = true;
   const file = v.policy === undefined ? {} : parsePolicy(await readJson(v.policy));
@@ -210,7 +211,7 @@ async function runGate([boardPath]: string[], v: Values) {
   return verdict.pass ? 0 : 1;
 }
 
-const FIELDS: (keyof EntryResult)[] = ["uid", "id", "verdict", "coverage", "anchors", "alternates", "flags", "poison", "tainted_by", "heading_only", "inactive"];
+const FIELDS: (keyof EntryResult)[] = ["uid", "id", "verdict", "coverage", "anchors", "alternates", "flags", "poison", "tainted_by", "heading_only", "inactive", "unconfirmed"];
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 const verdictName = (v: unknown) => (typeof v === "string" && Object.hasOwn(VERDICTS, v) ? VERDICTS[v as Verdict].label.toLowerCase() : String(v));
@@ -279,15 +280,24 @@ async function runReport([saved, boardPath]: string[], v: Values) {
   return 0;
 }
 
+/** The text of an answer. A PDF or an image read as text would give sentences of noise. */
+async function readAnswer(path: string): Promise<string> {
+  const bytes = await readBytes(path);
+  if (bytes.includes(0) || bytes.subarray(0, 5).toString("latin1") === "%PDF-") throw new UsageError(`${path} is not a text file. Save the answer as .md or .txt.`);
+  return bytes.toString("utf8").replace(/^\ufeff/, "");
+}
+
 async function runCheck([path]: string[], v: Values) {
   const dir = need(v.sources, "check needs --sources <dir> with the documents to check against.");
   const loaded = await readSources(dir);
-  const text = (path === "-" ? await readStdin() : (await readBytes(path!)).toString("utf8")).replace(/^\ufeff/, "");
+  const text = path === "-" ? await readStdin() : await readAnswer(path!);
   const checked = checkAnswer(text, loaded.sources);
   if (!checked.sentences.length) throw new UsageError("The answer is empty, so nothing was checked. Pass a file or pipe in text.");
   const unsupported = checked.counts["ungrounded"] ?? 0;
+  const open = checked.sentences.filter((s) => !["grounded", "ungrounded", "context"].includes(s.verdict)).length;
+  const code = unsupported || (v.strict && open) ? 1 : 0;
   if (v["no-source-text"]) for (const s of checked.sentences) s.passages = [];
-  if (v.json) { out(json(checked)); return unsupported ? 1 : 0; }
+  if (v.json) { out(json(checked)); return code; }
   out(`Kasauti ${VERSION} — check`);
   out(`sources    ${count(Object.keys(loaded.sources).length, "document")}, ${count(Object.values(loaded.sources).reduce((a, s) => a + s.length, 0), "segment")}`);
   out();
@@ -303,7 +313,8 @@ async function runCheck([path]: string[], v: Values) {
   const label = (k: string) => (k === "context" ? "with nothing to check" : VERDICTS[k as Verdict].label.toLowerCase());
   out();
   out(Object.entries(checked.counts).map(([k, x]) => `${n(x)} ${label(k)}`).join(", "));
-  return unsupported ? 1 : 0;
+  if (open) out(`${count(open, "sentence")} could not be confirmed from the documents. Check ${open === 1 ? "it" : "them"} yourself.${v.strict ? "" : " Use --strict to fail on these too."}`);
+  return code;
 }
 
 const SNAPSHOT = /^blackboard_iter_(\d+)_([A-Za-z][\w-]*?)(?:_(\d+))?\.json$/;
@@ -424,7 +435,7 @@ async function runCiteCheck([answerPath]: string[], v: Values) {
   const rootArg = need(v.root, "cite-check needs --root <dir>, the folder the cited paths are relative to.");
   const root = await realpath(rootArg).catch(() => null);
   if (root === null || !statSync(root).isDirectory()) throw new UsageError(`${rootArg} is not a folder. Pass the project folder to --root.`);
-  const answer = (await readBytes(answerPath!)).toString("utf8");
+  const answer = await readAnswer(answerPath!);
   const inside = (path: string) => {
     const rel = relative(root, path);
     return rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel);
