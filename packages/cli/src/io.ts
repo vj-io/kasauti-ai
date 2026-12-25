@@ -14,7 +14,7 @@ export const clean = (s: unknown): string => String(s).replace(UNSAFE, " ").repl
 
 /** JSON.stringify escapes C0 only. Escape the rest too; the parsed value is unchanged. */
 export const json = (value: unknown): string =>
-  JSON.stringify(value, null, 2).replace(/[\u007f-\u009f\u061c\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+  JSON.stringify(value, null, 2).replace(/[\u007f-\u009f\u061c\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`).replaceAll("##[", "##\\u005b");
 
 const statOrNull = (path: string): Promise<Stats | null> => stat(path).catch(() => null);
 const same = (a: Stats, b: Stats) => a.dev === b.dev && a.ino === b.ino;
