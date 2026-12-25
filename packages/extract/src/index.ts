@@ -4,6 +4,7 @@ import { coverage, decodeText, splitLines, type Reading } from "./text.js";
 import { readDocx } from "./docx.js";
 import { readXlsx } from "./xlsx.js";
 import { readEml } from "./eml.js";
+import { readPdf } from "./pdf.js";
 
 export interface ExtractedFile { name: string; bytes: number; sha256: string; segments: string[]; coverage: number; warnings: string[] }
 
@@ -24,7 +25,7 @@ async function readText(data: Uint8Array): Promise<Reading> {
 }
 
 const READERS: Record<string, (data: Uint8Array) => Promise<Reading>> = {
-  ".docx": readDocx, ".xlsx": readXlsx, ".eml": readEml, ".txt": readText, ".md": readText,
+  ".docx": readDocx, ".xlsx": readXlsx, ".eml": readEml, ".pdf": readPdf, ".txt": readText, ".md": readText,
 };
 
 export async function extractBytes(name: string, data: Uint8Array): Promise<ExtractedFile> {

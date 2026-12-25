@@ -63,7 +63,7 @@ export function openZip(data: Uint8Array): Zip {
       if (e.method !== 0 && e.method !== 8) throw new Error("The file uses a compression method that is not supported. Open it in Office and save it again.");
       // The declared size is the limit, so an entry that lies about its size stops there.
       const out = e.method === 0 ? packed : await inflate(packed, e.size, "deflate-raw").catch(() => { throw new Error(DAMAGED); });
-      if (out.length !== e.size || crc32(out) !== e.crc) throw new Error(DAMAGED);
+      if (out?.length !== e.size || crc32(out) !== e.crc) throw new Error(DAMAGED);
       return out;
     },
   };
