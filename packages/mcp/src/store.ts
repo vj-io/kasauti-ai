@@ -1,7 +1,7 @@
 // The blackboard store as @iqidis/blackboard-mcp lays it out. Shared by the server and the hook.
 // Everything read here is untrusted: IDs, links, the board and the sidecar.
 import { createHash, randomUUID } from "node:crypto";
-import { readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { lstatSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { assay, loadBoard, type Sources } from "@kasauti/core";
 import { loadSources } from "@kasauti/extract/node";
@@ -44,9 +44,12 @@ export type StoredBoard = ReturnType<typeof readBoard>;
 
 export interface Sidecar { state_sha256?: unknown; sources_dir?: unknown; entries?: Record<string, { verdict?: unknown }> }
 
+/** Read only a regular file of a sane size: a link to /dev/zero in a cloned project would fill the memory. */
 export function readSidecar(dir: string): Sidecar | null {
   try {
-    const json: unknown = JSON.parse(readFileSync(join(dir, "kasauti.json"), "utf8"));
+    const path = join(dir, "kasauti.json"), info = lstatSync(path);
+    if (!info.isFile() || info.size > 64 * 2 ** 20) return null;
+    const json: unknown = JSON.parse(readFileSync(path, "utf8"));
     return typeof json === "object" && json !== null ? (json as Sidecar) : null;
   } catch {
     return null;

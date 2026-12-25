@@ -1017,7 +1017,7 @@ function loadBoard(json, format = "auto") {
 
 // packages/mcp/src/store.ts
 import { createHash, randomUUID } from "node:crypto";
-import { readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { lstatSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute as isAbsolute2, join as join2, relative as relative2, resolve, sep as sep2 } from "node:path";
 
 // packages/extract/dist/node.js
@@ -2154,7 +2154,9 @@ function readBoard(root, id) {
 }
 function readSidecar(dir) {
   try {
-    const json = JSON.parse(readFileSync(join2(dir, "kasauti.json"), "utf8"));
+    const path = join2(dir, "kasauti.json"), info = lstatSync(path);
+    if (!info.isFile() || info.size > 64 * 2 ** 20) return null;
+    const json = JSON.parse(readFileSync(path, "utf8"));
     return typeof json === "object" && json !== null ? json : null;
   } catch {
     return null;
