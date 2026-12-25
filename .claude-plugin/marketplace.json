@@ -1,0 +1,14 @@
+{
+  "name": "kasauti",
+  "owner": {
+    "name": "Kasauti"
+  },
+  "plugins": [
+    {
+      "name": "kasauti",
+      "source": "./plugin",
+      "description": "Checks an agent's blackboard against its source documents."
+    }
+  ],
+  "description": "Kasauti: offline grounding checks for agent blackboards."
+}
