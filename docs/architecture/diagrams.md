@@ -1,6 +1,6 @@
 # Diagrams
 
-Each diagram is given as Mermaid source (renders on GitHub and in most Markdown viewers) and as an SVG in `diagrams/`.
+Each diagram is given as Mermaid source (renders on GitHub and in most Markdown viewers) and as an SVG in `docs/architecture/diagrams/`.
 
 To re-render after editing a `.mmd` file:
 

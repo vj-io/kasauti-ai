@@ -1,1 +1,31 @@
-Populated in the first two hours. See FIRST_2_HOURS.md in the planning package.
+# Reference implementation
+
+The Python files here are the executable specification of Kasauti. `packages/core` must reproduce
+their output exactly; the golden vectors in `golden/` are generated from them. Where
+`docs/architecture/system-design.md` and these files disagree, the files win.
+
+Dependencies: Python 3 standard library for `kasauti.py`; the extractor and the example runners need
+`python-docx` and `openpyxl`.
+
+## Files
+
+| File | What it does | Run |
+|---|---|---|
+| `kasauti.py` | The verifier. `assay(board, docs)` gives per-entry verdicts, the taint trace and a summary. Zero model calls. | `python3 reference/kasauti.py <docs.json> <board.json> [out.json]` |
+| `extract.py` | Turns a folder of `.docx`, `.xlsx` and `.eml` files into segment lists. | `python3 reference/extract.py <dir> <out.json>` |
+| `run_examples.py` | Audits the five example boards and writes one result file per board. | `python3 reference/run_examples.py <irys checkout> <harvey-labs checkout> <out dir>` |
+| `quote_audit.py` | Counts how many observations carry an evidence quote, and how many quotes appear in the cited document. | `python3 reference/quote_audit.py <irys checkout> <harvey-labs checkout> <out.json>` |
+| `revision_sim.py` | Simulates one-clause source revisions and compares span-level anchors with document-level provenance. | `python3 reference/revision_sim.py <irys checkout> <harvey-labs checkout> <out.json>` |
+| `make_golden.py` | Writes the golden vectors in `golden/` from the reference. | `python3 reference/make_golden.py <irys checkout> <harvey-labs checkout> golden` |
+
+To reproduce the published results, run `bash scripts/repro.sh`. It fetches the public inputs into `_work/`,
+runs `run_examples.py`, `quote_audit.py` and `revision_sim.py`, and writes to `bench/results/reference/`.
+`GOLDEN=1 bash scripts/repro.sh` also runs `make_golden.py`. Use that only after a deliberate change to the
+reference, because it rewrites files that are otherwise read-only.
+
+## The one change after import
+
+The reference was imported from the planning package unchanged, then one line of `_fmt` was changed in commit
+`18aaa85`. The original truncated scaled amounts with `int()`. Because `4.1 * 1e6` is `4099999.9999999995`,
+that made "$4.1 million" differ from "$4,100,000". The line now uses `round()`, so both forms give the same
+canonical number. No golden value changed.

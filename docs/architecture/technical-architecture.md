@@ -42,8 +42,8 @@ Everything left of the benchmark harness runs offline with no network and no mod
 | `kasauti` (CLI) | TypeScript | `assay`, `report`, `gate`, `anchors`. | core, extract |
 | `kasauti-mcp` | TypeScript | MCP server exposing Kasauti over stdio. | core, extract, `@modelcontextprotocol/sdk`, `zod` |
 | `report` | TypeScript → one HTML file | Interactive certificate viewer. | Inlined JS and CSS only |
-| `kasauti_ref` | Python | Executable specification. Produces golden vectors. | stdlib, `python-docx`, `openpyxl` |
-| `bench/` | Python | The three benchmark tracks. | `kasauti_ref` or the CLI |
+| `reference/` | Python | Executable specification. Produces golden vectors. | stdlib, `python-docx`, `openpyxl` |
+| `bench/` | Python | The three benchmark tracks. | `reference/` or the CLI |
 | `site/` | Static | Landing page, results, the flagship report. | GitHub Pages |
 
 ### Why TypeScript for the product and Python for the benchmark
@@ -106,7 +106,7 @@ No step calls a model. No step writes to the board.
 | Interface | Consumer | Contract |
 |---|---|---|
 | Library API | Other tools, the PR | `assay(board, sources, options) → AssayResult` |
-| CLI | Humans, CI | `03_architecture/mcp-and-cli-contracts.md` |
+| CLI | Humans, CI | `docs/architecture/mcp-and-cli-contracts.md` |
 | MCP tools | Agents | Same file |
 | Sidecar file | Other forks | `.blackboard/<id>/kasauti.json` |
 | Golden vectors | The port | `golden/*.json` |
