@@ -20,7 +20,7 @@ strong { font-weight: 650; }
 .file { font-weight: 550; }
 
 /* Without scripts the page is one long certificate. With scripts only the first view shows until they have run. */
-@media (scripting: none) { .needs-js { display: none !important; } .view + .view { margin-top: var(--space-20); } }
+@media (scripting: none) { .needs-js { display: none !important; } .key a { pointer-events: none; } .key a .word { text-decoration: none; } .view + .view { margin-top: var(--space-20); } }
 @media (scripting: enabled) { html:not(.ready) .view + .view { display: none; } }
 
 .skip { position: absolute; left: -100vw; padding: var(--space-3) var(--space-4); background: var(--paper); z-index: 1; }
