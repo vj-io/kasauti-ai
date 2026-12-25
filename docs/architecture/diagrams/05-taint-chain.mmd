@@ -1,0 +1,22 @@
+flowchart LR
+  SRC["SOURCE, draft s.2.06(c)<br/>'...an annual administrative agent fee<br/>as set forth in the Fee Letter.'<br/>No amount stated"]
+  E686["e686 observation, iter 0, conf 0.9<br/>'Agent fee is set forth<br/>in the Fee Letter.'"]
+  E260["e260 observation, iter 0, conf 1.0<br/>'...an annual agency fee<br/>of $50,000.'"]
+  E865["e865 analysis, iter 12, conf 0.98<br/>'Section 2.06 specifies an agency fee<br/>of $50,000 ... deviation from $150,000'<br/>README showcase example"]
+  E806["e806 calculation, iter 12, conf 0.98<br/>'$100,000 a year, or $700,000<br/>over the 7-year term'"]
+  E823["e823 analysis, iter 12<br/>'Completeness criterion satisfied:<br/>unauthorised fees identified'"]
+  OUT["Scored deliverable<br/>does NOT mention it<br/>LAB 40/40"]
+  NEXT["Next question from memory<br/>'Any fee deviations?'<br/>would return the phantom finding"]
+  SRC --> E686
+  SRC -. "not in source" .-> E260
+  E260 --> E865 --> E806
+  E260 --> E823
+  E865 -. "left out by synthesis" .-> OUT
+  E865 --> NEXT
+  E806 --> NEXT
+  classDef ok fill:#dff5e1,stroke:#1a7f37,color:#000
+  classDef bad fill:#fde2e2,stroke:#b42318,stroke-width:2px,color:#000
+  classDef src fill:#e7f0ff,stroke:#1f4e9c,color:#000
+  class E686,OUT ok
+  class E260,E865,E806,E823,NEXT bad
+  class SRC src

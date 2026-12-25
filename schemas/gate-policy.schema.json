@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kasauti:schema:gate-policy",
+  "title": "Kasauti gate policy",
+  "type": "object",
+  "properties": {
+    "maxUngrounded": { "type": "integer", "minimum": 0, "default": 0 },
+    "maxTainted": { "type": "integer", "minimum": 0, "default": 0 },
+    "minGroundedPct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "failOnIdCollision": { "type": "boolean", "default": false }
+  },
+  "additionalProperties": false
+}

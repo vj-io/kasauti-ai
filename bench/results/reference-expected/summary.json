@@ -1,0 +1,129 @@
+{
+ "per_example": {
+  "credit-agreement": {
+   "entries": 2400,
+   "observations": 2044,
+   "source_segments": 2343,
+   "observation_verdicts": {
+    "grounded": 1824,
+    "weak": 126,
+    "ungrounded": 77,
+    "unanchored": 11,
+    "misattributed?": 6
+   },
+   "observations_grounded_pct": 89.2,
+   "observations_ungrounded": 77,
+   "tainted_derived_entries": 5,
+   "observations_with_evidence_quote": 52,
+   "entries_sharing_an_id": 1939,
+   "unique_ids": 1197,
+   "supports_edges": 253,
+   "supports_edges_ambiguous_target": 220,
+   "confidence_ge_0_9": 2387,
+   "lab_score": "40/40"
+  },
+  "safe-agreement": {
+   "entries": 390,
+   "observations": 184,
+   "source_segments": 605,
+   "observation_verdicts": {
+    "unanchored": 1,
+    "grounded": 175,
+    "weak": 7,
+    "misattributed?": 1
+   },
+   "observations_grounded_pct": 95.1,
+   "observations_ungrounded": 0,
+   "tainted_derived_entries": 0,
+   "observations_with_evidence_quote": 66,
+   "entries_sharing_an_id": 150,
+   "unique_ids": 305,
+   "supports_edges": 226,
+   "supports_edges_ambiguous_target": 84,
+   "confidence_ge_0_9": 373,
+   "lab_score": "69/69"
+  },
+  "sanctions": {
+   "entries": 520,
+   "observations": 331,
+   "source_segments": 1104,
+   "observation_verdicts": {
+    "grounded": 317,
+    "weak": 11,
+    "ungrounded": 3
+   },
+   "observations_grounded_pct": 95.8,
+   "observations_ungrounded": 3,
+   "tainted_derived_entries": 0,
+   "observations_with_evidence_quote": 122,
+   "entries_sharing_an_id": 216,
+   "unique_ids": 397,
+   "supports_edges": 258,
+   "supports_edges_ambiguous_target": 102,
+   "confidence_ge_0_9": 498,
+   "lab_score": "80/85"
+  },
+  "ucc-liens": {
+   "entries": 538,
+   "observations": 357,
+   "source_segments": 822,
+   "observation_verdicts": {
+    "grounded": 347,
+    "weak": 8,
+    "unanchored": 1,
+    "misattributed?": 1
+   },
+   "observations_grounded_pct": 97.2,
+   "observations_ungrounded": 0,
+   "tainted_derived_entries": 0,
+   "observations_with_evidence_quote": 176,
+   "entries_sharing_an_id": 128,
+   "unique_ids": 471,
+   "supports_edges": 433,
+   "supports_edges_ambiguous_target": 78,
+   "confidence_ge_0_9": 522,
+   "lab_score": "54/59"
+  },
+  "merger-remedies": {
+   "entries": 582,
+   "observations": 316,
+   "source_segments": 1043,
+   "observation_verdicts": {
+    "grounded": 308,
+    "unanchored": 1,
+    "weak": 3,
+    "misattributed?": 4
+   },
+   "observations_grounded_pct": 97.5,
+   "observations_ungrounded": 0,
+   "tainted_derived_entries": 0,
+   "observations_with_evidence_quote": 70,
+   "entries_sharing_an_id": 0,
+   "unique_ids": 582,
+   "supports_edges": 322,
+   "supports_edges_ambiguous_target": 0,
+   "confidence_ge_0_9": 559,
+   "lab_score": "56/61"
+  }
+ },
+ "pooled": {
+  "entries": 4430,
+  "observations": 3232,
+  "source_segments": 5917,
+  "observations_ungrounded": 80,
+  "tainted_derived_entries": 5,
+  "observations_with_evidence_quote": 486,
+  "entries_sharing_an_id": 2433,
+  "unique_ids": 2952,
+  "supports_edges": 1492,
+  "supports_edges_ambiguous_target": 484,
+  "confidence_ge_0_9": 4339,
+  "observation_verdicts": {
+   "grounded": 2971,
+   "weak": 155,
+   "ungrounded": 80,
+   "unanchored": 14,
+   "misattributed?": 12
+  }
+ }
+}

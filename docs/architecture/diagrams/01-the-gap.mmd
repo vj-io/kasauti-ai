@@ -1,0 +1,25 @@
+flowchart LR
+  D["Source documents<br/>contracts, filings, emails"]
+  B["Blackboard<br/>persistent state"]
+  O["Deliverable<br/>memo, report"]
+  N["Next question<br/>answered from state"]
+  D -- "workers read and record" --> B
+  B -- "curation and synthesis" --> O
+  B -- "reuse" --> N
+  subgraph today["Checks that exist today"]
+    C1["verification.py<br/>values survive into the draft"]
+    C2["placement_verifier.py<br/>items land in the right file"]
+    C3["source_claims.py<br/>claims bind to entries"]
+    C4["source_custody.py<br/>cited document name exists"]
+  end
+  C1 -.-> O
+  C2 -.-> O
+  C3 -.-> O
+  C4 -.-> B
+  K["KASAUTI<br/>is the entry's content<br/>in the document's text?"]
+  K == "the missing check" ==> B
+  D -.-> K
+  classDef gap fill:#fde2e2,stroke:#b42318,stroke-width:2px,color:#000
+  classDef state fill:#fff4cc,stroke:#8a6d00,color:#000
+  class K gap
+  class B state

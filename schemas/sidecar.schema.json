@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kasauti:schema:sidecar",
+  "title": "Kasauti sidecar (.blackboard/<id>/kasauti.json)",
+  "type": "object",
+  "required": ["board_id", "assayed_at", "state_sha256", "sources", "entries"],
+  "properties": {
+    "board_id": { "type": "string" },
+    "kasauti_version": { "type": "string" },
+    "assayed_at": { "type": "string", "format": "date-time" },
+    "state_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "sha256", "segments"],
+        "properties": {
+          "name": { "type": "string" },
+          "sha256": { "type": "string" },
+          "segments": {
+            "type": "array",
+            "items": { "type": "object", "required": ["i", "sha256_16"], "properties": { "i": { "type": "integer" }, "sha256_16": { "type": "string", "pattern": "^[0-9a-f]{16}$" } } }
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["id", "verdict", "coverage", "anchors"],
+        "properties": {
+          "id": { "type": "string" },
+          "verdict": { "enum": ["grounded", "weak", "unanchored", "misattributed?", "ungrounded", "tainted", "no_document"] },
+          "coverage": { "type": "number" },
+          "flags": { "type": "array", "items": { "type": "string" } },
+          "anchors": {
+            "type": "array",
+            "items": { "type": "object", "required": ["doc", "i", "sha256_16"], "properties": { "doc": { "type": "string" }, "i": { "type": "integer" }, "sha256_16": { "type": "string" } } }
+          }
+        }
+      }
+    }
+  }
+}

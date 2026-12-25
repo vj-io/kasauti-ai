@@ -1,0 +1,13 @@
+{
+  "name": "@kasauti/core",
+  "version": "0.1.0",
+  "description": "Zero-LLM grounding verification for agent blackboards: was it ever true?",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": { "build": "tsc -b", "test": "node --test test/*.test.mjs" },
+  "dependencies": {},
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

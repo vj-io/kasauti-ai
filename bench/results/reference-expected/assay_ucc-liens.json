@@ -1,0 +1,44 @@
+{
+ "summary": {
+  "entries": 538,
+  "observations": 357,
+  "source_segments": 822,
+  "observation_verdicts": {
+   "grounded": 347,
+   "weak": 8,
+   "unanchored": 1,
+   "misattributed?": 1
+  },
+  "observations_grounded_pct": 97.2,
+  "observations_ungrounded": 0,
+  "tainted_derived_entries": 0,
+  "observations_with_evidence_quote": 176,
+  "entries_sharing_an_id": 128,
+  "unique_ids": 471,
+  "supports_edges": 433,
+  "supports_edges_ambiguous_target": 78,
+  "confidence_ge_0_9": 522,
+  "lab_score": "54/59"
+ },
+ "flagged": [
+  {
+   "index": 461,
+   "id": "e2675",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:2025"
+   ],
+   "tainted_by": [],
+   "worker": "w11_6a00",
+   "iteration": 11,
+   "confidence": 0.98,
+   "source": {
+    "document": "keystone-premium-finance-ucc1.docx",
+    "section": "BOX 5 --- ALTERNATIVE DESIGNATION / ADDITIONAL INFORMATION",
+    "evidence": "Financed Amount: $486,200; Term: 10 months."
+   },
+   "content": "The Keystone Premium Finance Co. loan (OH-2024-0145677) has a 10-month term starting June 15, 2024, implying a maturity date of April 15, 2025."
+  }
+ ]
+}

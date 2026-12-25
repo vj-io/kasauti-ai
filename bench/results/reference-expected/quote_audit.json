@@ -1,0 +1,71 @@
+{
+ "per_example": {
+  "credit-agreement": {
+   "observations": 2044,
+   "with_quote": 52,
+   "quote_status": {
+    "partial": 20,
+    "fuzzy": 11,
+    "exact": 16,
+    "not_found": 5
+   }
+  },
+  "safe-agreement": {
+   "observations": 184,
+   "with_quote": 66,
+   "quote_status": {
+    "exact": 37,
+    "fuzzy": 21,
+    "exact_in_other_document": 1,
+    "partial": 7
+   }
+  },
+  "sanctions": {
+   "observations": 331,
+   "with_quote": 122,
+   "quote_status": {
+    "exact": 99,
+    "partial": 4,
+    "not_found": 6,
+    "fuzzy": 13
+   }
+  },
+  "ucc-liens": {
+   "observations": 357,
+   "with_quote": 176,
+   "quote_status": {
+    "not_found": 7,
+    "exact": 93,
+    "partial": 36,
+    "fuzzy": 39,
+    "exact_in_other_document": 1
+   }
+  },
+  "merger-remedies": {
+   "observations": 316,
+   "with_quote": 70,
+   "quote_status": {
+    "exact": 25,
+    "partial": 17,
+    "fuzzy": 22,
+    "not_found": 6
+   }
+  }
+ },
+ "pooled": {
+  "observations": 3232,
+  "with_quote": 486,
+  "quote_status": {
+   "partial": 84,
+   "fuzzy": 106,
+   "exact": 270,
+   "not_found": 24,
+   "exact_in_other_document": 2
+  },
+  "pct_observations_with_quote": 15.0,
+  "pct_observations_with_exact_quote": 8.4,
+  "pct_quotes_exact": 55.6,
+  "pct_quotes_exact_or_fuzzy": 77.4,
+  "pct_quotes_not_found": 4.9
+ }
+}

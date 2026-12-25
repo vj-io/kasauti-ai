@@ -1,0 +1,17 @@
+{
+  "name": "kasauti-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -b packages/core",
+    "test": "node --test packages/*/test/*.test.mjs",
+    "repro": "bash scripts/repro.sh"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^22.0.0"
+  },
+  "license": "MIT"
+}

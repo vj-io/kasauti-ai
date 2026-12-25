@@ -1,0 +1,84 @@
+// Shared types. See docs/architecture/data-model.md.
+
+export type EntryType = "observation" | "analysis" | "calculation" | "strategy" | "gap";
+
+export type Verdict =
+  | "grounded"
+  | "weak"
+  | "unanchored"
+  | "misattributed?"
+  | "ungrounded"
+  | "tainted"
+  | "no_document";
+
+export interface EntrySource {
+  document: string | null;
+  section: string | null;
+  evidence: string;
+}
+
+/** Internal entry shape. Adapters map both board formats onto this. */
+export interface Entry {
+  /** As found on the board. May be shared by several entries. Never use as a key. */
+  id: string;
+  type: EntryType;
+  content: string;
+  source: EntrySource | null;
+  worker: string;
+  iteration: number;
+  confidence: number | null;
+  status: string;
+  supports: string[];
+}
+
+export interface Board {
+  task: string;
+  entries: Entry[];
+}
+
+/** Document name -> ordered text segments. */
+export type Sources = Record<string, string[]>;
+
+/** [document name, segment index] */
+export type SegmentRef = [string, number];
+
+export interface EntryResult {
+  verdict: Verdict;
+  /** covered / mass, rounded to 3 decimals. Display only; decisions use integers. */
+  coverage: number;
+  anchors: SegmentRef[];
+  alternates: SegmentRef[];
+  flags: string[];
+  /** Canonical number tokens (e.g. "#50000") absent from every source. Sorted. */
+  poison: string[];
+  /** Indexes of the unsupported observations this entry inherits from. Sorted. */
+  tainted_by: number[];
+}
+
+export interface Summary {
+  entries: number;
+  observations: number;
+  source_segments: number;
+  observation_verdicts: Record<string, number>;
+  observations_grounded_pct: number;
+  observations_ungrounded: number;
+  tainted_derived_entries: number;
+  observations_with_evidence_quote: number;
+  entries_sharing_an_id: number;
+  unique_ids: number;
+  supports_edges: number;
+  supports_edges_ambiguous_target: number;
+  confidence_ge_0_9: number;
+}
+
+export interface AssayResult {
+  summary: Summary;
+  entries: EntryResult[];
+}
+
+export interface GatePolicy {
+  maxUngrounded?: number;
+  maxTainted?: number;
+  minGroundedPct?: number;
+  failOnIdCollision?: boolean;
+}

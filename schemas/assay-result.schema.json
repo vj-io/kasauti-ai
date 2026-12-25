@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kasauti:schema:assay-result",
+  "title": "Kasauti AssayResult",
+  "type": "object",
+  "required": ["kasauti_version", "sources", "summary", "entries"],
+  "properties": {
+    "kasauti_version": { "type": "string" },
+    "options": {
+      "type": "object",
+      "properties": {
+        "covGrounded": { "type": "number", "default": 0.6 },
+        "covWeak": { "type": "number", "default": 0.4 },
+        "numberWeight": { "type": "number", "default": 3 },
+        "maxAnchors": { "type": "integer", "default": 3 }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "sha256", "segments"],
+        "properties": {
+          "name": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "segments": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["entries", "observations", "observation_verdicts", "observations_ungrounded", "tainted_derived_entries"],
+      "properties": {
+        "entries": { "type": "integer" },
+        "observations": { "type": "integer" },
+        "source_segments": { "type": "integer" },
+        "observation_verdicts": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "observations_grounded_pct": { "type": "number" },
+        "observations_ungrounded": { "type": "integer" },
+        "tainted_derived_entries": { "type": "integer" },
+        "observations_with_evidence_quote": { "type": "integer" },
+        "entries_sharing_an_id": { "type": "integer" },
+        "unique_ids": { "type": "integer" },
+        "supports_edges": { "type": "integer" },
+        "supports_edges_ambiguous_target": { "type": "integer" },
+        "confidence_ge_0_9": { "type": "integer" }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "id", "verdict", "coverage", "anchors", "flags"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "id": { "type": "string" },
+          "uid": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+          "verdict": { "enum": ["grounded", "weak", "unanchored", "misattributed?", "ungrounded", "tainted", "no_document"] },
+          "coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+          "anchors": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "integer" }], "minItems": 2, "maxItems": 2 } },
+          "alternates": { "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2 } },
+          "flags": { "type": "array", "items": { "type": "string" } },
+          "poison": { "type": "array", "items": { "type": "string" } },
+          "tainted_by": { "type": "array", "items": { "type": "integer" } }
+        }
+      }
+    }
+  }
+}

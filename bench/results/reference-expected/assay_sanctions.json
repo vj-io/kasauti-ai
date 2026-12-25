@@ -1,0 +1,84 @@
+{
+ "summary": {
+  "entries": 520,
+  "observations": 331,
+  "source_segments": 1104,
+  "observation_verdicts": {
+   "grounded": 317,
+   "weak": 11,
+   "ungrounded": 3
+  },
+  "observations_grounded_pct": 95.8,
+  "observations_ungrounded": 3,
+  "tainted_derived_entries": 0,
+  "observations_with_evidence_quote": 122,
+  "entries_sharing_an_id": 216,
+  "unique_ids": 397,
+  "supports_edges": 258,
+  "supports_edges_ambiguous_target": 102,
+  "confidence_ge_0_9": 498,
+  "lab_score": "80/85"
+ },
+ "flagged": [
+  {
+   "index": 269,
+   "id": "e233",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "unknown_document:Clearview KYC Report",
+    "term_absent_from_all_sources:Apex,Viktor"
+   ],
+   "tainted_by": [],
+   "worker": "w1_0451",
+   "iteration": 1,
+   "confidence": 1.0,
+   "source": {
+    "document": "Clearview KYC Report",
+    "section": "UBO Ownership Structure",
+    "evidence": "Viktor Volkov, DOB 12/05/1974, Passport #RU882910, listed on OFAC SDN list."
+   },
+   "content": "UBO identified as 'Viktor Volkov' (100% shareholder of Apex Logistics) matches OFAC SDN list entry ID 99821."
+  },
+  {
+   "index": 270,
+   "id": "e234",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "unknown_document:LC Application / Commercial Invoice",
+    "term_absent_from_all_sources:Apex"
+   ],
+   "tainted_by": [],
+   "worker": "w1_0451",
+   "iteration": 1,
+   "confidence": 0.95,
+   "source": {
+    "document": "LC Application / Commercial Invoice",
+    "section": "Beneficiary Details / Header",
+    "evidence": "LC Application: 'Apex Logistics'; Commercial Invoice #INV-2023-09: 'Apex Global Shipping'."
+   },
+   "content": "The LC application lists 'Apex Logistics' as the beneficiary, but the Commercial Invoice #INV-2023-09 lists 'Apex Global Shipping' as the issuer."
+  },
+  {
+   "index": 273,
+   "id": "e237",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "unknown_document:Vessel Screening Report",
+    "term_absent_from_all_sources:Northern"
+   ],
+   "tainted_by": [],
+   "worker": "w1_0451",
+   "iteration": 1,
+   "confidence": 0.9,
+   "source": {
+    "document": "Vessel Screening Report",
+    "section": "Port Call History",
+    "evidence": "IMO 9123456, Port Call: Sevastopol, Crimea, Date: 14/08/2023."
+   },
+   "content": "The vessel 'MV Northern Star' (IMO 9123456) is flagged in the screening report as having visited a sanctioned port in Crimea on 14/08/2023."
+  }
+ ]
+}

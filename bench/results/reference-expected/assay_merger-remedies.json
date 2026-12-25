@@ -1,0 +1,101 @@
+{
+ "summary": {
+  "entries": 582,
+  "observations": 316,
+  "source_segments": 1043,
+  "observation_verdicts": {
+   "grounded": 308,
+   "unanchored": 1,
+   "weak": 3,
+   "misattributed?": 4
+  },
+  "observations_grounded_pct": 97.5,
+  "observations_ungrounded": 0,
+  "tainted_derived_entries": 0,
+  "observations_with_evidence_quote": 70,
+  "entries_sharing_an_id": 0,
+  "unique_ids": 582,
+  "supports_edges": 322,
+  "supports_edges_ambiguous_target": 0,
+  "confidence_ge_0_9": 559,
+  "lab_score": "56/61"
+ },
+ "flagged": [
+  {
+   "index": 404,
+   "id": "e26329",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:10891"
+   ],
+   "tainted_by": [],
+   "worker": "w5_f4eb",
+   "iteration": 5,
+   "confidence": 0.98,
+   "source": {
+    "document": "proposed-remedies-m11247.docx",
+    "section": "Section III(C)(4)",
+    "evidence": "Remedy C excludes the transfer of BioShield's microbial strain bank (340 strains, $94M R&D). M.10891 (Section 4.1) required transfer of the strain collection."
+   },
+   "content": "M.11247 Remedy C (BioShield) excludes the transfer of the microbial strain bank, which M.10891 explicitly required."
+  },
+  {
+   "index": 441,
+   "id": "e28176",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:85,9876"
+   ],
+   "tainted_by": [],
+   "worker": "w7_83a2",
+   "iteration": 7,
+   "confidence": 0.98,
+   "source": {
+    "document": "proposed-remedies-m11247.docx",
+    "section": "Section III(A)(1)(e)",
+    "evidence": "M.11247 Schedule 2 identifies 14 Key Personnel; M.9876 Section 5.1.2 identifies 85 FTEs."
+   },
+   "content": "M.11247 proposes transferring only 14 Key Personnel, whereas M.9876 required the transfer of 85 FTEs to ensure the divested business could operate as a going concern."
+  },
+  {
+   "index": 464,
+   "id": "e29502",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:34.1"
+   ],
+   "tainted_by": [],
+   "worker": "w8_cb88",
+   "iteration": 8,
+   "confidence": 1.0,
+   "source": {
+    "document": "precedent-m10891-novabio-cropgenix.docx",
+    "section": "Section 3.3",
+    "evidence": "'Behavioral remedies are generally insufficient to address horizontal competition concerns in concentrated markets. Structural remedies, in particular divestitures of viable, standalone businesses, are the benchmark for restoring effective competition.'"
+   },
+   "content": "The Commission's decision in M.10891 established that behavioral remedies are generally insufficient to address horizontal competition concerns in concentrated markets, such as the 34.1% combined share in selective herbicides for cereal crops in M.11247."
+  },
+  {
+   "index": 490,
+   "id": "e31347",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:10234,62"
+   ],
+   "tainted_by": [],
+   "worker": "w10_fc95",
+   "iteration": 10,
+   "confidence": 0.98,
+   "source": {
+    "document": "proposed-remedies-m11247.docx",
+    "section": "Section III(A)(1)(e)",
+    "evidence": "The fourteen (14) Key Personnel identified in Schedule 2... shall be offered employment by the Divestiture Purchaser."
+   },
+   "content": "The CeralGuard divestiture includes only 14 Key Personnel, whereas the M.10234 precedent required the transfer of 62 full-time employees to ensure operational continuity."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  participant U as User
+  participant A as Agent (Claude Code)
+  participant BB as blackboard-mcp
+  participant KS as kasauti-mcp
+  participant FS as .blackboard store
+  U->>A: Analyse these documents
+  A->>BB: bb_create, bb_add_document, bb_add_entries
+  BB->>FS: write state.json
+  A->>KS: ks_assay(blackboard_id)
+  KS->>FS: read state.json
+  KS->>KS: anchor, check, verdict, trace (no model)
+  KS->>FS: write kasauti.json sidecar
+  KS-->>A: 1,824 grounded, 77 unsupported, 5 tainted
+  A->>KS: ks_safe_context(query)
+  KS-->>A: grounded entries with passages, plus withheld list
+  A->>BB: bb_synthesis
+  A-->>U: Answer from verified state, and what could not be verified

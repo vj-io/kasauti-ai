@@ -1,0 +1,11 @@
+flowchart TD
+  S0(["Board + source files"]) --> S1["1. Extract and segment sources<br/>clauses up to 600 characters"]
+  S1 --> G{"Extraction covers<br/>the raw text?"}
+  G -- "no" --> X(["Stop: report extraction gap"])
+  G -- "yes" --> S2["2. Build index<br/>IDF weights, numbers count 3x"]
+  S2 --> S3["3. Anchor each entry<br/>up to 3 segments in the cited document"]
+  S3 --> S4["4. Checks<br/>cited document, numbers,<br/>section references, unseen terms"]
+  S4 --> S5["5. Verdict per entry"]
+  S5 --> S6["6. Trace taint to derived entries"]
+  S6 --> S7["7. Certificate<br/>JSON, Markdown, HTML"]
+  S7 --> E(["AssayResult + sidecar"])

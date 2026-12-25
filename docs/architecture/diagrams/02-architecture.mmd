@@ -1,0 +1,32 @@
+flowchart TB
+  subgraph users["Who uses it"]
+    U1["Maintainer in CI"]
+    U2["Developer in Claude Code or Codex"]
+    U3["Reader of a report"]
+  end
+  subgraph surfaces["Surfaces"]
+    CLI["kasauti CLI<br/>assay, gate, report, anchors"]
+    MCP["kasauti-mcp server<br/>ks_assay, ks_safe_context, ks_gate"]
+    HTML["report.html<br/>single file, offline"]
+  end
+  subgraph core["@kasauti/core: pure functions, zero dependencies"]
+    T["tokens"] --> I["index"] --> A["anchor"] --> C["checks"] --> V["verdict"] --> R["trace"] --> Z["certificate"]
+  end
+  subgraph io["Adapters and extractors"]
+    AD1["MCP state.json"]
+    AD2["Python swarm snapshot"]
+    EX["docx, xlsx, eml, txt, md, pdf text"]
+  end
+  U1 --> CLI
+  U2 --> MCP
+  U3 --> HTML
+  CLI --> core
+  MCP --> core
+  core --> HTML
+  io --> core
+  SC[("kasauti.json sidecar<br/>anchors, verdicts, hashes")]
+  MCP --> SC
+  CLI --> SC
+  SC -. "read by" .-> F["Other tools<br/>PR 51, PR 52, PR 56"]
+  BENCH["Benchmark harness in Python<br/>tracks A, B, C"] --> CLI
+  REF["Python reference<br/>executable specification"] -. "golden vectors" .-> core

@@ -1,0 +1,69 @@
+{
+ "credit-agreement": {
+  "entries": 2400,
+  "trials": 300,
+  "span_mean": 0.0014375,
+  "span_median": 0.0004166666666666667,
+  "span_p95": 0.005833333333333334,
+  "doc_mean": 0.5808125000000001,
+  "doc_median": 0.895,
+  "reduction_x": 404.0,
+  "unanchorable": 118
+ },
+ "targeted_margin_revision": {
+  "changed_segments": 2,
+  "changed_chars": 642,
+  "corpus_chars": 411515,
+  "document_level": 2148,
+  "span_level": 32,
+  "token_level": 14,
+  "auto_revalidated": 18,
+  "repair_context_chars": 2799,
+  "input_reduction_x": 147,
+  "tokens_used_to_build_board": 1737800
+ },
+ "safe-agreement": {
+  "entries": 390,
+  "trials": 300,
+  "span_mean": 0.0034017094017094016,
+  "span_median": 0.002564102564102564,
+  "span_p95": 0.01282051282051282,
+  "doc_mean": 0.1643931623931624,
+  "doc_median": 0.18461538461538463,
+  "reduction_x": 48.3,
+  "unanchorable": 92
+ },
+ "sanctions": {
+  "entries": 520,
+  "trials": 300,
+  "span_mean": 0.0020128205128205133,
+  "span_median": 0.0,
+  "span_p95": 0.009615384615384616,
+  "doc_mean": 0.1422051282051282,
+  "doc_median": 0.12115384615384615,
+  "reduction_x": 70.6,
+  "unanchorable": 37
+ },
+ "ucc-liens": {
+  "entries": 538,
+  "trials": 300,
+  "span_mean": 0.005043370508054522,
+  "span_median": 0.0018587360594795538,
+  "span_p95": 0.024163568773234202,
+  "doc_mean": 0.08493804213135067,
+  "doc_median": 0.08921933085501858,
+  "reduction_x": 16.8,
+  "unanchorable": 61
+ },
+ "merger-remedies": {
+  "entries": 582,
+  "trials": 300,
+  "span_mean": 0.0016781214203894616,
+  "span_median": 0.0,
+  "span_p95": 0.006872852233676976,
+  "doc_mean": 0.14965635738831615,
+  "doc_median": 0.1323024054982818,
+  "reduction_x": 89.2,
+  "unanchorable": 68
+ }
+}

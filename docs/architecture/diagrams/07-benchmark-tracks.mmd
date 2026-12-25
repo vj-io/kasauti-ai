@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph A["Track A: hygiene of published boards"]
+    A1["Published boards<br/>5 now, release next"] --> A2["Assay"] --> A3["Rates per board<br/>precision sample of 100"]
+  end
+  subgraph B["Track B: seeded fabrications"]
+    B1["Clean grounded observations"] --> B2["Inject known errors<br/>plus controls"] --> B3["Recall and<br/>false-positive rate"]
+  end
+  subgraph C["Track C: poisoned follow-up"]
+    C1["20 frozen questions"] --> C2["raw board vs safe context<br/>vs full read"] --> C3["Invented items<br/>abstention, tokens"]
+  end
+  subgraph P["Probe: absent-content traps"]
+    P1["10 documents that cite<br/>a missing schedule"] --> P2["Irys app, ChatGPT,<br/>Claude, Gemini"] --> P3["abstains, hedges,<br/>or invents"]
+  end
+  A3 --> R["Results page and article"]
+  B3 --> R
+  C3 --> R
+  P3 --> R

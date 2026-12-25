@@ -1,0 +1,14 @@
+flowchart TB
+  subgraph row1["At rest: was it ever true?"]
+    direction LR
+    Q1["Does not read the source<br/>PR 56 bb_audit<br/>blackboard-doctor<br/>source_custody.py"]
+    Q2["Reads the source<br/>KASAUTI"]
+  end
+  subgraph row2["After a change: is it still true?"]
+    direction LR
+    Q3["Does not read the source<br/>file fingerprints"]
+    Q4["Reads the source<br/>PR 52 Live Witness<br/>PR 51 document versions"]
+  end
+  Q2 == "supplies anchors" ==> Q4
+  classDef us fill:#fde2e2,stroke:#b42318,stroke-width:2px,color:#000
+  class Q2 us

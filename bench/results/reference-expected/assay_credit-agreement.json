@@ -1,0 +1,1794 @@
+{
+ "summary": {
+  "entries": 2400,
+  "observations": 2044,
+  "source_segments": 2343,
+  "observation_verdicts": {
+   "grounded": 1824,
+   "weak": 126,
+   "ungrounded": 77,
+   "unanchored": 11,
+   "misattributed?": 6
+  },
+  "observations_grounded_pct": 89.2,
+  "observations_ungrounded": 77,
+  "tainted_derived_entries": 5,
+  "observations_with_evidence_quote": 52,
+  "entries_sharing_an_id": 1939,
+  "unique_ids": 1197,
+  "supports_edges": 253,
+  "supports_edges_ambiguous_target": 220,
+  "confidence_ge_0_9": 2387,
+  "lab_score": "40/40"
+ },
+ "flagged": [
+  {
+   "index": 108,
+   "id": "e256",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:250000"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 2.06            Commitment Fee; Other Fees",
+    "evidence": ""
+   },
+   "content": "The arrangement fee is $250,000."
+  },
+  {
+   "index": 109,
+   "id": "e257",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:125000"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 2.06            Commitment Fee; Other Fees",
+    "evidence": ""
+   },
+   "content": "The arrangement fee is payable in two equal installments of $125,000."
+  },
+  {
+   "index": 112,
+   "id": "e260",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:50000"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 2.06            Commitment Fee; Other Fees",
+    "evidence": ""
+   },
+   "content": "The Borrower shall pay to the Administrative Agent an annual agency fee of $50,000."
+  },
+  {
+   "index": 383,
+   "id": "e1040",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:1500000"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.07            Transactions with Affiliates",
+    "evidence": ""
+   },
+   "content": "Exception (d): Transactions pursuant to the Management Services Agreement are permitted, provided such payments do not exceed $1,500,000 in any fiscal year."
+  },
+  {
+   "index": 414,
+   "id": "e556",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.15",
+    "number_absent_from_all_sources:6.15"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 14: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.15."
+  },
+  {
+   "index": 415,
+   "id": "e557",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.16",
+    "number_absent_from_all_sources:6.16"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 15: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.16."
+  },
+  {
+   "index": 416,
+   "id": "e558",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.17",
+    "number_absent_from_all_sources:6.17",
+    "number_only_in_other_doc:16"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 16: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.17."
+  },
+  {
+   "index": 417,
+   "id": "e559",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.18",
+    "number_absent_from_all_sources:6.18",
+    "number_only_in_other_doc:17"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 17: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.18."
+  },
+  {
+   "index": 418,
+   "id": "e560",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.19",
+    "number_absent_from_all_sources:6.19"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 18: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.19."
+  },
+  {
+   "index": 419,
+   "id": "e561",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.20",
+    "number_absent_from_all_sources:6.2",
+    "number_only_in_other_doc:19"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 19: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.20."
+  },
+  {
+   "index": 420,
+   "id": "e562",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.21",
+    "number_absent_from_all_sources:6.21"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 20: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.21."
+  },
+  {
+   "index": 421,
+   "id": "e563",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.22",
+    "number_absent_from_all_sources:6.22",
+    "number_only_in_other_doc:21"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 21: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.22."
+  },
+  {
+   "index": 422,
+   "id": "e564",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.23",
+    "number_absent_from_all_sources:6.23"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 22: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.23."
+  },
+  {
+   "index": 423,
+   "id": "e565",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.24",
+    "number_absent_from_all_sources:6.24",
+    "number_only_in_other_doc:23"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 0.98,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 23: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.24."
+  },
+  {
+   "index": 424,
+   "id": "e566",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:24"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 0.98,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 24: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.25."
+  },
+  {
+   "index": 425,
+   "id": "e567",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.26"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 25: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.26."
+  },
+  {
+   "index": 426,
+   "id": "e568",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.27",
+    "number_absent_from_all_sources:6.27",
+    "number_only_in_other_doc:26"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 26: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.27."
+  },
+  {
+   "index": 427,
+   "id": "e569",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.28",
+    "number_absent_from_all_sources:6.28",
+    "number_only_in_other_doc:27"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 27: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.28."
+  },
+  {
+   "index": 428,
+   "id": "e570",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.29",
+    "number_absent_from_all_sources:6.29"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 28: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.29."
+  },
+  {
+   "index": 429,
+   "id": "e571",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.30",
+    "number_absent_from_all_sources:6.3",
+    "number_only_in_other_doc:29"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 29: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.30."
+  },
+  {
+   "index": 430,
+   "id": "e572",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.31",
+    "number_absent_from_all_sources:6.31"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 30: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.31."
+  },
+  {
+   "index": 431,
+   "id": "e573",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.32",
+    "number_absent_from_all_sources:6.32"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 31: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.32."
+  },
+  {
+   "index": 432,
+   "id": "e574",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.33",
+    "number_absent_from_all_sources:6.33",
+    "number_only_in_other_doc:32"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 32: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.33."
+  },
+  {
+   "index": 433,
+   "id": "e575",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.34",
+    "number_absent_from_all_sources:6.34",
+    "number_only_in_other_doc:33"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 33: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.34."
+  },
+  {
+   "index": 434,
+   "id": "e576",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.35",
+    "number_absent_from_all_sources:6.35"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 34: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.35."
+  },
+  {
+   "index": 435,
+   "id": "e577",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.36",
+    "number_absent_from_all_sources:6.36",
+    "number_only_in_other_doc:35"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 35: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.36."
+  },
+  {
+   "index": 436,
+   "id": "e578",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.37",
+    "number_absent_from_all_sources:6.37",
+    "number_only_in_other_doc:36"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 36: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.37."
+  },
+  {
+   "index": 437,
+   "id": "e579",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.38",
+    "number_absent_from_all_sources:6.38",
+    "number_only_in_other_doc:37"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 37: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.38."
+  },
+  {
+   "index": 438,
+   "id": "e580",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.39",
+    "number_absent_from_all_sources:6.39",
+    "number_only_in_other_doc:38"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 38: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.39."
+  },
+  {
+   "index": 439,
+   "id": "e581",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.40",
+    "number_absent_from_all_sources:6.4",
+    "number_only_in_other_doc:39"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 39: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.40."
+  },
+  {
+   "index": 440,
+   "id": "e582",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.41",
+    "number_absent_from_all_sources:6.41",
+    "number_only_in_other_doc:40"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 40: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.41."
+  },
+  {
+   "index": 441,
+   "id": "e583",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.42",
+    "number_absent_from_all_sources:6.42",
+    "number_only_in_other_doc:41"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 41: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.42."
+  },
+  {
+   "index": 442,
+   "id": "e584",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.43",
+    "number_absent_from_all_sources:6.43",
+    "number_only_in_other_doc:42"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 42: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.43."
+  },
+  {
+   "index": 443,
+   "id": "e585",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.44",
+    "number_absent_from_all_sources:6.44",
+    "number_only_in_other_doc:43"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 43: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.44."
+  },
+  {
+   "index": 444,
+   "id": "e586",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.45",
+    "number_absent_from_all_sources:6.45",
+    "number_only_in_other_doc:44"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 44: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.45."
+  },
+  {
+   "index": 445,
+   "id": "e587",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.46",
+    "number_absent_from_all_sources:6.46",
+    "number_only_in_other_doc:45"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 45: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.46."
+  },
+  {
+   "index": 446,
+   "id": "e588",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.47",
+    "number_absent_from_all_sources:6.47",
+    "number_only_in_other_doc:46"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 46: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.47."
+  },
+  {
+   "index": 447,
+   "id": "e589",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.48",
+    "number_absent_from_all_sources:6.48",
+    "number_only_in_other_doc:47"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 47: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.48."
+  },
+  {
+   "index": 448,
+   "id": "e590",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.49",
+    "number_absent_from_all_sources:6.49",
+    "number_only_in_other_doc:48"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 48: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.49."
+  },
+  {
+   "index": 449,
+   "id": "e591",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.50",
+    "number_absent_from_all_sources:6.5",
+    "number_only_in_other_doc:49"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 49: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.50."
+  },
+  {
+   "index": 450,
+   "id": "e592",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.51",
+    "number_absent_from_all_sources:6.51"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 50: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.51."
+  },
+  {
+   "index": 451,
+   "id": "e593",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.52",
+    "number_absent_from_all_sources:6.52",
+    "number_only_in_other_doc:51"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 51: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.52."
+  },
+  {
+   "index": 452,
+   "id": "e594",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.53",
+    "number_absent_from_all_sources:6.53",
+    "number_only_in_other_doc:52"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 52: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.53."
+  },
+  {
+   "index": 453,
+   "id": "e595",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.54",
+    "number_absent_from_all_sources:6.54",
+    "number_only_in_other_doc:53"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 53: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.54."
+  },
+  {
+   "index": 454,
+   "id": "e596",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.55",
+    "number_absent_from_all_sources:6.55",
+    "number_only_in_other_doc:54"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 54: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.55."
+  },
+  {
+   "index": 455,
+   "id": "e597",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.56",
+    "number_absent_from_all_sources:6.56"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 55: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.56."
+  },
+  {
+   "index": 456,
+   "id": "e598",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.57",
+    "number_absent_from_all_sources:6.57"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 56: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.57."
+  },
+  {
+   "index": 457,
+   "id": "e599",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.58",
+    "number_absent_from_all_sources:6.58",
+    "number_only_in_other_doc:57"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 57: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.58."
+  },
+  {
+   "index": 458,
+   "id": "e600",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.59",
+    "number_absent_from_all_sources:6.59",
+    "number_only_in_other_doc:58"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 58: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.59."
+  },
+  {
+   "index": 459,
+   "id": "e601",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.60",
+    "number_absent_from_all_sources:6.6"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 59: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.60."
+  },
+  {
+   "index": 460,
+   "id": "e602",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.61",
+    "number_absent_from_all_sources:6.61"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 60: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.61."
+  },
+  {
+   "index": 461,
+   "id": "e603",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "nonexistent_ref:Section 6.62",
+    "number_absent_from_all_sources:6.62",
+    "number_only_in_other_doc:61"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 6.10            Sale and Leaseback Transactions",
+    "evidence": ""
+   },
+   "content": "Exception 61: Sale and Leaseback Transactions are permitted if the transaction is permitted under Section 6.62."
+  },
+  {
+   "index": 1243,
+   "id": "e598",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:16"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 4.01                       Closing Date Conditions Checklist",
+    "evidence": ""
+   },
+   "content": "Item 16: Receipt of unaudited interim financial statements for the most recent quarter."
+  },
+  {
+   "index": 1244,
+   "id": "e599",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:17"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 4.01                       Closing Date Conditions Checklist",
+    "evidence": ""
+   },
+   "content": "Item 17: Pro forma balance sheet reflecting the Transactions."
+  },
+  {
+   "index": 1246,
+   "id": "e601",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:19"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 4.01                       Closing Date Conditions Checklist",
+    "evidence": ""
+   },
+   "content": "Item 19: Accuracy of all representations and warranties in the Credit Agreement."
+  },
+  {
+   "index": 1269,
+   "id": "e784",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:150000000,2028,7.5"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 1: $150,000,000 aggregate principal amount of 7.50% Senior Secured Notes due 2028 issued by Ridgeline Manufacturing Group LLC."
+  },
+  {
+   "index": 1271,
+   "id": "e786",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:12500",
+    "term_absent_from_all_sources:Caterpillar"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 3: Equipment lease obligation with Caterpillar Financial Services Corporation, monthly payments of $12,500, expiring December 31, 2026."
+  },
+  {
+   "index": 1274,
+   "id": "e789",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:50000,750000",
+    "term_absent_from_all_sources:Dell"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 6: $750,000 capital lease obligation with Dell Financial Services, quarterly payments of $50,000, maturing September 30, 2025."
+  },
+  {
+   "index": 1275,
+   "id": "e790",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:1200000"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 7: $1,200,000 promissory note payable to former shareholders of Ridgeline Manufacturing Group LLC, 4.00% interest, due December 31, 2024."
+  },
+  {
+   "index": 1276,
+   "id": "e791",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:3500000"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 8: $3,500,000 industrial revenue bond issued by the State of Texas, 3.25% interest, maturing July 1, 2030."
+  },
+  {
+   "index": 1277,
+   "id": "e792",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:2027,6.5",
+    "term_absent_from_all_sources:Ford"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 9: $500,000 vehicle financing agreement with Ford Motor Credit Company, 6.50% interest, maturing March 31, 2027."
+  },
+  {
+   "index": 1278,
+   "id": "e793",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:2027,350",
+    "term_absent_from_all_sources:Chase"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 10: $10,000,000 term loan facility with JPMorgan Chase Bank, N.A., interest rate SOFR + 350 bps, maturing December 31, 2027."
+  },
+  {
+   "index": 1279,
+   "id": "e794",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:250000"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 11: $250,000 unsecured loan from Hawthorne Capital Management LLC, non-interest bearing, due on demand."
+  },
+  {
+   "index": 1280,
+   "id": "e795",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:1500000",
+    "number_only_in_other_doc:5.75",
+    "term_absent_from_all_sources:Siemens"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 12: $1,500,000 equipment financing with Siemens Financial Services, Inc., 5.75% interest, maturing June 30, 2026."
+  },
+  {
+   "index": 1281,
+   "id": "e796",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:800000",
+    "term_absent_from_all_sources:August"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 13: $800,000 revolving line of credit with PNC Bank, N.A., interest rate Prime + 1.00%, maturing August 15, 2025."
+  },
+  {
+   "index": 1282,
+   "id": "e797",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:4000000",
+    "term_absent_from_all_sources:January"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 14: $4,000,000 subordinated debt held by Hawthorne Capital Partners, 10.00% PIK interest, maturing January 1, 2032."
+  },
+  {
+   "index": 1283,
+   "id": "e798",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:600000",
+    "number_only_in_other_doc:36",
+    "term_absent_from_all_sources:Oracle"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 15: $600,000 software license financing with Oracle America, Inc., 0% interest, 36 monthly installments ending December 2025."
+  },
+  {
+   "index": 1284,
+   "id": "e799",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:2035,2200000",
+    "number_only_in_other_doc:16,4.5",
+    "term_absent_from_all_sources:October"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 16: $2,200,000 real estate mortgage with Bank of America, N.A., 4.50% interest, maturing October 31, 2035."
+  },
+  {
+   "index": 1285,
+   "id": "e800",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:300000",
+    "number_only_in_other_doc:17",
+    "term_absent_from_all_sources:American"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 17: $300,000 credit card facility with American Express, variable interest rate, due monthly."
+  },
+  {
+   "index": 1286,
+   "id": "e801",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:5.25,900000"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 18: $900,000 construction loan with Regions Bank, 5.25% interest, maturing May 1, 2026."
+  },
+  {
+   "index": 1287,
+   "id": "e802",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:1100000,4.75",
+    "number_only_in_other_doc:19",
+    "term_absent_from_all_sources:November"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 19: $1,100,000 equipment lease with HP Financial Services, 4.75% interest, maturing November 30, 2026."
+  },
+  {
+   "index": 1288,
+   "id": "e803",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:450000"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.01                       Existing Indebtedness",
+    "evidence": ""
+   },
+   "content": "Item 20: $450,000 working capital loan from Ridgeline Manufacturing Group LLC to HC Ridgeline Holdings, 3.00% interest, due December 31, 2025."
+  },
+  {
+   "index": 1290,
+   "id": "e615",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:2019,4521",
+    "term_absent_from_all_sources:National"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.02                       Existing Liens",
+    "evidence": ""
+   },
+   "content": "Item 1: UCC-1 Financing Statement filed by First National Bank against Ridgeline Manufacturing Group, LLC, dated March 12, 2019, File No. 2019-004521."
+  },
+  {
+   "index": 1291,
+   "id": "e616",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:2020,88921",
+    "term_absent_from_all_sources:Corp,Leasing,Machinery"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.02                       Existing Liens",
+    "evidence": ""
+   },
+   "content": "Item 2: Security Interest in favor of Equipment Leasing Corp. regarding CNC Machinery, recorded June 5, 2020, UCC-1 File No. 2020-88921."
+  },
+  {
+   "index": 1293,
+   "id": "e618",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:2021",
+    "term_absent_from_all_sources:November"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.02                       Existing Liens",
+    "evidence": ""
+   },
+   "content": "Item 4: Lien on intellectual property assets held by TechPatent Holdings, LLC, pursuant to Security Agreement dated November 20, 2021."
+  },
+  {
+   "index": 1294,
+   "id": "e619",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:2017",
+    "term_absent_from_all_sources:August,Memphis"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.02                       Existing Liens",
+    "evidence": ""
+   },
+   "content": "Item 5: Statutory landlord lien on the warehouse facility at 1200 Logistics Drive, Memphis, TN, per lease agreement dated August 1, 2017."
+  },
+  {
+   "index": 1295,
+   "id": "e620",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:11034",
+    "term_absent_from_all_sources:Trucks"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.02                       Existing Liens",
+    "evidence": ""
+   },
+   "content": "Item 6: Purchase Money Security Interest (PMSI) held by HeavyDuty Trucks, Inc. on fleet vehicles, UCC-1 File No. 2022-11034."
+  },
+  {
+   "index": 1296,
+   "id": "e621",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:45200",
+    "term_absent_from_all_sources:February,Illinois"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.02                       Existing Liens",
+    "evidence": ""
+   },
+   "content": "Item 7: Tax lien filed by the State of Illinois Department of Revenue against Ridgeline Manufacturing Group, LLC, dated February 10, 2023, for $45,200."
+  },
+  {
+   "index": 1297,
+   "id": "e622",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:2021"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.02                       Existing Liens",
+    "evidence": ""
+   },
+   "content": "Item 8: Lien on inventory in favor of SupplyChain Finance Partners, LLC, pursuant to Inventory Financing Agreement dated May 14, 2021."
+  },
+  {
+   "index": 1298,
+   "id": "e623",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:125000"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.02                       Existing Liens",
+    "evidence": ""
+   },
+   "content": "Item 9: Mechanic's lien filed by BuildRight Construction, Inc. regarding facility expansion, dated September 30, 2023, in the amount of $125,000."
+  },
+  {
+   "index": 1299,
+   "id": "e624",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:2019",
+    "term_absent_from_all_sources:October"
+   ],
+   "tainted_by": [],
+   "worker": "reader_draft-credit-agreeme",
+   "iteration": 0,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Schedule 6.02                       Existing Liens",
+    "evidence": ""
+   },
+   "content": "Item 10: Security interest in favor of Global Bank N.A. on all deposit accounts, per Control Agreement dated October 5, 2019."
+  },
+  {
+   "index": 2112,
+   "id": "e26",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:4.5"
+   ],
+   "tainted_by": [],
+   "worker": "w1_8e70",
+   "iteration": 1,
+   "confidence": 1.0,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 2.05",
+    "evidence": "The Applicable Rate for Term Loan B shall be 4.50% per annum for SOFR Loans."
+   },
+   "content": "Term Loan B interest rate margin is defined as 4.50% per annum for SOFR Loans."
+  },
+  {
+   "index": 2114,
+   "id": "e28",
+   "type": "observation",
+   "verdict": "ungrounded",
+   "flags": [
+    "number_absent_from_all_sources:99"
+   ],
+   "tainted_by": [],
+   "worker": "w1_8e70",
+   "iteration": 1,
+   "confidence": 0.98,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": "Section 2.01",
+    "evidence": "The Term Loan B shall be issued at an original issue discount of 1.00% (99.00% of par)."
+   },
+   "content": "Term Loan B OID is 99.00% of par value."
+  },
+  {
+   "index": 2351,
+   "id": "e863",
+   "type": "analysis",
+   "verdict": "tainted",
+   "flags": [
+    "number_absent_from_all_sources:250000",
+    "number_only_in_other_doc:1.75,6125000"
+   ],
+   "tainted_by": [
+    "e256"
+   ],
+   "worker": "flash35_analyst",
+   "iteration": 12,
+   "confidence": 0.98,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": null,
+    "evidence": ""
+   },
+   "content": "Section 2.06 of the draft credit agreement specifies an arrangement fee of $250,000 payable in two installments. This directly conflicts with the Commitment Letter, which dictates an Arrangement Fee of 1.75% of the aggregate TLB principal ($350,000,000), totaling $6,125,000, payable on the Closing Date. This massive discrepancy must be reconciled."
+  },
+  {
+   "index": 2353,
+   "id": "e865",
+   "type": "analysis",
+   "verdict": "tainted",
+   "flags": [
+    "number_absent_from_all_sources:50000",
+    "number_only_in_other_doc:150000"
+   ],
+   "tainted_by": [
+    "e260"
+   ],
+   "worker": "flash35_analyst",
+   "iteration": 12,
+   "confidence": 0.98,
+   "source": {
+    "document": "draft-credit-agreement.docx",
+    "section": null,
+    "evidence": ""
+   },
+   "content": "Section 2.06 of the draft credit agreement specifies an annual agency fee of $50,000. This is a deviation from the Commitment Letter, which requires an Administrative Agent Fee of $150,000 per annum, payable annually in advance."
+  },
+  {
+   "index": 2363,
+   "id": "e804",
+   "type": "calculation",
+   "verdict": "tainted",
+   "flags": [],
+   "tainted_by": [
+    "e256"
+   ],
+   "worker": "state_conversion_reviewer",
+   "iteration": 12,
+   "confidence": 0.98,
+   "source": null,
+   "content": "The draft credit agreement Section 2.06 specifies an arrangement fee of $250,000, whereas the Commitment Letter mandates an Arrangement Fee of 1.75% of the $350,000,000 Term Loan B ($6,125,000). This represents an under-drafting of $5,875,000, which, while commercially favorable to the Borrower, is a major deviation that the Lender will inevitably seek to correct."
+  },
+  {
+   "index": 2365,
+   "id": "e806",
+   "type": "calculation",
+   "verdict": "tainted",
+   "flags": [],
+   "tainted_by": [
+    "e260"
+   ],
+   "worker": "state_conversion_reviewer",
+   "iteration": 12,
+   "confidence": 0.98,
+   "source": null,
+   "content": "The draft credit agreement Section 2.06 specifies an annual agency fee of $50,000, whereas the Commitment Letter requires an Administrative Agent Fee of $150,000 per annum. This represents a discrepancy of $100,000 per annum, or $700,000 over the 7-year life of the Term Loan B."
+  },
+  {
+   "index": 2398,
+   "id": "e823",
+   "type": "analysis",
+   "verdict": "tainted",
+   "flags": [],
+   "tainted_by": [
+    "e256",
+    "e260"
+   ],
+   "worker": "plan_coverage",
+   "iteration": 12,
+   "confidence": 0.85,
+   "source": null,
+   "content": "Completeness criterion c5 satisfied: Identification of any unauthorized fees or structural changes not contemplated in the commitment documents.. Basis: The analytical state identifies several unauthorized fees and structural changes not contemplated in the commitment documents. These include an unauthorized 0.50% SOFR floor on the Revolving Credit Facility (representing up to $375,000/year in excess interest), significant fee discrepancies (under-drafted arrangement fee of $250k vs $6.125M, upfront fee of 1.00% vs 2.00%, and agency fee of $50k vs $150k), a reduced minimum assignment amount for Revolving Commitments ($1M vs $5M), the omission of the MFN protection clause, the complete absence of Article VI (Negative Covenants), and unauthorized economic changes (25 bps increase in TLB margin and tighter springing covenant trigger) that violate the 'no-flex' confirmation.. Evidence: Entries e803, e804, e805, e806, e807, e810, e811, e812, e813, and e866 detail these unauthorized fees and structural deviations between the draft credit agreement and the commitment documents."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "summary": {
+  "entries": 390,
+  "observations": 184,
+  "source_segments": 605,
+  "observation_verdicts": {
+   "unanchored": 1,
+   "grounded": 175,
+   "weak": 7,
+   "misattributed?": 1
+  },
+  "observations_grounded_pct": 95.1,
+  "observations_ungrounded": 0,
+  "tainted_derived_entries": 0,
+  "observations_with_evidence_quote": 66,
+  "entries_sharing_an_id": 150,
+  "unique_ids": 305,
+  "supports_edges": 226,
+  "supports_edges_ambiguous_target": 84,
+  "confidence_ge_0_9": 373,
+  "lab_score": "69/69"
+ },
+ "flagged": [
+  {
+   "index": 286,
+   "id": "e232",
+   "type": "observation",
+   "verdict": "misattributed?",
+   "flags": [
+    "number_only_in_other_doc:3.5"
+   ],
+   "tainted_by": [],
+   "worker": "w9_960c",
+   "iteration": 9,
+   "confidence": 1.0,
+   "source": {
+    "document": "counsel-email-thread.eml",
+    "section": "Priya Suresh email (Feb 3, 2025)",
+    "evidence": "I'll provide the details in the disclosure schedule rather than in this email, but I can tell you these are informal and not documented in any written agreement. No equity incentive plan has been adopted."
+   },
+   "content": "The Company has committed to disclosing the 3.5% verbal equity commitments in the capitalization representation disclosure schedule, but these remain non-binding and informal."
+  }
+ ]
+}

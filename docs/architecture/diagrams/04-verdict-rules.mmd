@@ -1,0 +1,26 @@
+flowchart TD
+  A(["Entry"]) --> B{"Names a document?"}
+  B -- "no" --> V0["no_document"]
+  B -- "yes" --> B2{"Document found<br/>among the sources?"}
+  B2 -- "no, and it is an observation" --> V1["ungrounded"]
+  B2 -- "no, derived entry" --> V0
+  B2 -- "yes" --> C{"Observation with a number<br/>or section reference<br/>found in NO source?"}
+  C -- "yes, and not derivable<br/>from its other numbers" --> V1
+  C -- "no" --> D{"Observation with a number<br/>found only in a<br/>different document?"}
+  D -- "yes" --> V2["misattributed?"]
+  D -- "no" --> E{"Anchor coverage"}
+  E -- "0.6 or more" --> F{"Observation with a capitalised<br/>term found in no source?"}
+  F -- "no" --> V3["grounded"]
+  F -- "yes" --> V4["weak"]
+  E -- "0.4 to 0.6" --> V4
+  E -- "below 0.4" --> V5["unanchored"]
+  V3 --> T{"Derived entry that restates<br/>an unsupported value?"}
+  V4 --> T
+  V5 --> T
+  T -- "yes" --> V6["tainted"]
+  classDef bad fill:#fde2e2,stroke:#b42318,stroke-width:2px,color:#000
+  classDef warn fill:#fff4cc,stroke:#8a6d00,color:#000
+  classDef ok fill:#dff5e1,stroke:#1a7f37,color:#000
+  class V1,V6 bad
+  class V2,V4,V5,V0 warn
+  class V3 ok
