@@ -70,11 +70,11 @@ test("hostile text cannot leave its element", () => {
 });
 
 test("both chains run from the unsupported fact to the last conclusion", () => {
-  const line = (step) => [step.index, ...step.children.flatMap(line)];
-  const id = (i) => flagship.board.entries[i].id;
-  const trees = chains(context(flagship)).map(line);
-  assert.deepEqual(trees, [[108, 2351, 2363, 2398], [112, 2353, 2365, 2398]]);
-  assert.deepEqual(trees.map((t) => t.slice(0, 3).map(id)), [["e256", "e863", "e804"], ["e260", "e865", "e806"]]);
+  const nested = (step) => [`${flagship.board.entries[step.index].id} #${step.index}`, ...step.children.map(nested)];
+  assert.deepEqual(chains(context(flagship)).map(nested), [
+    ["e256 #108", ["e863 #2351", ["e804 #2363", ["e823 #2398"]]]],
+    ["e260 #112", ["e865 #2353", ["e806 #2365", ["e823 #2398"]]]],
+  ]);
 });
 
 test("a long or circular chain is cut to a readable depth and loses no step", () => {

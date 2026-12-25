@@ -20,7 +20,7 @@ strong { font-weight: 650; }
 .file { font-weight: 550; }
 
 /* Without scripts the page is one long certificate. With scripts only the first view shows until they have run. */
-@media (scripting: none) { .needs-js { display: none !important; } .view + .view { margin-top: var(--space-20); } }
+@media (scripting: none) { .needs-js { display: none !important; } .key a { pointer-events: none; } .key a .word { text-decoration: none; } .view + .view { margin-top: var(--space-20); } }
 @media (scripting: enabled) { html:not(.ready) .view + .view { display: none; } }
 
 .skip { position: absolute; left: -100vw; padding: var(--space-3) var(--space-4); background: var(--paper); z-index: 1; }
@@ -65,7 +65,7 @@ mark { background: none; color: inherit; }
 .supported .stone .m-found { color: var(--grounded); }
 .m-missing, .m-elsewhere, .m-unseen { color: var(--refuted); font-weight: 650; text-decoration: underline 0.18em dotted; text-underline-offset: 0.2em; }
 .m-unseen { color: var(--weak); }
-.tag { font: 500 var(--text-s)/1.2 var(--voice-memory); color: var(--refuted); }
+.tag { font: 500 var(--text-s)/1.2 var(--voice-memory); color: var(--refuted); display: inline-block; } /* moves to the next line whole, and still wraps where the panel is narrower than it */
 .m-unseen + .tag { color: var(--weak); }
 
 /* The slab */

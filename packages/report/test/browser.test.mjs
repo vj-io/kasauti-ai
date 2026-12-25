@@ -5,7 +5,8 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { build } from "esbuild";
 import { chromium } from "playwright";
 import { assay } from "@kasauti/core";
 import { renderReport } from "../dist/index.js";
@@ -307,7 +308,7 @@ test("without JavaScript the certificate is still there, and its links work", { 
   for (const text of ["77 of 2,044 remembered facts", "Limits of this check", "The arrangement fee is"]) assert.ok(await page.getByText(text).first().isVisible(), text);
   assert.equal(await page.locator("#flagged .row:visible").count(), 134);
   assert.equal(await page.locator("form:visible, #entries:visible, canvas:visible").count(), 0, "no control that does nothing");
-  const dead = await page.locator("a:visible").evaluateAll((all) => all.map((a) => a.getAttribute("href")).filter((h) => !/^#(entries|entry-)/.test(h) && !document.getElementById(h.slice(1))));
+  const dead = await page.locator("a:visible").evaluateAll((all) => all.map((a) => a.getAttribute("href")).filter((h) => !h.startsWith("#entries") && !document.getElementById(h.slice(1))));
   assert.deepEqual(dead, []);
   await page.locator('#trace a[href="#entry-2365"]').first().click();
   assert.ok(await page.locator("li#entry-2365").evaluate((el) => { const r = el.getBoundingClientRect(); return r.top >= -1 && r.top < innerHeight; }), "a link leads to the flagged row");
@@ -323,6 +324,14 @@ test("printed on A4, every view fits the width of the paper", { skip }, async (t
   assert.equal(await page.locator("#summary th[scope=col]").count(), 8);
   await page.evaluate(() => { document.querySelector("#summary th[scope=col]").style.minWidth = "700px"; });
   assert.ok((await cut()).length > 0, "the control is caught");
+});
+
+test("renderReport runs in a browser and writes the same file", { skip }, async (t) => {
+  const { outputFiles } = await build({ entryPoints: [fileURLToPath(new URL("../dist/index.js", import.meta.url))], bundle: true, write: false, format: "iife", globalName: "kasauti", platform: "browser" });
+  const { page } = await open(t, url), small = input("ucc-liens");
+  const html = await page.evaluate(`${outputFiles[0].text}; kasauti.renderReport(${JSON.stringify(small)})`);
+  assert.ok(html.length > 300_000);
+  assert.equal(html, renderReport(small));
 });
 
 test("print shows every entry and no controls", { skip }, async (t) => {
