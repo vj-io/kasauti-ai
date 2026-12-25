@@ -306,11 +306,23 @@ test("without JavaScript the certificate is still there, and its links work", { 
   const { page } = await open(t, url, { javaScriptEnabled: false });
   for (const text of ["77 of 2,044 remembered facts", "Limits of this check", "The arrangement fee is"]) assert.ok(await page.getByText(text).first().isVisible(), text);
   assert.equal(await page.locator("#flagged .row:visible").count(), 134);
-  assert.equal(await page.locator("form:visible, #entries:visible").count(), 0, "no control that does nothing");
+  assert.equal(await page.locator("form:visible, #entries:visible, canvas:visible").count(), 0, "no control that does nothing");
   const dead = await page.locator("a:visible").evaluateAll((all) => all.map((a) => a.getAttribute("href")).filter((h) => !/^#(entries|entry-)/.test(h) && !document.getElementById(h.slice(1))));
   assert.deepEqual(dead, []);
   await page.locator('#trace a[href="#entry-2365"]').first().click();
   assert.ok(await page.locator("li#entry-2365").evaluate((el) => { const r = el.getBoundingClientRect(); return r.top >= -1 && r.top < innerHeight; }), "a link leads to the flagged row");
+});
+
+test("printed on A4, every view fits the width of the paper", { skip }, async (t) => {
+  const { page } = await open(t, url, { viewport: { width: 680, height: 1000 } }); // A4 less 15 mm margins, at 96 px an inch
+  await page.emulateMedia({ media: "print" });
+  // Nothing scrolls on paper, so unlike the test above this one looks inside scrolling containers too.
+  const cut = () => page.evaluate(() => [...document.querySelectorAll("main *")].filter((el) => el.getClientRects().length && el.getBoundingClientRect().right > document.documentElement.clientWidth + 1).map((el) => `${el.tagName} ${el.textContent.slice(0, 30)}`).slice(0, 3));
+  for (const view of VIEWS) { await show(page, view); assert.deepEqual(await cut(), [], view); }
+  await show(page, "#summary");
+  assert.equal(await page.locator("#summary th[scope=col]").count(), 8);
+  await page.evaluate(() => { document.querySelector("#summary th[scope=col]").style.minWidth = "700px"; });
+  assert.ok((await cut()).length > 0, "the control is caught");
 });
 
 test("print shows every entry and no controls", { skip }, async (t) => {

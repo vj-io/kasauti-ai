@@ -84,7 +84,7 @@ export function summaryView(ctx: Context, cert: Certificate): El {
     h("p", { class: "lead" },
       `Kasauti compared ${some(s.entries, "entry", "entries")} on the board with ${some(cert.sources.length, "source file")}, word by word and value by value. No model was asked.`,
       tainted.length > 0 && [" The conclusions to reread are ", links(ctx, tainted.map((t) => t.index), 6), "."]),
-    h("div", { class: "slab stone", id: "slab" },
+    h("div", { class: "slab stone needs-js", id: "slab" },
       h("canvas", {
         role: "img",
         "aria-label": `${some(s.observations, "observation")} in board order: ${ORDER.filter((v) => s.observation_verdicts[v]).map((v) => `${count(s.observation_verdicts[v]!)} ${VERDICTS[v].label.toLowerCase()}`).join(", ")}. The list of all entries holds the same facts as text.`,
