@@ -1,4 +1,5 @@
 // Text decoding and the coverage guard.
+import { lines } from "@kasauti/core";
 
 /** What a format reader returns: lines in reading order, and the raw text to check them against. */
 export interface Reading { lines: string[]; raw: string; warnings: string[] }
@@ -13,6 +14,9 @@ export function decodeText(data: Uint8Array, strict = false): { text: string; re
     return { text: new TextDecoder(label).decode(data).replace(/\r\n?/g, "\n"), replaced: true };
   }
 }
+
+/** Non-empty trimmed lines. Breaks also at form feeds and the other characters where Python's splitlines() does. */
+export const splitLines = (text: string): string[] => lines(text.replace(/[\v\f\x1c-\x1e\x85\u2028\u2029]/g, "\n"));
 
 const WINDOW = 8;
 const MAX_WINDOWS = 1_000_000;

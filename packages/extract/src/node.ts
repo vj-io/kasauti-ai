@@ -1,29 +1,67 @@
 // Read a folder of source files. Node only.
 import { readdir, readFile, realpath, stat } from "node:fs/promises";
-import { join, relative, sep } from "node:path";
-import { extractBytes, ExtractError, SUPPORTED } from "./index.js";
+import { isAbsolute, join, relative, sep } from "node:path";
+import { extractBytes, ExtractError, MAX_FILE_BYTES, SUPPORTED, TOO_LARGE } from "./index.js";
 
 export interface LoadedSources {
   sources: Record<string, string[]>;
   files: Record<string, { sha256: string; bytes: number }>;
-  skipped: { name: string; reason: string }[];
+  /** `unreadable`: a supported type that could not be read, so facts that cite it would wrongly look unsupported. */
+  skipped: { name: string; reason: string; unreadable: boolean }[];
   warnings: string[];
 }
 
-export async function loadSources(dir: string): Promise<LoadedSources> {
-  const root = await realpath(dir);
-  const out: LoadedSources = { sources: {}, files: {}, skipped: [], warnings: [] };
-  const names = (await readdir(root, { recursive: true })).map((n) => n.split(sep).join("/")).sort();
-  for (const name of names) {
-    const path = await realpath(join(root, name)).catch(() => null);
-    if (path === null || relative(root, path).startsWith("..")) { out.skipped.push({ name, reason: "It is a link that leaves the folder." }); continue; }
-    if (!(await stat(path)).isFile()) continue;
-    if (!SUPPORTED.some((e) => name.toLowerCase().endsWith(e))) { out.skipped.push({ name, reason: "This file type is not supported." }); continue; }
-    const file = await extractBytes(name, await readFile(path));
-    out.sources[name] = file.segments;
-    out.files[name] = { sha256: file.sha256, bytes: file.bytes };
-    out.warnings.push(...file.warnings);
+/** Files and links under `dir`, as paths with "/". Node's recursive readdir follows links to folders and can loop. */
+async function list(dir: string, prefix = "", out: string[] = []): Promise<string[]> {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const name = prefix + entry.name;
+    if (entry.isDirectory() && !hidden(name)) await list(join(dir, entry.name), `${name}/`, out);
+    else out.push(name);
   }
-  if (!Object.keys(out.sources).length) throw new ExtractError(dir, `No readable source files. Supported types: ${SUPPORTED.join(", ")}.`);
+  return out;
+}
+
+/** Names that start with a dot, and the "~$" files that Office keeps beside an open document. */
+const hidden = (name: string) => /(^|\/)(\.|~\$)[^/]*$/.test(name);
+
+class LeavesFolder extends ExtractError {}
+
+export async function loadSources(dir: string): Promise<LoadedSources> {
+  const out: LoadedSources = { sources: {}, files: {}, skipped: [], warnings: [] };
+  let root: string, names: string[];
+  try {
+    root = await realpath(dir);
+    names = (await list(root)).sort();
+  } catch (e) {
+    throw new ExtractError(dir, `The folder cannot be read (${(e as NodeJS.ErrnoException).code}). Check the path and its permissions.`);
+  }
+  for (const name of names) {
+    if (hidden(name)) { out.skipped.push({ name, reason: "Hidden and temporary files are not read.", unreadable: false }); continue; }
+    const supported = SUPPORTED.some((e) => name.toLowerCase().endsWith(e));
+    try {
+      const path = await realpath(join(root, name)).catch(() => { throw new ExtractError(name, "The file cannot be opened. Check its permissions, or replace the link with the file."); });
+      const inside = relative(root, path);
+      if (inside === ".." || inside.startsWith(`..${sep}`) || isAbsolute(inside)) {
+        throw new LeavesFolder(name, "This is a link to a place outside the folder. Replace it with a copy of the file, or remove it.");
+      }
+      const info = await stat(path);
+      if (info.isDirectory()) { out.skipped.push({ name, reason: "This is a link to a folder. Its files are read under their own names.", unreadable: false }); continue; }
+      if (!supported) { out.skipped.push({ name, reason: `This file type is not supported. Supported types: ${SUPPORTED.join(", ")}.`, unreadable: false }); continue; }
+      if (!info.isFile()) throw new ExtractError(name, "This is not a regular file. Replace it with a copy of the file.");
+      if (info.size > MAX_FILE_BYTES) throw new ExtractError(name, TOO_LARGE);
+      const data = await readFile(path).catch(() => { throw new ExtractError(name, "The file cannot be opened. Check its permissions."); });
+      const file = await extractBytes(name, data);
+      out.sources[name] = file.segments;
+      out.files[name] = { sha256: file.sha256, bytes: file.bytes };
+      out.warnings.push(...file.warnings);
+    } catch (e) {
+      if (e instanceof LeavesFolder || !(e instanceof ExtractError)) throw e;
+      out.skipped.push({ name, reason: e.message, unreadable: supported });
+    }
+  }
+  if (!Object.keys(out.sources).length) {
+    const why = out.skipped.filter((s) => s.unreadable).slice(0, 3).map((s) => s.reason).join(" ");
+    throw new ExtractError(dir, `No source file could be read. ${why || `Supported types: ${SUPPORTED.join(", ")}.`}`);
+  }
   return out;
 }
