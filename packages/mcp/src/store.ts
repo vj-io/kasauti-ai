@@ -20,14 +20,15 @@ const inside = (root: string, path: string): boolean => {
 export function readBoard(root: string, id: string) {
   // No separators and no dots, so an ID cannot leave .blackboard/.
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) throw new Fail("Invalid blackboard_id. Pass the ID exactly as bb_list shows it.");
-  let statePath: string, raw: Buffer;
+  let store: string, statePath: string, raw: Buffer;
   try {
+    store = realpathSync(join(root, ".blackboard"));
     statePath = realpathSync(join(root, ".blackboard", id, "state.json"));
   } catch {
     throw new Fail(`Blackboard not found: ${id}. Call bb_list to see available boards.`);
   }
-  if (!inside(root, statePath) || basename(statePath) !== "state.json") {
-    throw new Fail(`Blackboard ${id} is a link that leaves the project directory. Replace it with a real folder under .blackboard/.`);
+  if (!inside(root, store) || !inside(store, statePath) || basename(statePath) !== "state.json") {
+    throw new Fail(`Blackboard ${id} is a link that leaves .blackboard/ or the project directory. Replace it with a real folder under .blackboard/.`);
   }
   let json: Record<string, unknown>, loaded: ReturnType<typeof loadBoard>;
   try {

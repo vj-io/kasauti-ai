@@ -11,6 +11,8 @@ Kasauti checks blackboard entries against the source documents they cite. It nee
 ## While recording
 - Register each document with `bb_add_document`, or keep the source files together in one folder in the project.
 - Cite the document in every observation. An observation without one cannot be checked.
+- The write-time hook speaks only when the board has document text, or an earlier `ks_assay` recorded a folder.
+  With files only, run `ks_assay` with `sources_dir` once, early.
 - If a hook message says an entry is not supported, re-read the source. Record the corrected entry with
   `supersedes_entries`. Do not repeat the unsupported value.
 

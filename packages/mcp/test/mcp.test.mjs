@@ -177,9 +177,12 @@ test("a symlinked board that leaves the project is refused", async () => {
   symlinkSync(join(outside, "board"), join(project, ".blackboard", "escaped"));
   mkdirSync(join(project, ".blackboard", "filelink"));
   symlinkSync(join(outside, "board/state.json"), statePath("filelink"));
-  for (const blackboard_id of ["escaped", "filelink"]) {
+  mkdirSync(join(project, "elsewhere"));
+  writeFileSync(join(project, "elsewhere/state.json"), readFileSync(join(outside, "board/state.json")));
+  symlinkSync(join(project, "elsewhere"), join(project, ".blackboard", "sideways"));
+  for (const blackboard_id of ["escaped", "filelink", "sideways"]) {
     const r = await call(kasauti, "ks_assay", { blackboard_id });
-    assert.match(r.body.error, /leaves the project directory/, blackboard_id);
+    assert.match(r.body.error, /is a link that leaves/, blackboard_id);
   }
   assert.throws(() => statSync(join(outside, "board/kasauti.json")));
 });
@@ -261,6 +264,17 @@ test("ks_tag changes only tags, and only after a current assay", async () => {
   assert.equal(hash(statePath(id)), tagged);
 });
 
+test("ks_tag refuses when the sources changed under an unchanged board", async () => {
+  mkdirSync(join(project, "tagdocs"));
+  writeFileSync(join(project, "tagdocs/lease.txt"), LEASE);
+  write("tagfolder", [observation("e1", "The monthly rent payable by the tenant is 45000 rupees.", "lease.txt")], []);
+  await call(kasauti, "ks_assay", { blackboard_id: "tagfolder", sources_dir: "tagdocs" });
+  writeFileSync(join(project, "tagdocs/lease.txt"), LEASE.replaceAll("45000", "48000"));
+  const before = hash(statePath("tagfolder"));
+  assert.match((await call(kasauti, "ks_tag", { blackboard_id: "tagfolder", confirm: true })).body.error, /changed since the assay/);
+  assert.equal(hash(statePath("tagfolder")), before);
+});
+
 test("a 2,400-entry board stays within the response budget", async (t) => {
   const lines = Array.from({ length: 2400 }, (_, i) => `Clause ${i + 1}. The supplier shall deliver batch ${10000 + i} of components to the depot.`);
   write("large", lines.map((line, i) => observation(`e${i + 1}`, i % 3 ? line : line.replace(String(10000 + i), String(90000 + i)))),
@@ -276,7 +290,7 @@ test("a 2,400-entry board stays within the response budget", async (t) => {
     const ms = Math.round(performance.now() - started);
     t.diagnostic(`${name}: ${ms} ms, ${r.text.length} characters`);
     assert.equal(r.isError, false, r.text.slice(0, 200));
-    assert.ok(r.text.length < 70_000, `${name} returned ${r.text.length} characters`);
+    assert.ok(r.text.length < 45_000, `${name} returned ${r.text.length} characters`);
     assert.ok(ms < 30_000, `${name} took ${ms} ms`);
   }
   assert.equal((await call(kasauti, "ks_assay", { blackboard_id: "large" })).body.flagged_truncated, true);

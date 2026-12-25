@@ -703,14 +703,15 @@ var inside = (root, path) => {
 };
 function readBoard(root, id) {
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) throw new Fail("Invalid blackboard_id. Pass the ID exactly as bb_list shows it.");
-  let statePath, raw;
+  let store, statePath, raw;
   try {
+    store = realpathSync(join2(root, ".blackboard"));
     statePath = realpathSync(join2(root, ".blackboard", id, "state.json"));
   } catch {
     throw new Fail(`Blackboard not found: ${id}. Call bb_list to see available boards.`);
   }
-  if (!inside(root, statePath) || basename(statePath) !== "state.json") {
-    throw new Fail(`Blackboard ${id} is a link that leaves the project directory. Replace it with a real folder under .blackboard/.`);
+  if (!inside(root, store) || !inside(store, statePath) || basename(statePath) !== "state.json") {
+    throw new Fail(`Blackboard ${id} is a link that leaves .blackboard/ or the project directory. Replace it with a real folder under .blackboard/.`);
   }
   let json, loaded;
   try {
