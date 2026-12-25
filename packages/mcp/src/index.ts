@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
-  assay, checkAnswer, explainFlags, gate, LIMITS, safeContext, toSidecar, VERDICTS, VERSION,
+  assay, checkAnswer, explainFlags, gate, HEADING_ONLY_NOTE, LIMITS, safeContext, toSidecar, VERDICTS, VERSION,
   type EntryResult, type Passage, type Verdict,
 } from "@kasauti/core";
 import { z } from "zod";
@@ -102,12 +102,13 @@ server.registerTool("ks_assay", {
     writeAtomic(join(c.dir, "kasauti.json"), JSON.stringify({ ...sidecar, ...(src.dir !== null && { sources_dir: src.dir }) }));
   }
   const all = flaggedOf(c), flagged = fill(all, 50, (r) => brief(c, r));
-  const s = c.result.summary;
+  const s = c.result.summary, headings = c.result.entries.filter((r) => r.heading_only).length;
   return {
-    summary: s, ...sourcesUsed(src), flagged, flagged_total: all.length, flagged_truncated: flagged.length < all.length,
+    summary: s, ...(headings && { filed_under_bare_headings: headings }), ...sourcesUsed(src), flagged, flagged_total: all.length, flagged_truncated: flagged.length < all.length,
     next_steps: [
       "Call ks_safe_context before synthesis.",
       ...(s.observations_ungrounded ? [`Review ${s.observations_ungrounded} unsupported observations.`] : []),
+      ...(headings ? [`${headings} observations are filed under a line of the contents page, so the text may never have been read. Read those sections and record them again.`] : []),
       ...(flagged.length < all.length ? ["Page through the rest with ks_flagged."] : []),
     ],
     limits: LIMITS,
@@ -143,7 +144,7 @@ server.registerTool("ks_explain", {
       id: clip(r.id, 100), uid: r.uid, position: r.index, type: e.type, status: e.status,
       verdict: r.verdict, meaning: VERDICTS[r.verdict].meaning, content: clip(e.content, 2000),
       cited_document: e.source?.document ? clip(e.source.document, 200) : null,
-      reasons: explainFlags(r.flags).slice(0, 8).map((x) => clip(x, 300)),
+      reasons: [...(r.heading_only ? [HEADING_ONLY_NOTE] : []), ...explainFlags(r.flags).slice(0, 8)].map((x) => clip(x, 300)),
       anchors: r.anchors.flatMap(([document, segment]) => {
         const text = c.src.sources[document]?.[segment];
         return text === undefined ? [] : [passage({ document, segment, text }, 1000)];

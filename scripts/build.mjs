@@ -3,6 +3,7 @@ import { build } from "esbuild";
 import { chmodSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { buildPlugin } from "../packages/mcp/build-plugin.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 await Promise.all(["cli", "mcp"].map(async (name) => {
@@ -14,3 +15,4 @@ await Promise.all(["cli", "mcp"].map(async (name) => {
   });
   chmodSync(join(outdir, "index.js"), 0o755);
 }));
+await buildPlugin();

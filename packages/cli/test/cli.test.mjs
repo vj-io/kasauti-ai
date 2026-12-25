@@ -82,7 +82,7 @@ test("assay on the five public boards matches the golden summaries and prints th
 });
 
 test("the credit-agreement output is the block in the contract, byte for byte", () => {
-  const block = (text) => text.slice(text.indexOf("\nobservations\n"), text.indexOf("\n", text.indexOf("  ambiguous links")));
+  const block = (text) => text.slice(text.indexOf("\nobservations\n"), text.indexOf("\n", text.indexOf("  bare headings")));
   const contract = readFileSync(join(root, "docs/architecture/mcp-and-cli-contracts.md"), "utf8").replaceAll("\r\n", "\n");
   const got = expect(0, ["assay", join(root, "golden/board_credit-agreement.json"), "--sources", join(work, "golden/credit-agreement")]).stdout;
   assert.ok(block(contract).length > 300);
@@ -246,6 +246,10 @@ test("lineage says which snapshot each flagged entry first appears in", () => {
 });
 
 test("anchors: quotes and witness only for supported entries; sidecar beside an MCP board", () => {
+  const flagship = [join(root, "golden/board_credit-agreement.json"), "--sources", join(work, "golden/credit-agreement")];
+  const unread = new Set(JSON.parse(expect(0, ["assay", ...flagship, "--json"]).stdout).entries.filter((e) => e.heading_only).map((e) => e.uid));
+  assert.ok(unread.size > 1000);
+  assert.deepEqual(JSON.parse(expect(0, ["anchors", ...flagship, "--export", "quotes"]).stdout).filter((q) => unread.has(q.uid)), [], "no quote for an entry read from a bare heading");
   const quotes = JSON.parse(expect(0, ["anchors", board, "--sources", src, "--export", "quotes"]).stdout);
   assert.deepEqual(quotes.map((q) => [q.id, q.document]), [["e1", "agreement.txt"]]);
   assert.ok(quotes[0].evidence.includes("25,000"));

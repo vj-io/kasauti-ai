@@ -13,7 +13,6 @@ const GENERATED = [
   "dist/",          // npm run build output
   "out/",           // report output folders named in the docs
   "bench/_data/",   // benchmark inputs written by bench runs
-  "bench/results/", // scripts/repro.sh and the bench runs write here
   ".blackboard/",   // runtime store of the agent being checked, created by blackboard-mcp
 ];
 

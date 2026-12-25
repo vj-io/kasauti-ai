@@ -38,6 +38,7 @@ hygiene
   evidence quotes     52 / 2,044 observations
   shared IDs       1,939 / 2,400 entries
   ambiguous links    220 / 253
+  bare headings    1,200 / 2,044 observations   ← filed under a contents-page line; the text may not have been read
 
 report: out/report.html
 ```
@@ -56,9 +57,9 @@ Same inputs as `assay`, plus:
 
 Exit code: 0 pass, 1 fail, 2 usage or input error. Prints one line per violated rule.
 
-### `kasauti report <assay.json> --sources <dir> --out <dir>`
+### `kasauti report <assay.json> <board> --sources <dir> --out <dir>`
 
-Render a certificate and HTML report from an existing result.
+Render a certificate and HTML report from an existing result. The result is recomputed first; on any difference nothing is written and the exit code is 1.
 
 ### `kasauti anchors <board> --sources <dir> --export <quotes|witness|sidecar>`
 

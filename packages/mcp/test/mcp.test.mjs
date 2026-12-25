@@ -210,6 +210,23 @@ test("sources_dir is recorded, and answers follow the current files and board, n
   assert.match((await call(kasauti, "ks_gate", { blackboard_id: "folder" })).body.error, /outside the project/);
 });
 
+test("entries filed under a contents line: counted, explained, withheld", async () => {
+  mkdirSync(join(project, "deed"));
+  writeFileSync(join(project, "deed/deed.txt"), "Section 1.01    Rent\nSection 1.02    Deposit\nSection 1.03    Term\n\nSection 1.02 Deposit\nThe deposit held by the landlord is 135000 rupees.\n");
+  const made = (await call(upstream, "bb_create", { task: "Deed" })).body, id = made.blackboard_id ?? made.id;
+  const content = "The deposit held by the landlord is 135000 rupees.";
+  await call(upstream, "bb_add_entries", { blackboard_id: id, entries: ["Section 1.02    Deposit", "Section 1.02"].map((section) => ({ type: "observation", content, source: { document: "deed.txt", section } })) });
+  const assayed = (await call(kasauti, "ks_assay", { blackboard_id: id, sources_dir: "deed" })).body;
+  assert.equal(assayed.filed_under_bare_headings, 1);
+  assert.match(assayed.next_steps.join(" "), /contents page/);
+  const safe = (await call(kasauti, "ks_safe_context", { blackboard_id: id })).body;
+  assert.deepEqual([safe.available, safe.withheld.heading_only], [1, 1]);
+  const why = (await call(kasauti, "ks_explain", { blackboard_id: id, entry: safe.withheld.examples[0].uid })).body.entries[0];
+  assert.equal(why.verdict, "grounded");
+  assert.match(why.reasons.join(" "), /contents page/);
+  assert.ok(validSidecar(JSON.parse(readFileSync(sidecarPath(id), "utf8"))), JSON.stringify(validSidecar.errors));
+});
+
 test("two documents with one name stay separate", async () => {
   const { id } = await seed(
     [

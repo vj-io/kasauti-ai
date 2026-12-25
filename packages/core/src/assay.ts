@@ -18,7 +18,7 @@ export function assay(board: Board, sources: Sources, options: AssayOptions = {}
     return { index, id: e.id, uid: uid(e), verdict, ...rest, tainted_by: [] };
   });
   traceTaint(board.entries, results);
-  for (const i of headingOnly(board, sources)) results[i]!.heading_only = true;
+  for (const i of headingOnly(board, sources, corpus)) results[i]!.heading_only = true;
   board.entries.forEach((e, i) => { if (e.status === "superseded" || e.status === "retracted") results[i]!.inactive = true; });
   return {
     kasauti_version: VERSION,

@@ -2,12 +2,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { assay, gate, headingOnly, loadBoard, safeContext, toCertificate } from "../dist/index.js";
+import { assay, buildCorpus, gate, headingOnly as find, loadBoard, safeContext, toCertificate } from "../dist/index.js";
 
 const golden = (n) => JSON.parse(readFileSync(new URL(`../../../golden/${n}`, import.meta.url), "utf8"));
 const bench = (n) => JSON.parse(readFileSync(new URL(`../../../bench/${n}`, import.meta.url), "utf8"));
 const obs = (section, content = "The fee is payable.", more = {}) => ({ id: "e1", type: "observation", content, source: { document: "a.txt", section, evidence: "" }, worker: "", iteration: 0, confidence: 1, status: "active", supports: [], ...more });
 const sources = { "a.txt": ["Section 2.05 | Interest", "Section 2.06 | Fees; Other Fees", "Schedule 1 | Notices", "1. The parties agree.", "Section 2.06 Fees; Other Fees", "The fee is payable."] };
+const headingOnly = (board, src) => find(board, src, buildCorpus(src));
 const hits = (...sections) => [...headingOnly({ task: "", entries: sections.map((s) => obs(s)) }, sources)];
 
 test("a label with its layout gap that matches a contents line is found, whatever the gap is made of", () => {
@@ -17,7 +18,8 @@ test("a label with its layout gap that matches a contents line is found, whateve
 test("a proper citation, a label with text behind it and an unknown document are left alone", () => {
   assert.deepEqual(hits("Section 2.06 Fees; Other Fees", "Section 2.06", "Section 2.06            Fees; Other Fees (part 2)", "Section 9.99            Nothing", ""), []);
   assert.deepEqual(hits("Schedule 1            Notices"), [], "the last contents line may have the text after it");
-  assert.equal(headingOnly({ task: "", entries: [obs("Section 2.06            Fees; Other Fees", "x", { source: { document: "constructor", section: "Section 2.06            Fees", evidence: "" } })] }, sources).size, 0);
+  const cites = (document) => headingOnly({ task: "", entries: [obs("", "x", { source: { document, section: "Section 2.06            Fees; Other Fees", evidence: "" } })] }, sources).size;
+  assert.deepEqual(["constructor", "other.txt", "", "a.docx"].map(cites), [0, 0, 0, 1], "names resolve as they do for verdicts");
 });
 
 test("the five published boards: found on one, matching the rebuilt reader input, with no hit elsewhere", () => {

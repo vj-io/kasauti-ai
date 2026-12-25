@@ -1,6 +1,8 @@
 // Observations filed under a line of the contents page. The agent may have seen that heading and no text.
 // Not part of the Python reference: it adds a field and never changes a verdict. Evidence: bench/results/root_cause.json
 // and bench/results/grounded_precision.json.
+import { resolveDocument } from "./checks.js";
+import type { Corpus } from "./corpus.js";
 import type { Board, Sources } from "./types.js";
 
 export const HEADING_ONLY_NOTE = "It is filed under a line of the contents page. The agent may have seen that heading and no text, so this may be a guess, even where a similar passage exists.";
@@ -22,11 +24,13 @@ function contentsLines(segments: string[]): Set<string> {
 }
 
 /** Indexes of observations whose section label is a contents line of the document they cite. */
-export function headingOnly(board: Board, sources: Sources): Set<number> {
+export function headingOnly(board: Board, sources: Sources, corpus: Corpus): Set<number> {
   const found = new Set<number>(), perDocument = new Map<string, Set<string>>();
   board.entries.forEach((e, index) => {
-    const label = e.source?.section?.trim(), document = e.source?.document;
-    if (e.type !== "observation" || !label || !document || label.length > MAX_LABEL || !GAP.test(label) || !Object.hasOwn(sources, document)) return;
+    const label = e.source?.section?.trim();
+    if (e.type !== "observation" || !label || label.length > MAX_LABEL || !GAP.test(label)) return;
+    const document = resolveDocument(corpus, e.source!.document ?? "");
+    if (document === null) return;
     let lines = perDocument.get(document);
     if (!lines) perDocument.set(document, (lines = contentsLines(sources[document]!)));
     if (lines.has(flat(label))) found.add(index);

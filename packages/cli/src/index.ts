@@ -165,6 +165,8 @@ async function runAssay([boardPath]: string[], v: Values) {
   out(ratio("evidence quotes", s.observations_with_evidence_quote, s.observations, " observations"));
   out(ratio("shared IDs", s.entries_sharing_an_id, s.entries, " entries"));
   out(ratio("ambiguous links", s.supports_edges_ambiguous_target, s.supports_edges));
+  const headings = run.result.entries.filter((r) => r.heading_only).length;
+  if (headings) out(ratio("bare headings", headings, s.observations, " observations   ← filed under a contents-page line; the text may not have been read"));
   if (written.length || v.out !== undefined) out();
   if (written.length) out(`report: ${clean(written[1])}`);
   if (v.out !== undefined) out(`result: ${clean(v.out)}`);
@@ -193,11 +195,6 @@ async function runGate([boardPath]: string[], v: Values) {
   const run = await load(boardPath!, v);
   const verdict = gate(run.result, policy);
   const s = run.result.summary, checked = s.observations - (s.observation_verdicts["no_document"] ?? 0);
-  // Core fails a board without observations. One whose observations name no document was not checked either.
-  if (s.observations > 0 && checked === 0) {
-    verdict.pass = false;
-    verdict.violations.push({ rule: "nothing_to_check", actual: 0, limit: null, message: "No observation names a document, so nothing was checked. Record each finding's source document, then run the gate again." });
-  }
   await writeOutputs(run, v);
   if (v.json) out(json(verdict));
   else {
@@ -211,7 +208,7 @@ async function runGate([boardPath]: string[], v: Values) {
   return verdict.pass ? 0 : 1;
 }
 
-const FIELDS: (keyof EntryResult)[] = ["uid", "id", "verdict", "coverage", "anchors", "alternates", "flags", "poison", "tainted_by"];
+const FIELDS: (keyof EntryResult)[] = ["uid", "id", "verdict", "coverage", "anchors", "alternates", "flags", "poison", "tainted_by", "heading_only", "inactive"];
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 const verdictName = (v: unknown) => (typeof v === "string" && Object.hasOwn(VERDICTS, v) ? VERDICTS[v as Verdict].label.toLowerCase() : String(v));
@@ -394,8 +391,8 @@ async function runAnchors([boardPath]: string[], v: Values) {
     if (v.json) out(json({ written: [target] })); else out(`wrote ${clean(target)}`);
     return 0;
   }
-  // A passage quoted under an unsupported entry would read as its evidence, so only supported entries get one.
-  const usable = run.result.entries.filter((r) => (r.verdict === "grounded" || r.verdict === "weak") && r.anchors.length);
+  // A passage quoted under an unsupported or unread entry would look like its evidence, so only supported entries get one.
+  const usable = run.result.entries.filter((r) => (r.verdict === "grounded" || r.verdict === "weak") && !r.heading_only && r.anchors.length);
   const texts = kind === "witness" ? await rawTexts(run, v.sources) : new Map<string, string>();
   const lineOf = new Map([...texts].map(([name, text]) =>
     [name, text.split(/\r\n|\r|\n/).flatMap((l, i) => segments(lines(l)).map(() => i + 1))] as const));
@@ -406,7 +403,7 @@ async function runAnchors([boardPath]: string[], v: Values) {
     return line === undefined ? { ...base, segment } : { ...base, lines: [line, line] };
   });
   const omitted = run.result.entries.length - records.length;
-  if (omitted) err(`${count(omitted, "entry", "entries")} left out: not supported, or no passage found.`);
+  if (omitted) err(`${count(omitted, "entry", "entries")} left out: not supported, filed under a bare heading, or no passage found.`);
   if (v.out !== undefined) {
     await checkTarget(v.out, run.keep);
     await writeAtomic(v.out, `${json(records)}\n`);

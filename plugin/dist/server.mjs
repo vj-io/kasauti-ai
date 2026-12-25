@@ -37092,6 +37092,39 @@ function buildCorpus(sources) {
 }
 var isNumeric = (t) => t[0] === "#" || t[0] === "%";
 
+// packages/core/dist/origin.js
+var HEADING_ONLY_NOTE = "It is filed under a line of the contents page. The agent may have seen that heading and no text, so this may be a guess, even where a similar passage exists.";
+var HEADING = /^(?:(?:article|section|schedule|exhibit|annex|annexure|appendix|chapter|part|clause)\s+(?:[a-z]|[ivxlc]+|\d[\d.]*)\b|\d+(?:\.\d+)+\s)/i;
+var GAP = / {3}|\t|\.{4}/;
+var MAX_LABEL = 300;
+var flat = (s) => s.replace(/[\s|]+|\.{4,}/g, " ").replace(/ +/g, " ").trim().toLowerCase();
+function contentsLines(segments2) {
+  const lines2 = /* @__PURE__ */ new Set();
+  for (let i = 0; i + 1 < segments2.length; i++) {
+    const s = segments2[i];
+    if (s.length <= MAX_LABEL && HEADING.test(s) && HEADING.test(segments2[i + 1]))
+      lines2.add(flat(s));
+  }
+  return lines2;
+}
+function headingOnly(board, sources, corpus) {
+  const found = /* @__PURE__ */ new Set(), perDocument = /* @__PURE__ */ new Map();
+  board.entries.forEach((e, index) => {
+    const label = e.source?.section?.trim();
+    if (e.type !== "observation" || !label || label.length > MAX_LABEL || !GAP.test(label))
+      return;
+    const document = resolveDocument(corpus, e.source.document ?? "");
+    if (document === null)
+      return;
+    let lines2 = perDocument.get(document);
+    if (!lines2)
+      perDocument.set(document, lines2 = contentsLines(sources[document]));
+    if (lines2.has(flat(label)))
+      found.add(index);
+  });
+  return found;
+}
+
 // packages/core/dist/assay.js
 var VERSION = "0.1.0";
 var TAINT_MIN_SHARED_WORDS = 2;
@@ -37103,6 +37136,12 @@ function assay(board, sources, options = {}) {
     return { index, id: e.id, uid: uid(e), verdict, ...rest, tainted_by: [] };
   });
   traceTaint(board.entries, results);
+  for (const i of headingOnly(board, sources, corpus))
+    results[i].heading_only = true;
+  board.entries.forEach((e, i) => {
+    if (e.status === "superseded" || e.status === "retracted")
+      results[i].inactive = true;
+  });
   return {
     kasauti_version: VERSION,
     options: { covGrounded: 0.6, covWeak: 0.4, numberWeight: NUMBER_WEIGHT, maxAnchors: MAX_ANCHORS },
@@ -37309,21 +37348,25 @@ function loadBoard(json2, format = "auto") {
 // packages/core/dist/gate.js
 function gate(result, policy = {}) {
   const { maxUngrounded = 0, maxTainted = 0, minGroundedPct, failOnIdCollision = false } = policy;
-  const s = result.summary, violations = [], notes = [];
+  const live = (verdict) => result.entries.filter((r) => r.verdict === verdict && !r.inactive).length;
+  const ungrounded = live("ungrounded"), tainted = live("tainted");
+  const s = result.summary, uncited = s.observation_verdicts["no_document"] ?? 0, violations = [], notes = [];
   const fail = (rule, actual, limit, message) => violations.push({ rule, actual, limit, message });
-  if (s.observations === 0)
-    fail("nothing_to_check", 0, null, "The board has no observations, so nothing was checked. Record findings with their source documents, then run the gate again.");
-  if (s.observations_ungrounded > maxUngrounded)
-    fail("maxUngrounded", s.observations_ungrounded, maxUngrounded, `${s.observations_ungrounded} unsupported observations (limit ${maxUngrounded}).`);
-  if (s.tainted_derived_entries > maxTainted)
-    fail("maxTainted", s.tainted_derived_entries, maxTainted, `${s.tainted_derived_entries} derived entries rest on unsupported observations (limit ${maxTainted}).`);
+  if (s.observations === uncited)
+    fail("nothing_to_check", 0, null, "No observation names a source document, so nothing was checked. Record findings with the document they come from, then run the gate again.");
+  if (ungrounded > maxUngrounded)
+    fail("maxUngrounded", ungrounded, maxUngrounded, `${ungrounded} unsupported observations (limit ${maxUngrounded}).`);
+  if (tainted > maxTainted)
+    fail("maxTainted", tainted, maxTainted, `${tainted} derived entries rest on unsupported observations (limit ${maxTainted}).`);
   if (minGroundedPct !== void 0 && s.observations_grounded_pct < minGroundedPct)
     fail("minGroundedPct", s.observations_grounded_pct, minGroundedPct, `${s.observations_grounded_pct}% of observations are supported (minimum ${minGroundedPct}%).`);
   if (failOnIdCollision && s.entries_sharing_an_id > 0)
     fail("failOnIdCollision", s.entries_sharing_an_id, 0, `${s.entries_sharing_an_id} entries share an ID with another entry.`);
-  const uncited = s.observation_verdicts["no_document"] ?? 0;
   if (uncited)
     notes.push(`${uncited} observations name no document, so they could not be checked.`);
+  const headings = result.entries.filter((r) => r.heading_only).length;
+  if (headings)
+    notes.push(`${headings} observations are filed under a line of the contents page, where the agent may have seen a heading and no text. The safe context leaves them out.`);
   return { pass: violations.length === 0, violations, notes };
 }
 var passagesOf = (sources, refs) => refs.flatMap(([document, segment]) => {
@@ -37340,8 +37383,7 @@ function safeContext(board, result, sources, options = {}) {
   for (const r of result.entries) {
     const entry = board.entries[r.index];
     const usable = r.verdict === "grounded" || includeWeak && r.verdict === "weak";
-    const active = entry.status !== "retracted" && entry.status !== "superseded";
-    if (usable && active) {
+    if (usable && !r.inactive && !r.heading_only) {
       let score = 0;
       if (wanted.size) {
         for (const t of toks(entry.content))
@@ -37350,7 +37392,7 @@ function safeContext(board, result, sources, options = {}) {
       }
       kept.push({ index: r.index, score });
     } else {
-      const why = usable ? "inactive" : r.verdict;
+      const why = !usable ? r.verdict : r.inactive ? "inactive" : "heading_only";
       counts[why] = (counts[why] ?? 0) + 1;
       held.push({ index: r.index, why });
     }
@@ -37412,7 +37454,7 @@ function explainFlags(flags) {
 var LIMITS = [
   "Strong flags cover hard facts only: a cited document that does not exist, or a number or section reference found in no source. An invented statement without such a fact can pass as weak or unanchored.",
   "The trace follows repeated values and unambiguous links. A conclusion that depends on an unsupported fact without repeating it is not traced.",
-  "Supported means the cited text contains the facts. It does not mean the statement is a correct reading of that text.",
+  "Supported means that a passage of the cited document contains the facts and most of the words. It does not mean the statement is a correct reading of that passage, and a guess that sounds like a standard clause can pass.",
   "Text in images, footnotes, headers and text boxes is not read, so a fact found only there is reported as absent.",
   "Word matching is English only."
 ];
@@ -37432,6 +37474,7 @@ ${sources[doc][i].replace(/\s+/g, " ").trim()}`).slice(0, 16);
       verdict: r.verdict,
       coverage: r.coverage,
       flags: r.flags,
+      ...r.heading_only && { heading_only: true },
       anchors: r.anchors.map(([doc, i]) => ({ doc, i, sha256_16: hash2(doc, i) }))
     }]))
   };
@@ -37678,9 +37721,10 @@ server.registerTool("ks_assay", {
     writeAtomic(join3(c.dir, "kasauti.json"), JSON.stringify({ ...sidecar, ...src.dir !== null && { sources_dir: src.dir } }));
   }
   const all = flaggedOf(c), flagged = fill(all, 50, (r) => brief(c, r));
-  const s = c.result.summary;
+  const s = c.result.summary, headings = c.result.entries.filter((r) => r.heading_only).length;
   return {
     summary: s,
+    ...headings && { filed_under_bare_headings: headings },
     ...sourcesUsed(src),
     flagged,
     flagged_total: all.length,
@@ -37688,6 +37732,7 @@ server.registerTool("ks_assay", {
     next_steps: [
       "Call ks_safe_context before synthesis.",
       ...s.observations_ungrounded ? [`Review ${s.observations_ungrounded} unsupported observations.`] : [],
+      ...headings ? [`${headings} observations are filed under a line of the contents page, so the text may never have been read. Read those sections and record them again.`] : [],
       ...flagged.length < all.length ? ["Page through the rest with ks_flagged."] : []
     ],
     limits: LIMITS
@@ -37730,7 +37775,7 @@ server.registerTool("ks_explain", {
       meaning: VERDICTS[r.verdict].meaning,
       content: clip(e.content, 2e3),
       cited_document: e.source?.document ? clip(e.source.document, 200) : null,
-      reasons: explainFlags(r.flags).slice(0, 8).map((x) => clip(x, 300)),
+      reasons: [...r.heading_only ? [HEADING_ONLY_NOTE] : [], ...explainFlags(r.flags).slice(0, 8)].map((x) => clip(x, 300)),
       anchors: r.anchors.flatMap(([document, segment]) => {
         const text = c.src.sources[document]?.[segment];
         return text === void 0 ? [] : [passage({ document, segment, text }, 1e3)];

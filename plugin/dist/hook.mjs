@@ -392,6 +392,38 @@ function buildCorpus(sources) {
 }
 var isNumeric = (t) => t[0] === "#" || t[0] === "%";
 
+// packages/core/dist/origin.js
+var HEADING = /^(?:(?:article|section|schedule|exhibit|annex|annexure|appendix|chapter|part|clause)\s+(?:[a-z]|[ivxlc]+|\d[\d.]*)\b|\d+(?:\.\d+)+\s)/i;
+var GAP = / {3}|\t|\.{4}/;
+var MAX_LABEL = 300;
+var flat = (s) => s.replace(/[\s|]+|\.{4,}/g, " ").replace(/ +/g, " ").trim().toLowerCase();
+function contentsLines(segments2) {
+  const lines2 = /* @__PURE__ */ new Set();
+  for (let i = 0; i + 1 < segments2.length; i++) {
+    const s = segments2[i];
+    if (s.length <= MAX_LABEL && HEADING.test(s) && HEADING.test(segments2[i + 1]))
+      lines2.add(flat(s));
+  }
+  return lines2;
+}
+function headingOnly(board, sources, corpus) {
+  const found = /* @__PURE__ */ new Set(), perDocument = /* @__PURE__ */ new Map();
+  board.entries.forEach((e, index) => {
+    const label = e.source?.section?.trim();
+    if (e.type !== "observation" || !label || label.length > MAX_LABEL || !GAP.test(label))
+      return;
+    const document = resolveDocument(corpus, e.source.document ?? "");
+    if (document === null)
+      return;
+    let lines2 = perDocument.get(document);
+    if (!lines2)
+      perDocument.set(document, lines2 = contentsLines(sources[document]));
+    if (lines2.has(flat(label)))
+      found.add(index);
+  });
+  return found;
+}
+
 // packages/core/dist/assay.js
 var VERSION = "0.1.0";
 var TAINT_MIN_SHARED_WORDS = 2;
@@ -403,6 +435,12 @@ function assay(board, sources, options = {}) {
     return { index, id: e.id, uid: uid(e), verdict, ...rest, tainted_by: [] };
   });
   traceTaint(board.entries, results);
+  for (const i of headingOnly(board, sources, corpus))
+    results[i].heading_only = true;
+  board.entries.forEach((e, i) => {
+    if (e.status === "superseded" || e.status === "retracted")
+      results[i].inactive = true;
+  });
   return {
     kasauti_version: VERSION,
     options: { covGrounded: 0.6, covWeak: 0.4, numberWeight: NUMBER_WEIGHT, maxAnchors: MAX_ANCHORS },
