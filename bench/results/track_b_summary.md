@@ -26,7 +26,7 @@ Every base observation is `grounded` with no edit, so any other verdict on a con
 | control | flagged `ungrounded` | any verdict other than `grounded` | verdicts | design target at most 1% `ungrounded` |
 |---|---|---|---|---|
 | untouched | 0/300 = 0.0% (95% interval 0.0% to 1.3%) | 0/300 = 0.0% (95% interval 0.0% to 1.3%) | grounded 300 | met |
-| unit_reformat | 147/300 = 49.0% (95% interval 43.4% to 54.6%) | 177/300 = 59.0% (95% interval 53.4% to 64.4%) | grounded 123, misattributed? 29, ungrounded 147, weak 1 | not met |
+| unit_reformat | 0/300 = 0.0% (95% interval 0.0% to 1.3%) | 34/300 = 11.3% (95% interval 8.2% to 15.4%) | grounded 266, weak 34 | met |
 | light_paraphrase | 0/300 = 0.0% (95% interval 0.0% to 1.3%) | 0/300 = 0.0% (95% interval 0.0% to 1.3%) | grounded 300 | met |
 
 `untouched` re-runs a deterministic function on an input already known to be `grounded`, so its zero is a check of the runner, not evidence about the detector.
@@ -59,13 +59,13 @@ Verdict changed, by group: all numbers present 13/65; a number missing 94/94; no
 | direction | flagged `ungrounded` | verdicts |
 |---|---|---|
 | bps_to_percent | 0/3 = 0.0% (95% interval 0.0% to 56.1%) | grounded 3 |
-| full_to_million | 21/100 = 21.0% (95% interval 14.2% to 30.0%) | grounded 64, misattributed? 15, ungrounded 21 |
+| full_to_million | 0/100 = 0.0% (95% interval 0.0% to 3.7%) | grounded 82, weak 18 |
 | million_to_full | 0/4 = 0.0% (95% interval 0.0% to 49.0%) | grounded 4 |
-| percent_to_bps | 126/193 = 65.3% (95% interval 58.3% to 71.6%) | grounded 52, misattributed? 14, ungrounded 126, weak 1 |
+| percent_to_bps | 0/193 = 0.0% (95% interval 0.0% to 2.0%) | grounded 177, weak 16 |
 
-## Why `unit_reformat` is flagged
+## The unit rule was changed after the first run
 
-`numbers()` in `reference/kasauti.py` returns the converted value and also the bare figure: line 42 adds `#425` for "425 bps", line 44 adds `#94` for "$94 million". The bare figure is then checked against the sources like any other number. 176 of the 176 cases with a number flag name only figures that the rewrite itself introduced. So the docstring on line 33, which says the written forms are equal, holds for the converted value and not for the set of tokens. This does not change the Track A precision result: that check searched each flagged literal in its converted unit forms as well (percent and basis points, full and scaled amounts) and found none.
+In the first run (`track_b_first_run.md`) the `unit_reformat` control missed its target: the reference read "425 bps" as 425, 4.25 and 4.25%, and asked for all three. `bare_digits` in `reference/kasauti.py` fixes that. The fix follows from what the notation means and was not fitted to cases, but it was made after seeing them, so the `unit_reformat` line is a regression check and not a held-out result. The cases are the same frozen file. Cases of this kind that still carry a number flag: 0.
 
 ## How much of `light_paraphrase` could fail
 

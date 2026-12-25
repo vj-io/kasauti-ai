@@ -25,22 +25,16 @@ def why_missed(r):
     return ', '.join(exempt) or 'none', ', '.join(present) or 'none'
 
 def mechanisms(by):
-    """Why the reformatting control fails, and how much of the paraphrase control could have failed."""
-    moved = [r for r in by['unit_reformat'] if any(f.startswith('number_') for f in r['flags'])]
-    bare = 0
-    for r in moved:
-        new = kasauti.hard_numbers(r['mutated']) - kasauti.numbers(r['original'])
-        named = {'#' + n for f in r['flags'] if f.startswith('number_') for n in f.split(':', 1)[1].split(',')}
-        bare += named <= new
+    """What changed since the first run, and how much of the paraphrase control could have failed."""
     p = by['light_paraphrase']
     same = sum(kasauti.toks(r['original']) == kasauti.toks(r['mutated']) for r in p)
-    return ['## Why `unit_reformat` is flagged\n',
-            f'`numbers()` in `reference/kasauti.py` returns the converted value and also the bare figure: line 42 adds `#425` for '
-            f'"425 bps", line 44 adds `#94` for "$94 million". The bare figure is then checked against the sources like any other number. '
-            f'{bare} of the {len(moved)} cases with a number flag name only figures that the rewrite itself introduced. '
-            f'So the docstring on line 33, which says the written forms are equal, holds for the converted value and not for the set of '
-            f'tokens. This does not change the Track A precision result: that check searched each flagged literal in its converted unit '
-            f'forms as well (percent and basis points, full and scaled amounts) and found none.\n',
+    left = [r for r in by['unit_reformat'] if any(f.startswith('number_') for f in r['flags'])]
+    return ['## The unit rule was changed after the first run\n',
+            'In the first run (`track_b_first_run.md`) the `unit_reformat` control missed its target: the reference read "425 bps" as 425, 4.25 '
+            'and 4.25%, and asked for all three. `bare_digits` in `reference/kasauti.py` fixes that. The fix follows from what the notation means and was '
+            'not fitted to cases, but it was made after seeing them, so the `unit_reformat` line is a regression check and not a held-out result. '
+            f'The cases are the same frozen file. Cases of this kind that still carry a number flag: {len(left)}'
+            + (': ' + '; '.join(f'"{r["mutated"]}" ({", ".join(r["flags"])})' for r in left[:5]) if left else '') + '.\n',
             '## How much of `light_paraphrase` could fail\n',
             f'In {same} of {len(p)} cases the edit changes only words the tokeniser drops, so the token set is identical and the verdict '
             f'cannot move. The zero above is evidence only from the other {len(p) - same} cases, and most of those add a short lead-in '

@@ -152,7 +152,7 @@ The full protocol and score sheet were not brought into this repository.
 | File | Content |
 |---|---|
 | `bench/results/track_a.jsonl`, `track_a_summary.md` | Per-board and aggregate |
-| `bench/results/track_a_precision.csv` | The hand-labelled sample |
+| `bench/results/track_a_precision.csv` | A machine check of every unsupported observation against the raw files (not human labels) |
 | bench/track_b_seeded/cases.jsonl, results/track_b.jsonl | Mutations and outcomes |
 | bench/track_c_followup/questions.json, results/track_c.jsonl | Frozen questions and outcomes |
 | bench/probe_absent_content/traps.json, sheet.csv | Probe materials and scores |

@@ -44,7 +44,7 @@ The store has no locking.
 `state.json`, and it refuses if the file changed since the assay.
 
 **Consequences.** Safe by default. Agents must call `ks_safe_context` to benefit. That tool returns
-grounded entries only unless asked for weak ones, because three invented schedule items on the
+grounded entries only unless asked for weak ones, because four invented schedule items on the
 flagship board are only `weak`.
 
 ---

@@ -54,7 +54,7 @@ Pattern: optional `$`, digits with optional commas and decimals, optional unit.
 | `$94,000,000` | `#94000000` |
 | `$94 million` | `#94000000`, `#94` |
 | `4.25%` or `4.25 per cent` | `%4.25`, `#4.25` |
-| `425 bps` | `#425`, `%4.25`, `#4.25` |
+| `425 bps` | `#425`, `%4.25`, `#4.25`. In an observation, `#425` needs no source of its own when a source has `%4.25` |
 | `$1.2B` | `#1200000000`, `#1.2` |
 | `₹5 crore` | `#50000000`, `#5` |
 | `Section 6.56` | `#6.56` |
