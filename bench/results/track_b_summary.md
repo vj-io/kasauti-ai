@@ -63,9 +63,46 @@ Verdict changed, by group: all numbers present 13/65; a number missing 94/94; no
 | million_to_full | 0/4 = 0.0% (95% interval 0.0% to 49.0%) | grounded 4 |
 | percent_to_bps | 126/193 = 65.3% (95% interval 58.3% to 71.6%) | grounded 52, misattributed? 14, ungrounded 126, weak 1 |
 
+## Why `unit_reformat` is flagged
+
+`numbers()` in `reference/kasauti.py` returns the converted value and also the bare figure: line 42 adds `#425` for "425 bps", line 44 adds `#94` for "$94 million". The bare figure is then checked against the sources like any other number. 176 of the 176 cases with a number flag name only figures that the rewrite itself introduced. So the docstring on line 33, which says the written forms are equal, holds for the converted value and not for the set of tokens. This does not change the Track A precision result: that check searched each flagged literal in its converted unit forms as well (percent and basis points, full and scaled amounts) and found none.
+
+## How much of `light_paraphrase` could fail
+
+In 69 of 300 cases the edit changes only words the tokeniser drops, so the token set is identical and the verdict cannot move. The zero above is evidence only from the other 231 cases, and most of those add a short lead-in rather than reorder clauses.
+
+## Cases per kind
+
+Bases are drawn in seeded order until the cap; "without the mutation" counts those drawn that could not take it.
+
+| kind | cases | bases drawn | without the mutation | what a base needs |
+|---|---|---|---|---|
+| amount_scale | 132 | 2251 | 2119 | entry has a currency amount or a magnitude word, and ten times it is absent |
+| date_shift | 271 | 2251 | 1980 | entry has a year outside an identifier |
+| invented_item_numbered | 300 | 300 | 0 | any base |
+| invented_item_numberfree | 300 | 300 | 0 | any base |
+| light_paraphrase | 300 | 300 | 0 | any base |
+| name_swap | 300 | 1417 | 1117 | entry has an organisation name |
+| number_swap | 300 | 681 | 381 | entry has a number that is not a year or a label |
+| section_shift | 209 | 2251 | 2042 | entry cites a numbered section, article or schedule |
+| unit_reformat | 300 | 1986 | 1686 | entry has an amount or rate that can be rewritten |
+| unknown_document | 300 | 300 | 0 | any base |
+| untouched | 300 | 300 | 0 | any base |
+| wrong_document | 300 | 300 | 0 | any base |
+
 ## Cases where the new value is derivable from the entry
 
-1 cases are labelled derivable: date_shift-0102 (grounded). They are included in the recall above.
+The generator labels this only for `number_swap`, `amount_scale` and `date_shift`: 1 labelled (date_shift-0102, got `grounded`). They are included in the recall above. `invented_item_numbered` checked absence but not derivability; see the misses below.
+
+## Every recall miss
+
+| case | verdict | new numbers in no source but derivable (exempt) | new numbers present in the cited document |
+|---|---|---|---|
+| date_shift-0102 | grounded | 1995 | none |
+| invented_item_numbered-0231 | unanchored | 1.02, 2051, 3237000 | 21 |
+| invented_item_numbered-0288 | weak | 187000, 2034 | 11, 2.4 |
+
+A number is exempt when some sum, difference, product or ratio of two other numbers in the entry is within tolerance of it (`_derivable` in `reference/kasauti.py`). With several numbers in an entry, an invented amount or year can pass this way.
 
 ## Limits
 

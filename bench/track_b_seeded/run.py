@@ -12,6 +12,49 @@ def correct(expected, got, lower_coverage):
     return {'ungrounded': got == 'ungrounded', 'not_grounded': got != 'grounded', 'not_ungrounded': got != 'ungrounded',
             'unchanged': got == 'grounded', 'not_grounded_or_lower_coverage': got != 'grounded' or lower_coverage}[expected]
 
+def why_missed(r):
+    entries, docs = load(r['board'])
+    ix = kasauti.Index(docs)
+    doc = kasauti.resolve_document(ix, r['document'])
+    nums = kasauti.hard_numbers(r['mutated'])
+    vals = sorted(float(t[1:]) for t in nums)
+    new = sorted(nums - kasauti.hard_numbers(r['original']))
+    exempt = [t[1:] for t in new if t not in ix.all_nums
+              and kasauti._derivable(float(t[1:]), [v for v in vals if kasauti._fmt(v) != t[1:]])]
+    present = [t[1:] for t in new if doc and t in ix.doc_nums[doc]]
+    return ', '.join(exempt) or 'none', ', '.join(present) or 'none'
+
+def mechanisms(by):
+    """Why the reformatting control fails, and how much of the paraphrase control could have failed."""
+    moved = [r for r in by['unit_reformat'] if any(f.startswith('number_') for f in r['flags'])]
+    bare = 0
+    for r in moved:
+        new = kasauti.hard_numbers(r['mutated']) - kasauti.numbers(r['original'])
+        named = {'#' + n for f in r['flags'] if f.startswith('number_') for n in f.split(':', 1)[1].split(',')}
+        bare += named <= new
+    p = by['light_paraphrase']
+    same = sum(kasauti.toks(r['original']) == kasauti.toks(r['mutated']) for r in p)
+    return ['## Why `unit_reformat` is flagged\n',
+            f'`numbers()` in `reference/kasauti.py` returns the converted value and also the bare figure: line 42 adds `#425` for '
+            f'"425 bps", line 44 adds `#94` for "$94 million". The bare figure is then checked against the sources like any other number. '
+            f'{bare} of the {len(moved)} cases with a number flag name only figures that the rewrite itself introduced. '
+            f'So the docstring on line 33, which says the written forms are equal, holds for the converted value and not for the set of '
+            f'tokens. This does not change the Track A precision result: that check searched each flagged literal in its converted unit '
+            f'forms as well (percent and basis points, full and scaled amounts) and found none.\n',
+            '## How much of `light_paraphrase` could fail\n',
+            f'In {same} of {len(p)} cases the edit changes only words the tokeniser drops, so the token set is identical and the verdict '
+            f'cannot move. The zero above is evidence only from the other {len(p) - same} cases, and most of those add a short lead-in '
+            f'rather than reorder clauses.\n']
+
+def coverage_of_kinds(meta):
+    reason = dict(number_swap='entry has a number that is not a year or a label', amount_scale='entry has a currency amount or a magnitude word, and ten times it is absent',
+                  date_shift='entry has a year outside an identifier', section_shift='entry cites a numbered section, article or schedule',
+                  name_swap='entry has an organisation name', unit_reformat='entry has an amount or rate that can be rewritten')
+    return ['## Cases per kind\n',
+            'Bases are drawn in seeded order until the cap; "without the mutation" counts those drawn that could not take it.\n',
+            table(['kind', 'cases', 'bases drawn', 'without the mutation', 'what a base needs'],
+                  [[k, c['cases'], c['bases_tried'], c['bases_without_this_mutation'], reason.get(k, 'any base')] for k, c in meta['kinds'].items()])]
+
 def main():
     cases = [json.loads(line) for line in open(os.path.join(ROOT, 'bench', 'track_b_seeded', 'cases.jsonl'), encoding='utf-8')]
     assert cases, 'cases.jsonl is empty: run generate.py'
@@ -93,10 +136,18 @@ def summary(rows):
                 [d, rate(sum(r['got'] == 'ungrounded' for r in rs), len(rs)), verdicts(rs)] for d, rs in
                 ((d, [r for r in by['unit_reformat'] if r['labels']['direction'] == d])
                  for d in sorted({r['labels']['direction'] for r in by['unit_reformat']}))])]
+    out += mechanisms(by)
+    out += coverage_of_kinds(meta)
     derived = [r for r in rows if r['labels'].get('derivable')]
     out += ['## Cases where the new value is derivable from the entry\n',
-            f'{len(derived)} cases are labelled derivable: ' + (', '.join(f"{r['case_id']} ({r['got']})" for r in derived) or 'none') +
-            '. They are included in the recall above.\n',
+            f'The generator labels this only for `number_swap`, `amount_scale` and `date_shift`: {len(derived)} labelled (' +
+            (', '.join(f"{r['case_id']}, got `{r['got']}`" for r in derived) or 'none') + '). They are included in the recall above. '
+            '`invented_item_numbered` checked absence but not derivability; see the misses below.\n',
+            '## Every recall miss\n',
+            table(['case', 'verdict', 'new numbers in no source but derivable (exempt)', 'new numbers present in the cited document'],
+                  [[r['case_id'], r['got'], *why_missed(r)] for k in RECALL for r in by[k] if not r['correct']]),
+            'A number is exempt when some sum, difference, product or ratio of two other numbers in the entry is within tolerance of it '
+            '(`_derivable` in `reference/kasauti.py`). With several numbers in an entry, an invented amount or year can pass this way.\n',
             '## Limits\n',
             'The intervals treat cases as independent; the same base texts recur across kinds and many share a template. '
             'These are synthetic edits, not samples of how agents actually invent. The detector was not tuned on these cases.\n']

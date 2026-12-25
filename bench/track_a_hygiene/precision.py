@@ -166,7 +166,8 @@ def main(tasks):
                 hits = search(variants, raw)
                 if name.startswith('document '):
                     # the flag is about the file list, so a phrase hit inside a file does not make the file exist
-                    verdict = 'no_such_file' if kasauti.resolve_document(ix, cited) is None else 'file_exists'
+                    stem = lambda n: re.sub(r'[^a-z0-9]+', ' ', os.path.splitext(n)[0].lower()).strip()
+                    verdict = 'file_exists' if stem(cited) in {stem(fn) for fn in raw} else 'no_such_file'
                 else:
                     verdict = 'found' if hits else 'absent'
                 found.append(verdict in ('found', 'file_exists'))
@@ -199,8 +200,8 @@ def report(rows, obs, control, missed, files):
             ['positive control: distinct literals from grounded observations found in their cited file', f'{control["found"]}/{control["n"]}']]),
         'The intervals treat the observations as independent. They are not: most come from one reader and sit in a few templated '
         'families (see `track_a_summary.md`), so the real uncertainty is wider.\n',
-        'An earlier run of this check reported one fewer observation with every value absent: the word form "three hundred fifty" '
-        'matched inside "three hundred fifty million". The matcher was fixed and the check re-run; the other result is unchanged.\n',
+        'An earlier run of this check counted one flagged value as found because the word form "three hundred fifty" matched inside '
+        '"three hundred fifty million". The matcher was fixed and the check re-run.\n',
         '## Values\n',
         table(['value kind', 'verdict', 'count'], [[k, v, c] for (k, v), c in sorted(by.items())]),
         'A `found` value is a hit anywhere in any source file, including unrelated uses of the same digits; read the `hits` column.\n',
@@ -216,7 +217,7 @@ def report(rows, obs, control, missed, files):
         '- Values that a reader would compute or infer (a sum, a date plus a term, "half of").\n'
         '- Written forms outside the variant list, including other languages and dates written as numbers.\n'
         '- A value that is present but attached to a different subject counts as found; a right value used wrongly is not an error here.\n'
-        '- For a cited document that is not among the files, the check is only that no file has that name. A name such as '
+        '- For a cited document that is not among the files, the check is only that no file has that name, ignoring extension and punctuation. A name such as '
         '"A / B" may describe two real files, which a reader might accept as a citation.\n'])
 
 if __name__ == '__main__':

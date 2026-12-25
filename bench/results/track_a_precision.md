@@ -12,7 +12,7 @@ Written by `bench/track_a_hygiene/precision.py`. All 80 unsupported observations
 
 The intervals treat the observations as independent. They are not: most come from one reader and sit in a few templated families (see `track_a_summary.md`), so the real uncertainty is wider.
 
-An earlier run of this check reported one fewer observation with every value absent: the word form "three hundred fifty" matched inside "three hundred fifty million". The matcher was fixed and the check re-run; the other result is unchanged.
+An earlier run of this check counted one flagged value as found because the word form "three hundred fifty" matched inside "three hundred fifty million". The matcher was fixed and the check re-run.
 
 ## Values
 
@@ -53,4 +53,4 @@ The listed literals are pieces of a dotted identifier or a dotted date in the fi
 - Values that a reader would compute or infer (a sum, a date plus a term, "half of").
 - Written forms outside the variant list, including other languages and dates written as numbers.
 - A value that is present but attached to a different subject counts as found; a right value used wrongly is not an error here.
-- For a cited document that is not among the files, the check is only that no file has that name. A name such as "A / B" may describe two real files, which a reader might accept as a citation.
+- For a cited document that is not among the files, the check is only that no file has that name, ignoring extension and punctuation. A name such as "A / B" may describe two real files, which a reader might accept as a citation.

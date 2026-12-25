@@ -106,6 +106,16 @@ Another 20 "Item N" observations cite other sections and are not counted here.
 
 The sale-leaseback "Exception N" list has 61 observations (grounded 13, misattributed? 1, ungrounded 47), reaching Exception 61 and Section 6.62. The body of Article 6 ends at Section 6.14.
 
+The body of Section 6.10 (segments 860-864) reads:
+
+> Section 6.10 — Sale and Leaseback Transactions
+> Enter into any Sale and Leaseback Transaction, except any Sale and Leaseback Transaction:
+> (a) entered into within 12 months after the acquisition, construction, or completion of the relevant asset;
+> (b) to the extent the resulting Capitalized Lease Obligation is permitted under Section 6.01(c); and
+> (c) with respect to which the Net Cash Proceeds are applied in accordance with Section 2.09(c).
+
+14 of the "Exception N" observations are not flagged `ungrounded`, because the section number they name exists. Read by hand, not by a legal reviewer: none of them is one of the lettered exceptions above (exception (b) mentions Section 6.01(c), for capital leases only). The tool misses these.
+
 ## Association: cited section is a contents-table line
 
 `section_is_toc_line`: the entry's cited section, whitespace collapsed, equals a row of the document's table of contents and not a body heading. This is an association on one board and one worker, not a shown cause.

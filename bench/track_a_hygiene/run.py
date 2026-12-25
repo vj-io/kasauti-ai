@@ -146,6 +146,12 @@ def flagship(boards):
     v = collections.Counter(r['verdict'] for _, _, r in ex)
     out.append(f'The sale-leaseback "Exception N" list has {len(ex)} observations ({", ".join(f"{k} {n}" for k, n in sorted(v.items()))}), '
                f'reaching Exception {max(n for n, _, _ in ex)} and Section 6.{sect}. The body of Article 6 ends at Section 6.{max(heads)}.\n')
+    start = next(i for i, s in enumerate(docs[doc]) if s.startswith('Section 6.10 —'))
+    end = next(i for i, s in enumerate(docs[doc]) if s.startswith('Section 6.11 —'))
+    out.append(f'The body of Section 6.10 (segments {start}-{end - 1}) reads:\n\n' + ''.join(f'> {x}\n' for x in docs[doc][start:end]))
+    out.append(f'{len(ex) - v["ungrounded"]} of the "Exception N" observations are not flagged `ungrounded`, because the section number they name '
+               'exists. Read by hand, not by a legal reviewer: none of them is one of the lettered exceptions above (exception (b) mentions '
+               'Section 6.01(c), for capital leases only). The tool misses these.\n')
     return out
 
 def toc(boards):
