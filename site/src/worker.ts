@@ -148,7 +148,7 @@ async function answer({ text, documents }: Extract<Job, { task: "answer" }>) {
     view: h("section", { "aria-labelledby": "result-title" },
       title(lines.map((l, i) => [i ? " " : "", h("span", {}, l)])), caution(unread, warnings),
       h("p", { class: "lead" }, `Compared with ${some(Object.keys(sources).length, "document")}, beside the passage closest to each sentence. No model was asked.`), h("div", { class: "saves" }),
-      group(badge("ungrounded"), checked.sentences.filter((s) => s.verdict === "ungrounded")), group(checked.counts["ungrounded"] ? "The other sentences" : "Every sentence", checked.sentences.filter((s) => s.verdict !== "ungrounded")), limits()),
+      group(badge("ungrounded"), checked.sentences.filter((s) => s.verdict === "ungrounded")), group(checked.counts["ungrounded"] ? "Other sentences" : "Sentences", checked.sentences.filter((s) => s.verdict !== "ungrounded")), limits()),
   });
 }
 

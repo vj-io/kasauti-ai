@@ -78,8 +78,10 @@ footer p + p { margin-top: var(--space-2); }
 .tested td { font-variant-numeric: tabular-nums; }
 .tested tr > :last-child { padding-right: 0; }
 .raw { margin-top: var(--space-4); font-size: var(--text-s); }
-@media (min-width: 70rem) { .tested { grid-template-columns: minmax(0, 1fr) 19rem; } }
+.tested .raw { margin-top: calc(-1 * var(--space-2)); }
+@media (min-width: 70rem) { .tested { grid-template: auto 1fr / minmax(0, 1fr) 19rem; } .tested aside { grid-area: 1 / 2 / span 2; } }
 .pending { padding-left: 1.1em; list-style: disc; max-width: 42rem; margin-top: var(--space-4); }
+.pending + p { margin-top: var(--space-4); }
 .pending li + li { margin-top: var(--space-2); }
 
 /* Try: the form is the same pair as the evidence, stone for what was remembered and paper for documents */
