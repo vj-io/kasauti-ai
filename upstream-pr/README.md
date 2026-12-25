@@ -4,7 +4,7 @@ Patches for `dl1683/irys-stateful-swarms`, each based on `df4904836f9132288ecc11
 
 ## Send first: skip-heading-only-sections.patch
 
-It removes a cause of unsupported findings, where the other patch detects some of them afterwards. It is also the smaller of the two, adds no field or behaviour a maintainer has to adopt, and conflicts with one open PR (#49) where `grounding-field.patch` overlaps four (#51, #52, #56, #57). Its effect on scores has not been measured.
+It addresses a likely cause of unsupported findings, where the other patch detects some of them afterwards. It is also the smaller of the two, adds no field and changes no interface, and conflicts with one open PR (#49) where `grounding-field.patch` does not apply over four (#51, #52, #56, #57). Its effect on scores has not been measured.
 
 ## skip-heading-only-sections.patch
 

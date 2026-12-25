@@ -46,6 +46,9 @@ Both runs used `mcp<2`. `pyproject.toml` allows `mcp>=1.0.0`, which now installs
 - The effect on findings, scores, cost or run time is unknown: no model was run.
 - Only `.docx` input converted by pandoc was checked, not PDF.
 - A contents entry worded differently from its body heading is still sent.
+- So is a contents line that ends in a page number or a dot leader, the usual form when the page column is filled in. It works on this draft because that column is empty.
+- A heading with no text that is not repeated later, such as an article title followed directly by `9.01` clauses, is still sent. The rule is "written again later", not "heading only".
+- The check reads the rest of the document once per candidate section: about 5 seconds for the 60 candidates of this 319,000-character draft on my machine.
 - A short passage that appears twice is read once.
 - The check looks for the words later in the document, not inside a request. If the only later copy were in a section the first reading does not send (level 3, or under 50 characters), the line would not be read.
 - In this draft the body headings are not recognised by the section index, so the agreement's text is still read under the last contents entry, `Schedule 11.13`. Findings from it carry that section name. This PR does not fix that.

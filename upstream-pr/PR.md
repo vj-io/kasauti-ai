@@ -54,12 +54,13 @@ Not every flag is an invented fact. The four on merger-remedies are comparisons 
 - The check runs once, when the entry is written. A document added later does not re-check it.
 - Written-out numbers are not read: "30 days" against "thirty days" is flagged. European separators (`1.500.000`) are not read either.
 - A wrong number that happens to equal a sum, product or ratio of two supported numbers in the entry passes. A total of three numbers that is not in the document is flagged.
+- A scaled figure passes when its bare number appears anywhere: "$50 million" is not flagged if the document says "50 days".
 - Section and clause numbers count as numbers.
 - The HTML export and Mermaid diagram do not show the field.
 - `claude-plugin/server` is not rebuilt in this PR, so plugin installs change only after `build.sh`.
 
 ## Related open pull requests
 
-#51, #52, #56 and #57 also edit `src/index.ts` or `test/test_workflow.mjs` (#51, #52 and #56 also edit `src/render/fmt.ts` or `src/logic.ts`), so whichever merges second will need a rebase. #51 and #52 check entries again when a source changes; this one checks an entry when it is written.
+I applied each of #49, #51, #52, #53, #56, #57 and #60 to `df49048` and then this patch. It applies over #49, #53 and #60. It does not apply over #51, #52, #56 or #57, so whichever merges second needs a rebase. #51 and #52 check entries again when a source changes; this one checks an entry when it is written.
 
 Built for Prove & Build.
