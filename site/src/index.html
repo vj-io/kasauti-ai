@@ -1,0 +1,86 @@
+<!-- typed: 150,000 700,000 -->
+<section class="hero" aria-labelledby="title">
+<h1 id="title" class="headline">Was it ever true?</h1>
+<p class="lead">An AI agent read {{flagship_files}} documents and stored {{flagship_observations}} facts in its memory. Later steps trust that memory. Kasauti compares each stored fact with the document it cites, and asks no model.</p>
+<div class="touchstone stone">
+<div class="facing">
+<section class="remembers" aria-labelledby="remembers">
+<h2 id="remembers">What the agent remembers</h2>
+{{claim_marked}}
+<div class="soft">{{claim_reason}}<p>Stored with a confidence of {{claim_confidence}}.</p></div>
+</section>
+<section class="says" aria-labelledby="says">
+<h2 id="says">What the document says</h2>
+{{clause_figure}}
+</section>
+</div>
+<div class="slab needs-js" id="slab">{{slab}}</div>
+</div>
+{{key}}
+</section>
+
+<section class="part" aria-labelledby="spread">
+<h2 id="spread">How it spread</h2>
+<div>
+<p>The real fee, $150,000 a year, is in the Fee Letter, which is part of the commitment letter file. The agent compared it with the invented one, and the difference became a calculated exposure of $700,000.</p>
+{{chain}}
+<p>One more conclusion, <a href="{{chain_last_link}}">{{chain_last}}</a>, lists the invented fee again. <a href="{{chain_link}}">Read the whole chain</a> in the report.</p>
+</div>
+</section>
+
+<section class="part" aria-labelledby="right">
+<h2 id="right">What the final report got right</h2>
+<div>
+<p>The report that the agent handed in contains none of this. The step that wrote it left these entries out, and the report met {{flagship_lab}} criteria of a public legal benchmark. That score was fair.</p>
+<p>The memory is what stays. An agent that keeps it answers the next question from it. For {{exposed_raw}} of {{questions}} follow-up questions written for this case, the {{context_entries}} entries an agent would retrieve include at least one unsupported fact. Through Kasauti's safe context, {{exposed_safe}} do.</p>
+</div>
+</section>
+
+<section class="part" aria-labelledby="yours">
+<h2 id="yours">Try it</h2>
+<div class="doors">
+<div>
+<h3>Check an AI answer</h3>
+<p>Paste what a chatbot told you and add the documents it was given. Each sentence is marked, beside the passage closest to it.</p>
+<p class="actions"><a class="button" href="try.html#rent-answer">Check a sample answer</a> <a href="try.html#answer">Use my own</a></p>
+</div>
+<div>
+<h3>Check an agent's memory</h3>
+<p>Add a blackboard file and the documents the agent read. You see which facts no document supports, and what was built on them.</p>
+<p class="actions"><a class="button" href="try.html#credit-agreement">Check the board above</a> <a href="try.html#memory">Use my own</a></p>
+</div>
+<p class="note">Both run inside this browser tab. Your files are not uploaded.</p>
+</div>
+</section>
+
+<section class="part" aria-labelledby="works">
+<h2 id="works">How it works</h2>
+<ol class="four">
+<li><h3>Find the passage</h3><p>In the cited document, find the passage that shares the most distinctive words and numbers with the stored fact.</p></li>
+<li><h3>Check the hard facts</h3><p>Does the document exist? Is each number and section reference in a source, in any written form? Could a number be arithmetic on others that are?</p></li>
+<li><h3>Trace</h3><p>Mark the conclusions that repeat an unsupported value, or that rest only on unsupported facts.</p></li>
+<li><h3>Withhold</h3><p>Give the agent the supported facts, with a list of what was left out and why.</p></li>
+</ol>
+</section>
+
+<section class="part" aria-labelledby="where">
+<h2 id="where">Where it runs</h2>
+<div>
+<dl class="record">
+<dt>Command line</dt><dd><code>kasauti check</code> for an answer, <code>kasauti gate</code> for a memory. The gate exits with an error, so a build can stop.</dd>
+<dt>MCP server</dt><dd>Runs beside <code>blackboard-mcp</code>. <code>ks_safe_context</code> gives an agent only the entries its documents support.</dd>
+<dt>Claude Code plugin</dt><dd>A hook checks entries as they are written.</dd>
+<dt>GitHub Action</dt><dd>Fails a job when the memory holds unsupported facts.</dd>
+<dt>This page</dt><dd><a href="try.html">Try it</a> runs the same code in your browser.</dd>
+</dl>
+<p>It reads .docx, .xlsx, .pdf with a text layer, .eml, .txt and .md files. It never changes the agent's memory unless you tell it to add tags.</p>
+</div>
+</section>
+
+<section class="part" aria-labelledby="limits">
+<h2 id="limits">Limits</h2>
+<div>
+<ul class="plain">{{limits}}</ul>
+<p><a href="results.html">Results</a> gives the tests behind these limits.</p>
+</div>
+</section>

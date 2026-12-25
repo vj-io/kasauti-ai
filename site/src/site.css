@@ -1,0 +1,64 @@
+/* What the site adds to the report's style sheet: the home page's slab, the text sections, the form and its results. */
+h3 { margin: 0; font-size: var(--text-m); font-weight: 650; }
+code { font: 0.9375em/1.4 ui-monospace, Menlo, Consolas, monospace; }
+pre { margin: 0; }
+.brand a { display: flex; gap: 0.35em; align-items: center; min-height: var(--target); color: inherit; text-decoration: none; }
+.brand { padding: 0; }
+main { display: block; }
+.bar { padding: var(--space-1) 0; }
+
+/* Home: the claim and every streak on one slab, with the clause laid over its edge */
+.hero { padding-top: var(--space-8); }
+.touchstone { margin-top: var(--space-8); }
+.touchstone .slab { margin-top: var(--space-2); }
+.facing { display: grid; gap: var(--space-6); padding: var(--space-6) var(--space-4) 0; }
+.facing h2 { font-size: var(--text-m); }
+.remembers { display: grid; gap: var(--space-2); align-content: start; }
+.remembers .big { padding: 0; }
+.says { color: var(--ink); background: var(--paper); border-radius: var(--radius-sheet); padding: var(--space-4) var(--space-6) var(--space-6); align-self: start; }
+.says .paper { border: 0; margin-top: var(--space-1); }
+.says figcaption { font-size: var(--text-s); color: var(--muted); margin-bottom: var(--space-2); }
+/* A sheet on the stone keeps the colours of paper */
+.stone .says { --focus: #0b57d0; --muted: #4a585b; --weak: #4f6470; --refuted: #b3261e; }
+@media (prefers-color-scheme: dark) { .stone .says { --focus: #8ccbe0; --muted: #a9b8bb; --weak: #a9bcc4; --refuted: #ff8a73; } }
+@media (min-width: 60rem) {
+  .touchstone { margin-top: var(--space-12); }
+  .facing { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: var(--space-12); padding: var(--space-6) var(--space-8) 0 var(--space-4); }
+  .says { margin-top: calc(-1 * var(--space-12)); outline: 1px solid var(--line); }
+}
+
+/* Text sections: the heading stands in the margin */
+.part { margin-top: var(--space-20); }
+.part > h2, .chapter > h2 { font-size: var(--text-xl); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.part > :not(h2) { margin-top: var(--space-4); }
+.part p, .chapter p { max-width: 42rem; }
+.part p + p, .chains + p { margin-top: var(--space-4); }
+@media (min-width: 60rem) {
+  .part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 13fr); gap: var(--space-12); }
+  .part > :not(h2) { margin-top: 0.2rem; }
+}
+.doors { display: grid; gap: var(--space-8) var(--space-12); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.doors p { margin-top: var(--space-2); }
+.doors > .note { grid-column: 1 / -1; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.doors .actions { margin-top: var(--space-4); }
+.actions > a:not(.button) { display: inline-flex; align-items: center; min-height: var(--target); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--target); padding: var(--space-2) var(--space-4); font: inherit; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; color: var(--table); background: var(--ink); border: 1px solid var(--ink); border-radius: var(--radius-control); cursor: pointer; }
+.button:hover { background: var(--muted); border-color: var(--muted); }
+.button.quiet { color: var(--ink); background: none; border-color: var(--muted); }
+.button.quiet:hover { background: var(--paper); border-color: var(--ink); }
+.four { counter-reset: step; display: grid; gap: var(--space-6) var(--space-12); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.four li { counter-increment: step; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); }
+.four li::before { content: counter(step); font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; }
+.four li > * { grid-column: 2; }
+.four li > h3 { grid-row: 1; }
+.plain { padding-left: 1.1em; list-style: disc; max-width: 42rem; }
+.plain li + li { margin-top: var(--space-2); }
+.plain + p, .record + p { margin-top: var(--space-6); }
+.part .record { margin-top: 0; }
+@media (max-width: 39.99rem) { .record dt { color: var(--ink); font-weight: 650; } }
+footer p { max-width: 60rem; }
+footer p + p { margin-top: var(--space-2); }
+
+/* Links in running text sit close together, so only links that stand alone get the full target size */
+@media print { .bar nav, .actions, .needs-js { display: none !important; } }
