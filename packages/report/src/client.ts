@@ -9,7 +9,7 @@ function toDom(node: Child): Node {
   if (node === null || node === false || node === undefined) return document.createTextNode("");
   if (typeof node !== "object") return document.createTextNode(visible(String(node)));
   const el = document.createElement(node.tag);
-  for (const [k, v] of Object.entries(node.attrs)) if (v !== undefined && v !== false) el.setAttribute(k, v === true ? "" : visible(String(v)));
+  for (const [k, v] of Object.entries(node.attrs)) if (v !== undefined && v !== false) el.setAttribute(k, v === true ? "" : String(v));
   el.append(...node.children.map(toDom));
   return el;
 }
@@ -126,6 +126,7 @@ function start(ctx: Context) {
     const back = place?.from ? byId(view).querySelector<HTMLElement>(`a[href="${CSS.escape(place.from)}"]`) : null;
     const target = back ?? (chain ? document.getElementById(hash.slice(1))?.querySelector<HTMLElement>("a") : null) ?? title;
     target.focus({ preventScroll: place?.y !== undefined });
+    back?.scrollIntoView({ block: "nearest" }); // rows above it may have a different height now
     if (chain && place?.y === undefined) document.getElementById(hash.slice(1))?.scrollIntoView();
   }
   addEventListener("hashchange", () => route(false));

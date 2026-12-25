@@ -2,7 +2,7 @@
 import { toCertificate, type AssayResult, type Board, type Sources } from "@kasauti/core";
 import { CSS, CSS_HASH, JS, JS_HASH } from "./assets.generated.js";
 import { embed, pack, type Context } from "./data.js";
-import { escapeHtml, h, toHtml } from "./h.js";
+import { escapeHtml, h, toHtml, visible } from "./h.js";
 import { count, entriesView, flaggedView, summaryView, traceView } from "./views.js";
 
 export interface ReportInput { board: Board; result: AssayResult; sources: Sources; title: string; assayedAt?: string; sourceText?: boolean }
@@ -31,7 +31,7 @@ export function renderReport({ board, result, sources, title, assayedAt, sourceT
 <meta http-equiv="Content-Security-Policy" content="${policy}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>${escapeHtml(title)} | Kasauti</title>
+<title>${escapeHtml(visible(title))} | Kasauti</title>
 <style>${CSS}</style>
 </head>
 <body>

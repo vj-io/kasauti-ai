@@ -8,17 +8,16 @@ import { chains, type Step } from "./trace.js";
 export const count = (x: number): string => x.toLocaleString("en-US");
 const some = (n: number, one: string, many = `${one}s`): string => `${count(n)} ${n === 1 ? one : many}`;
 export const ORDER: Verdict[] = ["grounded", "weak", "unanchored", "misattributed?", "ungrounded", "no_document", "tainted"];
-const FLAGGED = new Set(FLAGGED_VERDICTS);
 
 /** Entry and position together: many entries share one ID. */
-const name = (id: string, index: number): El => h("span", { class: "id" }, h("bdi", {}, id || "no ID"), ` #${index}`);
+const name = (id: string, index: number): El => h("span", { class: "id" }, h("bdi", {}, id || "no ID"), `\u00a0#${index}`);
 const link = (ctx: Context, index: number): El => h("a", { href: `#entry-${index}` }, name(ctx.board.entries[index]!.id, index));
 const links = (ctx: Context, list: number[], max = 12): Children => [
   list.slice(0, max).map((i, at) => [at ? ", " : "", link(ctx, i)]), list.length > max && ` and ${count(list.length - max)} more`,
 ];
 
 export const verdictClass = (v: Verdict): string => `v-${v.replace("?", "")}`;
-export const badge = (v: Verdict): El => h("span", { class: `badge ${verdictClass(v)}` }, h("span", { class: "sign", "aria-hidden": "true" }, VERDICTS[v].mark), ` ${VERDICTS[v].label}`);
+export const badge = (v: Verdict): El => h("span", { class: `badge ${verdictClass(v)}` }, h("span", { class: "sign", "aria-hidden": "true" }, VERDICTS[v].mark), " ", h("span", { class: "word" }, VERDICTS[v].label));
 
 const TAG: Partial<Record<Mark, string>> = { missing: "in no source", elsewhere: "in another document", unseen: "in no source" };
 const marked = (spans: Span[]): Children => spans.map((s) => {
@@ -90,7 +89,7 @@ export function summaryView(ctx: Context, cert: Certificate): El {
         role: "img",
         "aria-label": `${some(s.observations, "observation")} in board order: ${ORDER.filter((v) => s.observation_verdicts[v]).map((v) => `${count(s.observation_verdicts[v]!)} ${VERDICTS[v].label.toLowerCase()}`).join(", ")}. The list of all entries holds the same facts as text.`,
       }),
-      h("p", { class: "readout" }, "Each streak is one remembered fact, in board order, left to right and down. Point at a streak to read it.")),
+      h("p", { class: "readout" }, "Each streak is one remembered fact, in board order, left to right and down. Choose a streak to read it.")),
     key(ctx),
     tainted.length > 0 && h("section", { "aria-labelledby": "reached" },
       h("h2", { id: "reached" }, "Conclusions that rest on unsupported facts"),
@@ -134,7 +133,7 @@ export function flaggedView(ctx: Context, cert: Certificate): El {
   return h("section", { id: "flagged", class: "view", "aria-labelledby": "flagged-title" },
     h("h1", { id: "flagged-title", tabindex: -1 }, "Flagged entries"),
     h("p", { class: "lead" }, cert.flagged.length
-      ? "Left, on stone: what the board remembers. Right: why it was flagged. Most serious first."
+      ? "Each dark panel holds what the board remembers. The note with it says why it was flagged. Most serious first."
       : "Nothing on this board was flagged. Read the limits in the summary before you rely on that."),
     cert.flagged.length > 0 && filters("flagged", by.filter(([, n]) => n), cert.flagged.length),
     h("ol", { class: "rows" }, cert.flagged.map((f) => flaggedRow(ctx, f))),
@@ -200,7 +199,7 @@ export function entriesView(ctx: Context): El {
 export function entryRow(ctx: Context, index: number, position: number, total: number): El {
   const e = ctx.board.entries[index]!, r = ctx.result.entries[index]!;
   return h("li", { "aria-posinset": position + 1, "aria-setsize": total },
-    h("a", { href: `#entry-${index}` }, h("span", { class: "line" }, badge(r.verdict), " ", name(e.id, index), h("span", { class: "soft" }, ` ${e.type}`)), h("span", { class: "claim", dir: "auto" }, clip(e.content, 300))));
+    h("a", { href: `#entry-${index}` }, h("span", { class: "line" }, badge(r.verdict), " ", name(e.id, index), " ", h("span", { class: "soft" }, e.type)), h("span", { class: "claim", dir: "auto" }, clip(e.content, 300))));
 }
 
 /* ---------- One entry ---------- */
@@ -220,15 +219,17 @@ export function entryView(ctx: Context, index: number): El {
   const sameId = board.entries.flatMap((x, i) => (x.id === e.id && i !== index ? [i] : []));
   const resolved = !!f.document && !r.flags.some((x) => x.startsWith("unknown_document:"));
   const mine = toks(e.content);
+  // Everything core says about this entry beyond the meaning of its verdict, which already stands under the title.
+  const notes = f.reasons.filter((x) => x !== VERDICTS[r.verdict].meaning);
   return h("div", {},
     h("h1", { tabindex: -1, class: "entry-title" }, badge(r.verdict), " ", name(e.id, index)),
     h("p", { class: "lead" }, VERDICTS[r.verdict].meaning),
-    h("div", { class: "beside" },
+    h("div", { class: `beside${r.verdict === "grounded" ? " supported" : ""}` },
       h("section", { class: "memory", "aria-labelledby": "memory-title" },
         h("h2", { id: "memory-title" }, "What the board remembers"),
         h("blockquote", { class: `stone claim big${e.content.length > 280 ? " long" : ""}`, dir: "auto" }, marked(spans)),
         h("p", { class: "note" }, citation(f.document, f.section)),
-        (FLAGGED.has(r.verdict) || r.flags.length > 0) && h("ul", { class: "reasons" }, f.reasons.map((x) => h("li", { dir: "auto" }, x)))),
+        notes.length > 0 && h("ul", { class: "reasons" }, notes.map((x) => h("li", { dir: "auto" }, x)))),
       h("section", { class: "documents", "aria-labelledby": "documents-title" },
         h("h2", { id: "documents-title" }, resolved ? "Nearest passages in the cited document" : "Nearest passages in any source"),
         !r.anchors.length && h("p", { class: "paper empty" }, "No passage shares enough words with this entry to compare."),
@@ -241,18 +242,18 @@ export function entryView(ctx: Context, index: number): El {
             h("blockquote", { class: "quote", dir: "auto" }, marked(annotate(p.text, { found: mine }))),
             gone.length > 0 && h("p", { class: "gone" }, h("span", { "aria-hidden": "true" }, "✕ "), "Missing here: ", h("strong", {}, gone.slice(0, 8).join(", "))));
         }),
-        f.nearest.length > 0 && h("p", { class: "note" }, "Marked words occur in both the entry and the passage."))),
-    f.board_already_had.length > 0 && h("section", { "aria-labelledby": "had" },
-      h("h2", { id: "had" }, "What the board already had right"),
-      h("p", { class: "note" }, "Supported observations about the same passage."),
-      h("ul", { class: "reached" }, f.board_already_had.map((b) => h("li", { class: "stone" }, h("p", {}, badge("grounded"), " ", link(ctx, b.index)), h("p", { class: "claim", dir: "auto" }, clip(b.content)))))),
-    r.tainted_by.length > 0 && h("section", { "aria-labelledby": "rests" },
-      h("h2", { id: "rests" }, "What it rests on"),
-      h("ul", { class: "reached" }, r.tainted_by.slice(0, 20).map((i) => h("li", { class: "stone" },
-        h("p", {}, badge("ungrounded"), " ", link(ctx, i)), h("p", { class: "claim", dir: "auto" }, clip(board.entries[i]!.content)), h("p", {}, h("a", { href: `#trace-${i}` }, "Show the whole chain")))))),
-    conclusions.length > 0 && h("section", { "aria-labelledby": "went" },
-      h("h2", { id: "went" }, "Where it went"),
-      h("p", {}, `${some(conclusions.length, "conclusion")} ${conclusions.length === 1 ? "repeats" : "repeat"} it or ${conclusions.length === 1 ? "rests" : "rest"} on it: `, links(ctx, conclusions), ". ", h("a", { href: `#trace-${index}` }, "Show the whole chain"), ".")),
+        f.nearest.length > 0 && h("p", { class: "note" }, "Underlined words occur in both the entry and the passage.")),
+      h("div", { class: "more" },
+        f.board_already_had.length > 0 && h("section", { "aria-labelledby": "had" },
+          h("h2", { id: "had" }, "What the board already had right"),
+          h("p", { class: "note" }, "Supported observations about the same passage."),
+          f.board_already_had.map((b) => h("div", { class: "stone tile" }, h("p", {}, badge("grounded"), " ", link(ctx, b.index)), h("p", { class: "claim", dir: "auto" }, clip(b.content))))),
+        r.tainted_by.length > 0 && h("section", { "aria-labelledby": "rests" },
+          h("h2", { id: "rests" }, "What it rests on"),
+          r.tainted_by.slice(0, 20).map((i) => h("div", { class: "stone tile" }, h("p", {}, badge("ungrounded"), " ", link(ctx, i)), h("p", { class: "claim", dir: "auto" }, clip(board.entries[i]!.content)), h("p", {}, h("a", { href: `#trace-${i}` }, "Show the whole chain"))))),
+        conclusions.length > 0 && h("section", { "aria-labelledby": "went" },
+          h("h2", { id: "went" }, "Where it went"),
+          h("p", {}, `${some(conclusions.length, "conclusion")} ${conclusions.length === 1 ? "repeats" : "repeat"} it or ${conclusions.length === 1 ? "rests" : "rest"} on it: `, links(ctx, conclusions), ". ", h("a", { href: `#trace-${index}` }, "Show the whole chain"), ".")))),
     h("section", { "aria-labelledby": "record" },
       h("h2", { id: "record" }, "The entry as recorded"),
       h("dl", { class: "record" }, ([

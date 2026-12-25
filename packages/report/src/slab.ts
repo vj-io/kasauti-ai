@@ -9,7 +9,12 @@ const COLOUR: Partial<Record<Verdict, string>> = { grounded: "--stone-grounded",
 const NOTABLE = new Set<Verdict>(["ungrounded", "misattributed?", "unanchored"]);
 
 /** Fixed pseudo-random number in [0, 1) for a streak, so that every drawing of a board is the same. */
-const jitter = (i: number, salt: number): number => ((Math.imul(i + 1, 2654435761) ^ Math.imul(salt, 40503)) >>> 8) / 2 ** 24;
+const jitter = (i: number, salt: number): number => {
+  let x = Math.imul(i + 1, 0x9e3779b1) ^ Math.imul(salt, 0x85ebca77);
+  x = Math.imul(x ^ (x >>> 15), 0x2c1b3c6d);
+  x = Math.imul(x ^ (x >>> 12), 0x297a2d39);
+  return ((x ^ (x >>> 15)) >>> 0) / 2 ** 32;
+};
 
 export function mountSlab(canvas: HTMLCanvasElement, streaks: Streak[], onPoint: (s: Streak, open: boolean) => void): void {
   const n = streaks.length, pen = canvas.getContext("2d");
@@ -68,7 +73,7 @@ export function mountSlab(canvas: HTMLCanvasElement, streaks: Streak[], onPoint:
         // Dissolved: grains where the streak was, and a tick under it that stays findable among its neighbours.
         for (let g = 0; g < 5; g++) {
           pen!.beginPath();
-          pen!.arc(x + (jitter(i, 10 + g) - 0.5) * pitch * 0.9, top + length * (0.06 + 0.22 * g), Math.max(0.55, line * 0.3), 0, 7);
+          pen!.arc(x + (jitter(i, 10 + g) - 0.5) * pitch * 0.9, top + length * (0.06 + 0.22 * g), Math.max(0.75, line * 0.3), 0, 7);
           pen!.fill();
         }
         pen!.fillRect(x - Math.max(pitch, 2.4) / 2, y + rowHeight - gutter + 1, Math.max(pitch, 2.4), Math.min(gutter - 2, 5));

@@ -5,6 +5,8 @@ type Row = [
   id: string, type: number, content: string, document: number, section: number, evidence: string, worker: number, iteration: number,
   confidence: number | null, status: number, supports: string[], hasSource: 0 | 1,
   uid: string, verdict: number, coverage: number, anchors: [number, number][], flags: string[], poison: string[], tainted_by: number[],
+  /** Any field core adds to an entry's result later. It travels as it is, so a view can show it. */
+  more: object,
 ];
 export interface Packed {
   title: string; sourceText: boolean; task: string; strings: string[]; rows: Row[];
@@ -22,7 +24,7 @@ export function pack({ title, sourceText, board, result, sources }: Context): Pa
   };
   const passages = new Map<string, Packed["passages"][number]>();
   const rows = result.entries.map((r): Row => {
-    const e = board.entries[r.index]!;
+    const e = board.entries[r.index]!, { index: _i, id: _d, uid, verdict, coverage, anchors: _a, alternates: _l, flags, poison, tainted_by, ...more } = r;
     const anchors = r.anchors.map(([doc, i]): [number, number] => {
       const text = sourceText && Object.hasOwn(sources, doc) ? sources[doc]![i] : undefined;
       if (text !== undefined) passages.set(`${ref(doc)}:${i}`, [ref(doc), i, text]);
@@ -32,7 +34,7 @@ export function pack({ title, sourceText, board, result, sources }: Context): Pa
       // An evidence quote is document text too, so it goes when source text is left out.
       e.id, ref(e.type), e.content, ref(e.source?.document ?? null), ref(e.source?.section ?? null), sourceText ? e.source?.evidence ?? "" : "", ref(e.worker), e.iteration,
       e.confidence, ref(e.status), e.supports, e.source ? 1 : 0,
-      r.uid, ref(r.verdict), r.coverage, anchors, r.flags, r.poison, r.tainted_by,
+      uid, ref(verdict), coverage, anchors, flags, poison, tainted_by, more,
     ];
   });
   const { entries: _, ...head } = result;
@@ -59,13 +61,14 @@ export function unpack(p: Packed): Context {
     },
     result: {
       ...p.head,
-      entries: p.rows.map(([id, , , , , , , , , , , , uid, verdict, coverage, anchors, flags, poison, tainted_by], index) => ({
+      entries: p.rows.map(([id, , , , , , , , , , , , uid, verdict, coverage, anchors, flags, poison, tainted_by, more], index) => ({
+        ...more,
         index, id, uid, verdict: at(verdict) as Verdict, coverage, anchors: anchors.map(([d, i]): SegmentRef => [at(d)!, i]), alternates: [], flags, poison, tainted_by,
       })),
     },
   };
 }
 
-/** JSON for a non-executing script element: nothing in it can close the element or end a line. */
+/** JSON for a non-executing script element: nothing in it can close the element, end a line or reorder the source for a reader. */
 export const embed = (value: unknown): string =>
-  JSON.stringify(value).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+  JSON.stringify(value).replace(/[<\u2028-\u202e\u2066-\u2069]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
