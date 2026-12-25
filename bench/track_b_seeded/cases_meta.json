@@ -1,0 +1,75 @@
+{
+ "base_by_board": {
+  "credit-agreement": 1296,
+  "merger-remedies": 276,
+  "safe-agreement": 145,
+  "sanctions": 277,
+  "ucc-liens": 257
+ },
+ "distinct_base_observations": 2251,
+ "grounded_high_coverage_observations": 2294,
+ "kinds": {
+  "amount_scale": {
+   "bases_tried": 2251,
+   "bases_without_this_mutation": 2119,
+   "cases": 132
+  },
+  "date_shift": {
+   "bases_tried": 2251,
+   "bases_without_this_mutation": 1980,
+   "cases": 271
+  },
+  "invented_item_numbered": {
+   "bases_tried": 300,
+   "bases_without_this_mutation": 0,
+   "cases": 300
+  },
+  "invented_item_numberfree": {
+   "bases_tried": 300,
+   "bases_without_this_mutation": 0,
+   "cases": 300
+  },
+  "light_paraphrase": {
+   "bases_tried": 300,
+   "bases_without_this_mutation": 0,
+   "cases": 300
+  },
+  "name_swap": {
+   "bases_tried": 1417,
+   "bases_without_this_mutation": 1117,
+   "cases": 300
+  },
+  "number_swap": {
+   "bases_tried": 681,
+   "bases_without_this_mutation": 381,
+   "cases": 300
+  },
+  "section_shift": {
+   "bases_tried": 2251,
+   "bases_without_this_mutation": 2042,
+   "cases": 209
+  },
+  "unit_reformat": {
+   "bases_tried": 1986,
+   "bases_without_this_mutation": 1686,
+   "cases": 300
+  },
+  "unknown_document": {
+   "bases_tried": 300,
+   "bases_without_this_mutation": 0,
+   "cases": 300
+  },
+  "untouched": {
+   "bases_tried": 300,
+   "bases_without_this_mutation": 0,
+   "cases": 300
+  },
+  "wrong_document": {
+   "bases_tried": 300,
+   "bases_without_this_mutation": 0,
+   "cases": 300
+  }
+ },
+ "per_kind": 300,
+ "seed": 20261225
+}
