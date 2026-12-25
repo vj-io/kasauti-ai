@@ -9,8 +9,8 @@ export class UsageError extends Error {}
 // C0, DEL and C1 (terminal escapes), line separators, and the characters that reorder or hide text.
 const UNSAFE = /[\u0000-\u001f\u007f-\u009f\u061c\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g;
 
-/** Make untrusted text safe to print on one line of a terminal or a CI log. */
-export const clean = (s: unknown): string => String(s).replace(UNSAFE, " ");
+/** Make untrusted text safe to print on one line of a terminal or a CI log. GitHub reads "##[" as a command anywhere in a line. */
+export const clean = (s: unknown): string => String(s).replace(UNSAFE, " ").replaceAll("##[", "## [");
 
 /** JSON.stringify escapes C0 only. Escape the rest too; the parsed value is unchanged. */
 export const json = (value: unknown): string =>

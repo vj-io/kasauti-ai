@@ -108,7 +108,7 @@ test("unreadable JSON, a board without entries, and a folder without sources", (
 });
 
 test("control characters from a board or a file name never reach the terminal", () => {
-  const evil = "\u001b[2J\u009b31m\u202e\r\n::error::x";
+  const evil = "\u001b[2J\u009b31m\u202e\r\n::error::x##[stop-commands]y";
   const path = file("evil/board\u001b[31m.json", { entries: [obs(evil, invented + evil), obs("e2", note, `ghost${evil}.txt`)] });
   const codes = [0, 0, 1, 0, 1, 2];
   const results = [
@@ -119,7 +119,7 @@ test("control characters from a board or a file name never reach the terminal", 
   ];
   assert.deepEqual(results.map((r) => r.status), codes);
   assert.match(results[4].stdout, /\[2J/, "the text is printed, only the control characters are gone");
-  for (const r of results) assert.doesNotMatch(r.stdout + r.stderr, /[\u001b\u009b\u202e\r]|^::/m);
+  for (const r of results) assert.doesNotMatch(r.stdout + r.stderr, /[\u001b\u009b\u202e\r]|^::|##\[/m);
   assert.equal(JSON.parse(results[1].stdout).entries[0].id, evil, "JSON keeps the value, escaped");
 });
 
