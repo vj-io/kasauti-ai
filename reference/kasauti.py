@@ -26,7 +26,8 @@ WORD = re.compile(r"[A-Za-z][A-Za-z'\-]+")
 SECREF = re.compile(r'\b(Section|Article|Clause|Schedule|Exhibit|Annex(?:ure)?|Rule|Paragraph)\s+(\d+(?:\.\d+)*[A-Z]?)', re.I)
 
 def _fmt(f: float) -> str:
-    return str(int(f)) if abs(f - round(f)) < 1e-9 else repr(round(f, 6))
+    # round(), not int(): 4.1 * 1e6 is 4099999.9999999995, and int() would make '$4.1 million' != '$4,100,000'.
+    return str(round(f)) if abs(f - round(f)) < 1e-9 else repr(round(f, 6))
 
 def numbers(text: str) -> set[str]:
     """Canonical numeric literals in `text`. '$94 million' == '$94,000,000'; '25 bps' == '0.25%'."""

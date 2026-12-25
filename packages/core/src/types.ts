@@ -43,6 +43,12 @@ export type Sources = Record<string, string[]>;
 export type SegmentRef = [string, number];
 
 export interface EntryResult {
+  /** Position on the board. The only safe key inside one result. */
+  index: number;
+  /** The board's own ID. Shared by many entries on published boards. */
+  id: string;
+  /** 16 hex characters, stable across runs and unique within a board. */
+  uid: string;
   verdict: Verdict;
   /** covered / mass, rounded to 3 decimals. Display only; decisions use integers. */
   coverage: number;
@@ -71,9 +77,24 @@ export interface Summary {
   confidence_ge_0_9: number;
 }
 
+export interface SourceInfo {
+  name: string;
+  sha256: string;
+  bytes: number;
+  segments: number;
+}
+
 export interface AssayResult {
+  kasauti_version: string;
+  options: { covGrounded: number; covWeak: number; numberWeight: number; maxAnchors: number };
+  sources: SourceInfo[];
   summary: Summary;
   entries: EntryResult[];
+}
+
+export interface AssayOptions {
+  /** Hash and size of each original file. Without it the extracted text is hashed instead. */
+  files?: Record<string, { sha256: string; bytes: number }>;
 }
 
 export interface GatePolicy {

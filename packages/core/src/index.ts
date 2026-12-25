@@ -1,9 +1,8 @@
-// Public API of @kasauti/core. Implement per docs/architecture/system-design.md,
-// porting reference/kasauti.py function by function. The golden tests decide.
+// Public API of @kasauti/core. Zero runtime dependencies, no I/O, no clock, no model calls.
 export * from "./types.js";
-
-import type { AssayResult, Board, Sources } from "./types.js";
-
-export function assay(_board: Board, _sources: Sources): AssayResult {
-  throw new Error("Not implemented. Start with Prompt 1 in docs/CLAUDE_CODE_BUILD_PROMPT.md.");
-}
+export { assay, VERSION } from "./assay.js";
+export { numbers, words, toks, hardNumbers, fold, formatNumber } from "./tokens.js";
+export { segments, lines } from "./segments.js";
+export { buildCorpus } from "./corpus.js";
+export { derivable, resolveDocument, unseenTerms } from "./checks.js";
+export { sha256 } from "./util.js";
