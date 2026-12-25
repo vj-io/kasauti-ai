@@ -175,11 +175,11 @@ export async function build() {
     const data = name === "index" ? `\n<script type="application/json" id="streaks">${embed(streaks(ctx))}</script>` : "";
     const body = render(readFileSync(join(here, "src", `${name}.html`), "utf8"), values, `site/src/${name}.html`) + data;
     write(`${name}.html`, layout(name, body, name === "try"
-      ? policy({ "script-src": `'self' '${script}'`, "style-src": `'self' '${style}'`, "font-src": "'self' data:", "connect-src": "'self'", "worker-src": "blob:" }) : policy()));
+      ? policy({ "script-src": `'self' '${script}'`, "style-src": `'self' '${style}'`, "font-src": "'self' data:", "connect-src": "'self'", "worker-src": "'self' blob:" }) : policy()));
   }
   write("report.html", report);
 
-  write("samples/credit-agreement/board.json", JSON.stringify(json("golden/board_credit-agreement.json")));
+  write("samples/credit-agreement/credit-agreement-board.json", JSON.stringify(json("golden/board_credit-agreement.json")));
   write("samples/credit-agreement/documents.json", JSON.stringify(json("golden/sources_credit-agreement.json")));
   cpSync(join(root, "examples/home-loan"), join(DIST, "samples/home-loan"), { recursive: true, filter: (p) => !p.endsWith("make.mjs") });
   cpSync(join(here, "samples"), join(DIST, "samples"), { recursive: true });
