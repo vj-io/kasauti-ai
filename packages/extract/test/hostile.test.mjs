@@ -323,6 +323,8 @@ test("folders: names that macOS stores with separate accents are given in the sh
   const r = await loadSources(dir);
   assert.deepEqual(r.sources, { "Mz.txt": ["Zwei"], [`${short}/${short}-Vertrag.txt`]: ["Eins"] });
   for (const names of [Object.keys(r.sources), Object.keys(r.files)]) assert.deepEqual(names, ["Mz.txt", `${short}/${short}-Vertrag.txt`]); // in the order of the short form
+  assert.deepEqual(Object.keys(r.paths), Object.keys(r.sources));
+  assert.ok(r.paths[`${short}/${short}-Vertrag.txt`].endsWith(`${long}/${long}-Vertrag.txt`)); // as the disk spells it
   assert.deepEqual(r.skipped.map((s) => s.name), [`${short}.docx`, `${short}.png`]);
   assert.ok(r.skipped[0].reason.startsWith(`${short}.docx: `));
   const empty = await extractBytes(`${long}.txt`, new Uint8Array());

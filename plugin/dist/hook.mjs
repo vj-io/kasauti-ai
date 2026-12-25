@@ -3,7 +3,7 @@ import {
   check,
   explainFlags,
   projectDir
-} from "./chunks/chunk-6ILNANHM.mjs";
+} from "./chunks/chunk-U4OA5QNC.mjs";
 import "./chunks/chunk-Q43NPL74.mjs";
 
 // packages/mcp/src/hook.ts

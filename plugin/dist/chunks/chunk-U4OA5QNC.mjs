@@ -1038,6 +1038,15 @@ import { readdir, readFile, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, sep } from "node:path";
 
 // packages/extract/dist/text.js
+var MAX_TEXT_CHARS = 50 * 1024 * 1024;
+var TOO_MUCH_TEXT = "The file expands to more than 50 million characters of text. Split it, or save the part you need as text.";
+function textLimit() {
+  let total = 0;
+  return (chars) => {
+    if ((total += chars) > MAX_TEXT_CHARS)
+      throw new Error(TOO_MUCH_TEXT);
+  };
+}
 function decodeText(data, strict = false) {
   const label = data[0] === 255 && data[1] === 254 ? "utf-16le" : data[0] === 254 && data[1] === 255 ? "utf-16be" : "utf-8";
   try {
@@ -1052,7 +1061,12 @@ var splitLines = (text) => lines(text.replace(/[\v\f\x1c-\x1e\x85\u2028\u2029]/g
 var WINDOW = 8;
 var MAX_WINDOWS = 1e6;
 function coverage(raw, segments2) {
-  const squeeze = (s) => s.replace(/[\s|]+/g, "");
+  const squeeze = (s) => {
+    let out = "";
+    for (let i = 0; i < s.length; i += 1e6)
+      out += (s.slice(i, i + 1e6).match(/[^\s|]+/g) ?? []).join("");
+    return out;
+  };
   const want = squeeze(raw), have = squeeze(segments2.join(""));
   if (!want)
     return 1;
@@ -1086,6 +1100,7 @@ async function inflate(data, limit, format) {
 
 // packages/extract/dist/zip.js
 var MAX_INFLATED_BYTES = 200 * 1024 * 1024;
+var MAX_TAGS = 1e7;
 var DAMAGED = "The file is damaged or incomplete. Get a new copy, or open it in Office and save it again.";
 var CRC = Uint32Array.from({ length: 256 }, (_, n) => {
   for (let k = 0; k < 8; k++)
@@ -1133,7 +1148,7 @@ function openZip(data) {
     });
     at = nameEnd + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
   }
-  let budget = MAX_INFLATED_BYTES;
+  let budget = MAX_INFLATED_BYTES, tags = 0;
   return {
     names: [...entries.keys()],
     async read(name) {
@@ -1158,6 +1173,11 @@ function openZip(data) {
       });
       if (out?.length !== e.size || crc32(out) !== e.crc)
         throw new Error(DAMAGED);
+      for (let i = 0; i < out.length; i++)
+        if (out[i] === 60)
+          tags++;
+      if (tags > MAX_TAGS)
+        throw new Error("The file holds more than 10 million XML tags, which mark its cells and paragraphs. Split it, or export it to text.");
       return out;
     }
   };
@@ -1311,20 +1331,18 @@ async function relationships(zip, part) {
 }
 
 // packages/extract/dist/docx.js
-var MAX_TEXT_CHARS = 200 * 1024 * 1024;
 var NOT_TEXT = /<(\w+:(?:delText|instrText|delInstrText|posOffset|align|pct\w+|fldData|binData))(?:\s[^>]*)?>[^<]*<\/\1\s*>/g;
 var stripTags = (xml) => decodeEntities(xml.replace(NOT_TEXT, "").replace(/<[^>]*>/g, ""));
 function walk(xml) {
   const lines2 = [];
-  let hasBody = false, inBody = false, deleted = false, embedded = false, chars = 0;
+  let hasBody = false, inBody = false, deleted = false, embedded = false;
   let block = "";
   let blockDepth = 0;
   let all = [];
   const rows = [], cells = [], paras = [];
   let current = "";
+  const charge = textLimit();
   const emit = (line) => {
-    if ((chars += line.length) > MAX_TEXT_CHARS)
-      throw new Error("The nested tables expand to more than 200 MB of text. Save the tables as separate files.");
     if (line.trim())
       lines2.push(line.trim());
   };
@@ -1350,11 +1368,13 @@ function walk(xml) {
         all.push(row);
       } else if (name === "w:tc" && block === "w:tbl") {
         const cell = { paras: [] };
+        charge(8 * rows.length);
         for (const r of rows)
           r.cells.push(cell);
         cells.push(cell);
       } else if (name === "w:p") {
         const para = { text: "" };
+        charge(8 * cells.length);
         for (const c of cells)
           c.paras.push(para);
         paras.push(para);
@@ -1383,6 +1403,9 @@ function walk(xml) {
         rows.pop();
       if (name === block && --blockDepth === 0) {
         for (const row of all) {
+          for (const c of row.cells)
+            for (const p of c.paras)
+              charge(p.text.length + 1);
           emit(row.cells.map((c) => c.paras.map((p) => p.text.trim()).join(" ").trim()).filter(Boolean).join(" | "));
         }
         all = [];
@@ -1418,6 +1441,69 @@ async function readDocx(data) {
     unread.push("embedded files");
   const warnings = unread.length ? [`Not read: ${unread.join(", ")}. A fact found only there will look unsupported.`] : [];
   return { lines: lines2, raw: stripTags(xml), warnings };
+}
+
+// packages/extract/dist/format.js
+var BUILT_IN = { 1: "0", 2: "0.00", 3: "#,##0", 4: "#,##0.00", 9: "0%", 10: "0.00%" };
+for (const id of [5, 6, 37, 38, 41, 42])
+  BUILT_IN[id] = "#,##0;(#,##0)";
+for (const id of [7, 8, 39, 40, 43, 44])
+  BUILT_IN[id] = "#,##0.00;(#,##0.00)";
+var TEXT = String.raw`"[^"]*"|\\[^]|[_*][^]|\[\$[^\]]*\]|\[(?:black|blue|cyan|green|magenta|red|white|yellow|color ?\d+)\]`;
+var BESIDE = String.raw`((?:${TEXT}|[-+%(): ]|\p{Sc})*)`;
+var SECTION = new RegExp(String.raw`^${BESIDE}(?=\.?[#0?])([#0?][#0?,]*)?(?:\.([#0?]*)(,*))?${BESIDE}$`, "iu");
+var PARTS = new RegExp(`${TEXT}|[^]`, "giu");
+var literal = (s) => s.replace(/"([^"]*)"|\\([^])|[_*][^]|\[\$([^\]-]*)[^\]]*\]|\[[^\]]*\]/gu, (_, quoted, escaped, currency2) => quoted ?? escaped ?? currency2 ?? "");
+function readSection(section) {
+  const m = SECTION.exec(section);
+  if (!m)
+    return void 0;
+  const whole = (m[2] ?? "").replace(/,+$/, ""), decimals = m[3] ?? "", before = literal(m[1]), after = literal(m[5]);
+  if (whole.length + decimals.length > 50)
+    return void 0;
+  const commas = (m[2] ?? "").length - whole.length + (m[4] ?? "").length;
+  const percents = [...(m[1] + m[5]).matchAll(PARTS)].filter(([part]) => part === "%").length;
+  const unit = /[\p{L}\p{N}\p{Sc}%]/u.test(before + after), least = whole.replaceAll(",", "").replace(/^[^0]+/, "").length;
+  return (n) => {
+    const [, first, rest, exponent] = /^(\d)\.(\d+)e(.+)$/.exec(Math.abs(n).toExponential(14)), digits = first + rest;
+    const keep = Number(exponent) + 1 + 2 * percents - 3 * commas + decimals.length;
+    const rounded = keep < 0 ? 0n : BigInt(digits.slice(0, keep)) + (digits[keep] >= "5" ? 1n : 0n);
+    if (!rounded && !/0/.test(whole + decimals))
+      return void 0;
+    const all = (rounded + "0".repeat(Math.max(0, keep - digits.length))).padStart(decimals.length + 1, "0"), point = all.length - decimals.length;
+    let fraction2 = all.slice(point);
+    while (fraction2.length > decimals.lastIndexOf("0") + 1 && fraction2.endsWith("0"))
+      fraction2 = fraction2.slice(0, -1);
+    let integer = all.slice(0, point).replace(/^0+(?=\d)/, "").padStart(least, "0");
+    const tail = fraction2 && `.${fraction2}`;
+    if (!unit && Number(integer + tail) === Math.abs(n))
+      return void 0;
+    if (whole.includes(","))
+      for (let i = integer.length - 3; i > 0; i -= 3)
+        integer = `${integer.slice(0, i)},${integer.slice(i)}`;
+    return before + integer + tail + after;
+  };
+}
+function numberFormat(id, custom) {
+  const code = custom ?? BUILT_IN[Number(id)] ?? "General", sections = [""];
+  if (code.length > 255)
+    return () => void 0;
+  for (const [part] of code.matchAll(PARTS))
+    if (part === ";")
+      sections.push("");
+    else
+      sections[sections.length - 1] += part;
+  if (sections.some((s) => /^(?:\[[^\]]*\])*\[[<>=]/.test(s)))
+    return () => void 0;
+  const [positive, negative, zero] = sections.map(readSection);
+  return (n) => {
+    if (n === 0 && sections.length > 2)
+      return zero?.(n)?.trim();
+    if (n < 0 && sections.length > 1)
+      return negative?.(n)?.trim();
+    const shown = positive?.(n)?.trim();
+    return shown && n < 0 ? `-${shown}` : shown;
+  };
 }
 
 // packages/extract/dist/xlsx.js
@@ -1465,7 +1551,7 @@ var BUILTIN_DATES = /* @__PURE__ */ new Set([14, 15, 16, 17, 18, 19, 20, 21, 22,
 var isDate = (format) => /(?<![_\\])[dmhys]/i.test(format.split(";")[0].replace(/"[^"]*"|\[(?!hh?\]|mm?\]|ss?\])[^\]]*\]/g, ""));
 var isDuration = (format) => /\[(?:hh?|mm?|ss?)\]/i.test(format.split(";")[0]);
 function readStyles(xml) {
-  const custom = /* @__PURE__ */ new Map(), out = [];
+  const custom = /* @__PURE__ */ new Map(), known = /* @__PURE__ */ new Map(), out = [];
   let inXfs = false;
   parseXml(xml, {
     open(name, attr) {
@@ -1475,8 +1561,10 @@ function readStyles(xml) {
         inXfs = true;
       else if (name === "x:xf" && inXfs) {
         const id = attr("numFmtId") ?? "0", format = custom.get(id);
-        const date2 = format === void 0 ? BUILTIN_DATES.has(Number(id)) : isDate(format);
-        out.push(!date2 ? void 0 : (format === void 0 ? id === "46" : isDuration(format)) ? "duration" : "date");
+        const date2 = () => format === void 0 ? BUILTIN_DATES.has(Number(id)) : isDate(format);
+        if (!known.has(id))
+          known.set(id, !date2() ? numberFormat(id, format) : (format === void 0 ? id === "46" : isDuration(format)) ? "duration" : "date");
+        out.push(known.get(id));
       }
     },
     close(name) {
@@ -1520,7 +1608,7 @@ function position(ref) {
     column = column * 26 + c.charCodeAt(0) - 64;
   return [Number(m[2]), column];
 }
-function readSheet(xml, render) {
+function readSheet(xml, render, charge) {
   const rows = /* @__PURE__ */ new Map();
   const merges = [];
   let row = 0, column = 0, noValue = 0, type = "n", style = 0, value = "", inline = "";
@@ -1563,7 +1651,12 @@ function readSheet(xml, render) {
       if (hasFormula && !value && type !== "str")
         noValue++;
       const shown = type === "inlineStr" ? inline.trim() : value && render(type, style, value).trim();
+      charge(shown.length);
       let cells = rows.get(row);
+      if (!shown) {
+        cells?.delete(column);
+        return;
+      }
       if (!cells)
         rows.set(row, cells = /* @__PURE__ */ new Map());
       cells.set(column, shown);
@@ -1590,7 +1683,7 @@ function readSheet(xml, render) {
   }
   return { rows, noValue };
 }
-function rawCells(xml, title, render) {
+function rawCells(xml, title, render, charge) {
   let out = "", newRow = true;
   const parts = xml.split(/<(?:\w+:)?(row|c)(?=[\s/>])/);
   for (let i = 1; i < parts.length; i += 2) {
@@ -1613,6 +1706,7 @@ function rawCells(xml, title, render) {
     }
     if (!shown.trim())
       continue;
+    charge(shown.length + (newRow ? title.length : 0));
     out += newRow ? `[${title}] ${shown} ` : `${shown} `;
     newRow = false;
   }
@@ -1659,11 +1753,15 @@ async function readXlsx(data) {
     const n = Number(value);
     if (!Number.isFinite(n))
       throw damaged(`A number cell holds "${value.slice(0, 20)}".`);
-    if (styles[style])
-      return pythonDate(n, date1904, styles[style] === "duration");
-    return /[.eE]/.test(value) ? pythonFloat(n) : value.trim().replace(/^\+/, "").replace(/^(-?)0+(?=\d)/, "$1");
+    const format = styles[style];
+    if (typeof format === "string")
+      return pythonDate(n, date1904, format === "duration");
+    const stored = /[.eE]/.test(value) ? pythonFloat(n) : value.trim().replace(/^\+/, "").replace(/^(-?)0+(?=\d)/, "$1");
+    const shown = format?.(n);
+    return shown === void 0 ? stored : /^\(.*\)$/s.test(shown) ? `${stored} ${shown}` : `${stored} (${shown})`;
   };
   const lines2 = [], unread = [];
+  const charge = textLimit(), chargeRaw = textLimit();
   let raw = "", noValue = 0;
   for (const { title, id } of sheets) {
     const rel = related.get(id);
@@ -1674,13 +1772,15 @@ async function readXlsx(data) {
     const xml = rel ? await readXml(zip, rel.target) : null;
     if (xml === null)
       throw damaged(`The sheet "${title}" is missing from the file.`);
-    const sheet = readSheet(xml, render);
+    const sheet = readSheet(xml, render, charge);
     for (const [, cells] of [...sheet.rows].sort((a, b) => a[0] - b[0])) {
-      const shown = [...cells].sort((a, b) => a[0] - b[0]).map(([, v]) => v).filter(Boolean);
-      if (shown.length)
-        lines2.push(`[${title}] ${shown.join(" | ")}`);
+      const shown = [...cells].sort((a, b) => a[0] - b[0]).map(([, v]) => v);
+      if (!shown.length)
+        continue;
+      charge(title.length);
+      lines2.push(`[${title}] ${shown.join(" | ")}`);
     }
-    raw += rawCells(xml, title, render);
+    raw += rawCells(xml, title, render, chargeRaw);
     noValue += sheet.noValue;
   }
   const holdText = async (parts) => {
@@ -1931,9 +2031,25 @@ async function readEml(data) {
 }
 
 // packages/extract/dist/pdf.js
+var MAX_DRAWN_BYTES = 100 * 1024 * 1024;
+var MAX_PAGES = 5e3;
+var EACH = 1e3;
+var MAX_ITEMS = 5e5;
+var latin1 = (data) => new TextDecoder("latin1").decode(data);
+var once = (read) => {
+  const known = /* @__PURE__ */ new Map();
+  return (s) => {
+    if (!known.has(s))
+      known.set(s, read(s));
+    return known.get(s);
+  };
+};
+var references = (s = "") => [...s.matchAll(/(\d{1,10})\s{1,9}\d{1,5}\s{1,9}R\b/g)].map((m) => Number(m[1]));
 async function checkStreams(data) {
-  const text = new TextDecoder("latin1").decode(data);
-  let total = 0, end = 0, packed = 0;
+  const text = latin1(data);
+  const objects = [...text.matchAll(/(?<!\d)(\d{1,10})\s{1,9}\d{1,5}\s{1,9}obj\b/g)].map((m) => ({ id: Number(m[1]), start: m.index + m[0].length }));
+  const bodies = new Map(objects.map(({ id, start }, i) => [id, text.slice(start, objects[i + 1]?.start)])), sizes = /* @__PURE__ */ new Map(), draws = /* @__PURE__ */ new Map();
+  let total = 0, end = 0, packed = 0, next = 0, last = -1;
   for (let at = text.indexOf("stream"); at >= 0; at = text.indexOf("stream", at + 6)) {
     const from = at + 6 + (/^\r?\n/.exec(text.slice(at + 6, at + 8))?.[0].length ?? 0);
     if (end >= 0 && end < from)
@@ -1948,10 +2064,61 @@ async function checkStreams(data) {
       if (!part || (total += image ? part.length / 25 : part.length) > MAX_INFLATED_BYTES)
         throw new Error("The PDF unpacks to more than 200 MB. Split it, or export it to text.");
     }
+    if (text.startsWith("end", at - 3))
+      continue;
+    while (next < objects.length && objects[next].start <= at)
+      next++;
+    const object = objects[next - 1];
+    if (!object)
+      continue;
+    if (object.start !== last) {
+      sizes.set(object.id, 0);
+      draws.set(object.id, /* @__PURE__ */ new Set());
+    }
+    last = object.start;
+    bodies.set(object.id, text.slice(object.start, at));
+    sizes.set(object.id, Math.max(sizes.get(object.id), part.length));
+    for (const m of latin1(part).matchAll(/\/([^\s/<>()[\]%]{1,127})\s{1,9}Do\b/g))
+      draws.get(object.id).add(m[1]);
+    const head = text.slice(Math.max(object.start, at - 1e3), at);
+    if (/\/ObjStm\b/.test(head)) {
+      const inner = latin1(part), first = Number(/\/First\s+(\d+)/.exec(head)?.[1]);
+      const places = inner.slice(0, first).trim().split(/\s+/).map(Number);
+      for (let i = 1; i < places.length; i += 2)
+        bodies.set(places[i - 1], inner.slice(first + places[i], i + 2 < places.length ? first + places[i + 2] : void 0));
+    }
   }
+  const value = (body, key) => {
+    const at = body.indexOf(`/${key}`), rest = at < 0 ? "" : body.slice(at + key.length + 1), id = /^\s*(\d{1,10})\s+\d{1,5}\s+R\b/.exec(rest)?.[1];
+    return id ? bodies.get(Number(id)) ?? "" : rest;
+  };
+  const list3 = once(references), isForm = once((body) => /\/Form\b/.test(body));
+  const drawings = once((resources) => new Map([...value(resources, "XObject").split(">>", 1)[0].matchAll(/\/([^\s/<>()[\]%]+)\s+(\d{1,10})\s+\d{1,5}\s+R\b/g)].map((m) => [m[1], Number(m[2])])));
+  const known = /* @__PURE__ */ new Map();
+  const drawnBy = (id, inherited = "", level = 0) => {
+    if (known.has(id))
+      return known.get(id);
+    known.set(id, Infinity);
+    const body = bodies.get(id) ?? "", resources = value(body, "Resources") || inherited;
+    const names = drawings(resources);
+    const own = references(/\/Contents\s*(\[[^\]]*|\d+\s+\d+\s+R)/.exec(body)?.[1]);
+    const contents = own.length === 1 && !sizes.has(own[0]) ? list3(bodies.get(own[0]) ?? "") : own;
+    let bytes2 = EACH;
+    for (const stream of sizes.has(id) ? [id] : contents) {
+      bytes2 += 1 + (sizes.get(stream) ?? 0);
+      for (const name of draws.get(stream) ?? []) {
+        const form = names.get(name);
+        if (form !== void 0 && isForm(bodies.get(form) ?? ""))
+          bytes2 += level < 100 ? drawnBy(form, resources, level + 1) : Infinity;
+      }
+    }
+    known.set(id, bytes2);
+    return bytes2;
+  };
+  return (page) => drawnBy(page);
 }
 async function readPdf(data) {
-  await checkStreams(data);
+  const drawnBy = await checkStreams(data), charge = textLimit();
   await import("./pdf.worker-EAMRAUXO.mjs");
   const pdfjs = await import("./pdf-OGOF3OEA.mjs");
   const fontMaps = /* @__PURE__ */ new Set();
@@ -1980,21 +2147,33 @@ async function readPdf(data) {
       throw new Error(e.name === "PasswordException" ? "The PDF is password-protected. Remove the password, or export it to text." : "The PDF is damaged or is not a PDF. Get a new copy, or export it to text.");
     });
     const lines2 = [], empty = [];
-    let raw = "";
+    let raw = "", drawn = 0, items = 0;
+    if (pdf.numPages > MAX_PAGES)
+      throw new Error("The PDF has more than 5,000 pages. Split it, or export it to text.");
+    for (let n = 1; n <= pdf.numPages; n++) {
+      drawn += drawnBy((await pdf.getPage(n)).ref?.num ?? 0);
+      if (drawn > MAX_DRAWN_BYTES)
+        throw new Error("The PDF draws more than 100 MB of page content, counting shared content each time it is used. Split it, or export it to text.");
+    }
     for (let n = 1; n <= pdf.numPages; n++) {
       const page = await pdf.getPage(n);
       let line = "", hasText = false;
-      for (const item of (await page.getTextContent()).items) {
-        if (!("str" in item))
-          continue;
-        raw += item.str;
-        line += item.str;
-        hasText ||= !!item.str.trim();
-        if (item.hasEOL) {
-          lines2.push(line.trim());
-          line = "";
+      const reader = page.streamTextContent().getReader();
+      for (let r = await reader.read(); !r.done; r = await reader.read())
+        for (const item of r.value.items) {
+          if (++items > MAX_ITEMS)
+            throw new Error("The PDF holds more than 500,000 separate pieces of text. Split it, or export it to text.");
+          if (!("str" in item))
+            continue;
+          charge(item.str.length);
+          raw += item.str;
+          line += item.str;
+          hasText ||= !!item.str.trim();
+          if (item.hasEOL) {
+            lines2.push(line.trim());
+            line = "";
+          }
         }
-      }
       lines2.push(line.trim());
       if (!hasText)
         empty.push(n);
@@ -2040,6 +2219,7 @@ var READERS = {
   ".md": readText
 };
 async function extractBytes(name, data) {
+  name = name.normalize("NFC");
   try {
     if (data.length > MAX_FILE_BYTES)
       throw new Error(TOO_LARGE);
@@ -2060,7 +2240,8 @@ async function extractBytes(name, data) {
       warnings.push("The file holds no text.");
     return { name, bytes: data.length, sha256: sha256(data), segments: segs, coverage: share, warnings: warnings.map((w) => `${name}: ${w}`) };
   } catch (e) {
-    throw new ExtractError(name, e instanceof Error ? e.message : String(e));
+    const message = e instanceof Error ? e.message : String(e);
+    throw new ExtractError(name, message === "Invalid string length" ? TOO_MUCH_TEXT : message);
   }
 }
 
@@ -2079,22 +2260,22 @@ var hidden = (name) => /(^|\/)(\.|~\$)[^/]*$/.test(name);
 var LeavesFolder = class extends ExtractError {
 };
 async function loadSources(dir) {
-  const out = { sources: {}, files: {}, skipped: [], warnings: [] };
+  const out = { sources: {}, files: {}, paths: {}, skipped: [], warnings: [] };
   let root, names;
   try {
     root = await realpath(dir);
-    names = (await list2(root)).sort();
+    names = (await list2(root)).sort().map((n) => [n.normalize("NFC"), n]).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
   } catch (e) {
     throw new ExtractError(dir, `The folder cannot be read (${e.code}). Check the path and its permissions.`);
   }
-  for (const name of names) {
+  for (const [name, onDisk] of names) {
     if (hidden(name)) {
       out.skipped.push({ name, reason: "Hidden and temporary files are not read.", unreadable: false });
       continue;
     }
     const supported = SUPPORTED.some((e) => name.toLowerCase().endsWith(e));
     try {
-      const path = await realpath(join(root, name)).catch(() => {
+      const path = await realpath(join(root, onDisk)).catch(() => {
         throw new ExtractError(name, "The file cannot be opened. Check its permissions, or replace the link with the file.");
       });
       const inside2 = relative(root, path);
@@ -2114,12 +2295,15 @@ async function loadSources(dir) {
         throw new ExtractError(name, "This is not a regular file. Replace it with a copy of the file.");
       if (info.size > MAX_FILE_BYTES)
         throw new ExtractError(name, TOO_LARGE);
+      if (Object.hasOwn(out.sources, name))
+        throw new ExtractError(name, "Another file has the same name, written with other Unicode characters, and was read instead. Rename one of them.");
       const data = await readFile(path).catch(() => {
         throw new ExtractError(name, "The file cannot be opened. Check its permissions.");
       });
       const file = await extractBytes(name, data);
       out.sources[name] = file.segments;
       out.files[name] = { sha256: file.sha256, bytes: file.bytes };
+      out.paths[name] = path;
       out.warnings.push(...file.warnings);
     } catch (e) {
       if (e instanceof LeavesFolder || !(e instanceof ExtractError))

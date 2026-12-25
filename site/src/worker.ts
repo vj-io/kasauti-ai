@@ -32,8 +32,8 @@ async function read(documents: Doc[]): Promise<Read> {
     if (refused) { unread.push(`${d.name}: ${refused}`); continue; }
     try {
       const file = await extractBytes(d.name, new Uint8Array(await d.file.arrayBuffer()));
-      sources.push([d.name, file.segments]);
-      files.push([d.name, { sha256: file.sha256, bytes: file.bytes }]);
+      sources.push([file.name, file.segments]);
+      files.push([file.name, { sha256: file.sha256, bytes: file.bytes }]);
       warnings.push(...file.warnings);
     } catch (e) {
       // Extraction errors name the file. Any other means that the browser could not hand over its bytes.

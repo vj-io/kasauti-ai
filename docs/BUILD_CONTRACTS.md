@@ -28,11 +28,14 @@ export const SUPPORTED: string[]; // [".docx", ".xlsx", ".eml", ".txt", ".md", "
 // "@kasauti/extract/node" only:
 /** Every supported file under dir, sorted by name. Refuses symlinks that leave dir. */
 export function loadSources(dir: string): Promise<LoadedSources>;
-export interface LoadedSources { sources: Record<string, string[]>; files: Record<string, { sha256: string; bytes: number }>; skipped: { name: string; reason: string }[]; warnings: string[] }
+export interface LoadedSources { sources: Record<string, string[]>; files: Record<string, { sha256: string; bytes: number }>; paths: Record<string, string>; skipped: { name: string; reason: string; unreadable: boolean }[]; warnings: string[] }
 ```
 
 Document names are paths relative to `dir` with `/` separators, so a flat folder gives plain file names.
-Limits: 50 MB per file, 200 MB of decompressed data per file, 200,000 segments per file.
+Limits per file: 50 MB, 200 MB of decompressed data, 50 million characters of text after expansion, 200,000 segments,
+10 million XML tags, and for a PDF 5,000 pages, 100 MB of drawn page content and 500,000 pieces of text.
+A spreadsheet number is given as stored, with what the cell shows beside it when that differs: `0.185 (18.5%)`.
+File names are given in Unicode form NFC, as boards write them.
 
 ## `@kasauti/report`
 

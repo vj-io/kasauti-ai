@@ -84,8 +84,6 @@ async function readSources(dir: string): Promise<LoadedSources> {
   return loaded;
 }
 
-const sourceFiles = (dir: string, loaded: LoadedSources) => Object.keys(loaded.files).map((name) => join(dir, name));
-
 async function load(boardPath: string, v: Values): Promise<Run> {
   const format = v.format ?? "auto";
   if (format !== "auto" && format !== "swarm" && format !== "mcp") throw new UsageError("--format takes swarm, mcp or auto.");
@@ -105,7 +103,7 @@ async function load(boardPath: string, v: Values): Promise<Run> {
   const result = assay(b.board, sources, loaded ? { files: loaded.files } : {});
   const end = performance.now();
   if (v.verbose) err(`board ${Math.round(readAt - start)} ms, sources ${Math.round(sourcesAt - readAt)} ms, assay ${Math.round(end - sourcesAt)} ms`);
-  const keep: Protected = { files: [boardPath, ...(loaded ? sourceFiles(v.sources!, loaded) : [])], ...(loaded ? { sourcesDir: v.sources! } : {}) };
+  const keep: Protected = { files: [boardPath, ...Object.values(loaded?.paths ?? {})], ...(loaded ? { sourcesDir: v.sources! } : {}) };
   return { board: b.board, sources, result, seconds: (end - start) / 1000, boardPath, boardBytes, boardJson, boardId: b.boardId, format: b.format, loaded, keep };
 }
 
@@ -359,7 +357,7 @@ async function runLineage([dir]: string[], v: Values) {
       .map((e) => ({ uid: e.uid, id: e.id, index: e.index, verdict: e.verdict, first: first.get(e.uid)! })),
   };
   if (v.out !== undefined) {
-    await checkTarget(v.out, { files: [...snapshots.map((s) => join(dir!, s.name)), ...sourceFiles(sourcesDir, loaded)], sourcesDir });
+    await checkTarget(v.out, { files: [...snapshots.map((s) => join(dir!, s.name)), ...Object.values(loaded.paths)], sourcesDir });
     await writeAtomic(v.out, `${json(result)}\n`);
   }
   if (v.json) { out(json(result)); return 0; }
@@ -377,13 +375,13 @@ async function runLineage([dir]: string[], v: Values) {
 }
 
 /** Raw text of each source that has lines: .txt and .md files, or the text stored on an MCP board. */
-async function rawTexts(run: Run, sourcesDir: string | undefined): Promise<Map<string, string>> {
+async function rawTexts(run: Run): Promise<Map<string, string>> {
   const texts = new Map<string, string>();
   const stored = isObject(run.boardJson) && Array.isArray(run.boardJson["documents"]) ? run.boardJson["documents"] : [];
   for (const [name, segs] of Object.entries(run.sources)) {
     let candidates: string[] = [];
-    if (sourcesDir === undefined) candidates = stored.flatMap((d) => (isObject(d) && typeof d["text"] === "string" ? [d["text"]] : []));
-    else if (/\.(txt|md)$/i.test(name)) candidates = [(await readBytes(join(sourcesDir, name))).toString("utf8").replace(/^\ufeff/, "")];
+    if (!run.loaded) candidates = stored.flatMap((d) => (isObject(d) && typeof d["text"] === "string" ? [d["text"]] : []));
+    else if (/\.(txt|md)$/i.test(name)) candidates = [(await readBytes(run.loaded.paths[name]!)).toString("utf8").replace(/^\ufeff/, "")];
     // Matching on segments finds the document without repeating how core names it.
     const want = JSON.stringify(segs), text = candidates.find((t) => JSON.stringify(segments(lines(t))) === want);
     if (text !== undefined) texts.set(name, text);
@@ -406,7 +404,7 @@ async function runAnchors([boardPath]: string[], v: Values) {
   }
   // A passage quoted under an unsupported or unread entry would look like its evidence, so only supported entries get one.
   const usable = run.result.entries.filter((r) => (r.verdict === "grounded" || r.verdict === "weak") && !r.heading_only && r.anchors.length);
-  const texts = kind === "witness" ? await rawTexts(run, v.sources) : new Map<string, string>();
+  const texts = kind === "witness" ? await rawTexts(run) : new Map<string, string>();
   const lineOf = new Map([...texts].map(([name, text]) =>
     [name, text.split(/\r\n|\r|\n/).flatMap((l, i) => segments(lines(l)).map(() => i + 1))] as const));
   const records = usable.map((r) => {

@@ -6,6 +6,8 @@ import { extractBytes, ExtractError, MAX_FILE_BYTES, SUPPORTED, TOO_LARGE } from
 export interface LoadedSources {
   sources: Record<string, string[]>;
   files: Record<string, { sha256: string; bytes: number }>;
+  /** Where each source is on disk. Not the folder joined with the name: the disk may spell the name in another Unicode form. */
+  paths: Record<string, string>;
   /** `unreadable`: a supported type that could not be read, so facts that cite it would wrongly look unsupported. */
   skipped: { name: string; reason: string; unreadable: boolean }[];
   warnings: string[];
@@ -27,7 +29,7 @@ const hidden = (name: string) => /(^|\/)(\.|~\$)[^/]*$/.test(name);
 class LeavesFolder extends ExtractError {}
 
 export async function loadSources(dir: string): Promise<LoadedSources> {
-  const out: LoadedSources = { sources: {}, files: {}, skipped: [], warnings: [] };
+  const out: LoadedSources = { sources: {}, files: {}, paths: {}, skipped: [], warnings: [] };
   let root: string, names: [name: string, onDisk: string][];
   try {
     root = await realpath(dir);
@@ -55,6 +57,7 @@ export async function loadSources(dir: string): Promise<LoadedSources> {
       const file = await extractBytes(name, data);
       out.sources[name] = file.segments;
       out.files[name] = { sha256: file.sha256, bytes: file.bytes };
+      out.paths[name] = path;
       out.warnings.push(...file.warnings);
     } catch (e) {
       if (e instanceof LeavesFolder || !(e instanceof ExtractError)) throw e;

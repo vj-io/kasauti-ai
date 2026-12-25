@@ -203,6 +203,16 @@ test("report and --report write a certificate and a page, and never overwrite in
   expect(2, ["assay", board, "--sources", src, "--report", src]);
 });
 
+test("a file name that the disk spells in another Unicode form is found again", () => {
+  const long = "Mu\u0308ller.txt", short = "M\u00fcller.txt"; // Linux keeps these apart. macOS finds the file by either.
+  const dir = dirname(file(`accents/sources/${long}`, `${note}\n`)), about = file("accents/board.json", { task_instruction: "Review", entries: [obs("e1", note, short)] });
+  assert.match(expect(0, ["assay", about, "--sources", dir]).stdout, /100/);
+  assert.deepEqual(JSON.parse(expect(0, ["anchors", about, "--sources", dir, "--export", "witness"]).stdout).map((w) => w.lines), [[1, 1]]);
+  const hard = join(work, "accents/other-name.txt");
+  linkSync(join(dir, long), hard);
+  assert.match(expect(2, ["assay", about, "--sources", dir, "--out", hard]).stderr, /is the board or a source file/);
+});
+
 test("check: exit codes, plain words, stdin, byte order mark", () => {
   const bad = expect(1, ["check", file("bad.md", `\ufeff- ${invented}\r\n- ${note}\r\n`), "--sources", src]).stdout;
   assert.match(bad, /✕ Unsupported {2}Alpha Holdings/);
