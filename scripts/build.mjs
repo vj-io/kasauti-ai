@@ -1,0 +1,16 @@
+// Bundle the two executables, so that `npx kasauti` installs one file and no dependencies.
+import { build } from "esbuild";
+import { chmodSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+await Promise.all(["cli", "mcp"].map(async (name) => {
+  const outdir = join(root, "packages", name, "dist");
+  await build({
+    entryPoints: [join(root, "packages", name, "src", "index.ts")], outdir,
+    bundle: true, splitting: true, platform: "node", format: "esm", target: "node18", legalComments: "linked",
+    banner: { js: '#!/usr/bin/env node\nimport { createRequire as __cr } from "node:module"; const require = __cr(import.meta.url);' },
+  });
+  chmodSync(join(outdir, "index.js"), 0o755);
+}));

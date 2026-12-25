@@ -1,0 +1,25 @@
+{
+  "name": "kasauti",
+  "description": "Check what an AI agent remembers against the documents it cites. Offline, no model calls.",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vj-io/kasauti-ai.git"
+  },
+  "bin": {
+    "kasauti": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@kasauti/core": "0.1.0",
+    "@kasauti/extract": "0.1.0",
+    "@kasauti/report": "0.1.0"
+  }
+}

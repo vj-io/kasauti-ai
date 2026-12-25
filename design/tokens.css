@@ -1,0 +1,43 @@
+/* Kasauti design tokens. The report, the site and the film all read these.
+   Idea: evidence on a light table. Memory is a gold streak on a black touchstone; the acid test
+   leaves true gold and dissolves the rest. Paper holds what documents say, stone what memory says.
+   Every text colour is at least 4.5:1 on both surfaces it may sit on. */
+:root {
+  color-scheme: light dark;
+  --table: #e9edee;      /* page: a cool, lit table */
+  --paper: #fbfcfa;      /* what a document says */
+  --stone: #1f2628;      /* what memory says: the touchstone. Dark in both schemes. */
+  --stone-2: #2a3335;
+  --line: #c9d2d4;
+  --ink: #172022;
+  --muted: #4a585b;
+  --link: #0a5570;
+  --focus: #0b57d0;
+  /* verdicts on table or paper */
+  --grounded: #7a5900; --weak: #4f6470; --refuted: #b3261e; --tainted: #6e3b8e;
+  /* the same verdicts on stone */
+  --on-stone: #edf2f1; --on-stone-muted: #a9b8bb;
+  --stone-grounded: #e5be5a; --stone-weak: #a9bcc4; --stone-refuted: #ff8a73; --stone-tainted: #c9a0e8;
+  --stone-focus: #8ccbe0;
+
+  --voice-memory: "Anek Latin", "Anek Devanagari", system-ui, sans-serif; /* interface, and claims from memory */
+  --voice-source: "STIX Two Text", Georgia, serif;                        /* only ever: words quoted from a document */
+
+  --text-s: 0.875rem; --text-m: 1rem; --text-l: 1.25rem; --text-xl: 1.75rem; --text-2xl: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-20: 5rem;
+  --radius-control: 0.5rem; /* controls only. Paper and stone have cut edges: 2px. */
+  --radius-sheet: 2px;
+  --target: 2.75rem;        /* 44px minimum touch target */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --table: #12181a; --paper: #1b2325; --stone: #050808; --stone-2: #141b1d; --line: #344044;
+    --ink: #edf2f1; --muted: #a9b8bb; --link: #8ccbe0; --focus: #8ccbe0;
+    --grounded: #e5be5a; --weak: #a9bcc4; --refuted: #ff8a73; --tainted: #c9a0e8;
+  }
+}
+@font-face { font-family: "Anek Latin"; src: url("fonts/anek-latin-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Anek Devanagari"; src: url("fonts/anek-devanagari-kasauti.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "STIX Two Text"; src: url("fonts/stix-two-text-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "STIX Two Text"; src: url("fonts/stix-two-text-latin-wght-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }

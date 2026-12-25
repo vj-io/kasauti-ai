@@ -1,0 +1,24 @@
+{
+  "name": "kasauti-mcp",
+  "description": "MCP server that checks an agent's blackboard against its source documents. Offline, no model calls.",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vj-io/kasauti-ai.git"
+  },
+  "bin": {
+    "kasauti-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@kasauti/core": "0.1.0",
+    "@kasauti/extract": "0.1.0"
+  }
+}

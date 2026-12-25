@@ -1,0 +1,30 @@
+{
+  "name": "@kasauti/extract",
+  "description": "Source files to ordered text segments, offline: docx, xlsx, eml, txt, md and text-layer pdf.",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vj-io/kasauti-ai.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@kasauti/core": "0.1.0"
+  }
+}
