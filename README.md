@@ -145,16 +145,18 @@ Every figure in this file is computed from `bench/results/` by [`scripts/numbers
 | Follow-up questions where a model's answers state an invented fact (in at least two of three runs) | Raw memory 8 of 10, safe context 0 of 10, every document in full 0 of 10 |
 | Control questions the model got right | Raw memory 9 of 10, safe context 9 of 10, every document in full 10 of 10 |
 
-Four things to know about these figures:
+Five things to know about these figures:
 
 - The seeded errors change the features the check reads, so high recall there is expected. The rows below it say more.
 - The first run flagged 147 of 300 correct restatements in other units. That was a defect. It is fixed, the same cases now give 0 of 300, and
   [the first result is kept](bench/results/track_b_first_run.md).
-- The blind check was done by two AI labellers who read the documents without seeing the verdicts, not by people. Because of the last row, entries filed under a
-  bare heading are now marked and kept out of the safe context.
+- The blind check was done by two AI labellers who read the documents without seeing the verdicts, not by people. Each let the same third model review
+  its labels once, so they are not fully independent. Because of its result for bare headings, those
+  entries are now marked and kept out of the safe context.
 - The test with a model used one board, one model (`claude-sonnet-5-6`) and 10 questions chosen because the memory is wrong there, so it shows that this can happen, not how often.
   The scoring script also flagged 4 safe-context answers; read one by one, they only cite paragraph numbers. The AI assistant that helped build this did that reading, not a person.
-  Reading every document in full got every control right, for 8 times the input. The safe context left one question unanswered that the documents do answer, and said so.
+- The safe context is not a substitute for reading. The documents do answer four of those ten questions: the safe context gave the whole answer in 5 of 12 runs, the raw memory
+  in 0, and every document in full in 12, for 8 times the input of the safe context. When its passages did not hold the answer, the model said so.
   [Rules, answers and scores](bench/track_c_followup/) are in the repository.
 
 Not run yet: a comparison of commercial tools on questions whose answer is not in the documents. Its questions and rules are in [`bench/`](bench/README.md).

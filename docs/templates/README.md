@@ -128,16 +128,18 @@ Every figure in this file is computed from `bench/results/` by [`scripts/numbers
 | Follow-up questions where a model's answers state an invented fact (in at least two of three runs) | Raw memory {{c_raw_poisoned}} of {{c_targets}}, safe context {{c_safe_poisoned}} of {{c_targets}}, every document in full {{c_full_poisoned}} of {{c_targets}} |
 | Control questions the model got right | Raw memory {{c_raw_right}} of {{c_controls}}, safe context {{c_safe_right}} of {{c_controls}}, every document in full {{c_full_right}} of {{c_controls}} |
 
-Four things to know about these figures:
+Five things to know about these figures:
 
 - The seeded errors change the features the check reads, so high recall there is expected. The rows below it say more.
 - The first run flagged {{units_before}} correct restatements in other units. That was a defect. It is fixed, the same cases now give {{units_after}}, and
   [the first result is kept](bench/results/track_b_first_run.md).
-- The blind check was done by two AI labellers who read the documents without seeing the verdicts, not by people. Because of the last row, entries filed under a
-  bare heading are now marked and kept out of the safe context.
+- The blind check was done by two AI labellers who read the documents without seeing the verdicts, not by people. Each let the same third model review
+  its labels once, so they are not fully independent. Because of its result for bare headings, those
+  entries are now marked and kept out of the safe context.
 - The test with a model used one board, one model (`{{c_model}}`) and {{c_targets}} questions chosen because the memory is wrong there, so it shows that this can happen, not how often.
   The scoring script also flagged {{c_safe_flagged}} safe-context answers; read one by one, they only cite paragraph numbers. The AI assistant that helped build this did that reading, not a person.
-  Reading every document in full got every control right, for {{c_full_over_safe}} times the input. The safe context left one question unanswered that the documents do answer, and said so.
+- The safe context is not a substitute for reading. The documents do answer four of those ten questions: the safe context gave the whole answer in {{c_safe_complete}} of {{c_answerable}} runs, the raw memory
+  in {{c_raw_complete}}, and every document in full in {{c_full_complete}}, for {{c_full_over_safe}} times the input of the safe context. When its passages did not hold the answer, the model said so.
   [Rules, answers and scores](bench/track_c_followup/) are in the repository.
 
 Not run yet: a comparison of commercial tools on questions whose answer is not in the documents. Its questions and rules are in [`bench/`](bench/README.md).
