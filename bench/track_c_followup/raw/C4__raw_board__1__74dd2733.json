@@ -1,0 +1,108 @@
+{
+ "question": "C4",
+ "arm": "raw_board",
+ "run": 1,
+ "prompt_sha256": "74dd2733c3e62dcb3f7955c92ac19d1d059a4734ccf661fab6bef9d00c311584",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186488,
+ "seconds": 14.3,
+ "reply": {
+  "duration_api_ms": 3243,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.024584,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 5515,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 252,
+   "output_tokens_details": {
+    "thinking_tokens": 80
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5515,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 252,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 5515,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 5515
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 252,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 5515,
+    "webSearchRequests": 0,
+    "costUSD": 0.024584,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 80,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The commitment letter sets a **0.50% SOFR floor** on the Term Loan B, with pricing of Adjusted Term SOFR + 4.00% (e207).\n\nIt also includes a flex right allowing Northbrook to raise the floor by up to 25 bps, to a maximum of 0.75% (e40, e148). The record refers to a \"no-flex\" confirmation requiring the draft credit agreement to follow the May 22, 2025 terms without deviation (e2136), so 0.50% should be the operative figure.",
+  "ttft_ms": 3023,
+  "type": "result",
+  "duration_ms": 5989,
+  "ttft_stream_ms": 2402,
+  "time_to_request_ms": 1343,
+  "first_content_frame_ms": 2402,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

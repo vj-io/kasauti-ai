@@ -1,0 +1,108 @@
+{
+ "question": "C4",
+ "arm": "full_read",
+ "run": 2,
+ "prompt_sha256": "131859795eccaac635ec6fa5189e0d868b1dd64065a965c139b9eea383cfe46c",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798187246,
+ "seconds": 8.1,
+ "reply": {
+  "duration_api_ms": 2579,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.018398800000000003,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 385,
+   "cache_read_input_tokens": 148348,
+   "output_tokens": 202,
+   "output_tokens_details": {
+    "thinking_tokens": 89
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 385,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 202,
+     "cache_read_input_tokens": 148348,
+     "cache_creation_input_tokens": 385,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 385
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 202,
+    "cacheReadInputTokens": 148348,
+    "cacheCreationInputTokens": 385,
+    "webSearchRequests": 0,
+    "costUSD": 0.018398800000000003,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 89,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The commitment letter sets a **SOFR floor of 0.50% per annum** on the Term Loan B (Exhibit A, Section 3).\n\nThe Fee Letter allowed Northbrook to flex the floor up to 0.75%, but David Sung's June 2, 2025 email confirms Northbrook will not exercise any flex rights.",
+  "ttft_ms": 2156,
+  "type": "result",
+  "duration_ms": 4211,
+  "ttft_stream_ms": 1461,
+  "time_to_request_ms": 364,
+  "first_content_frame_ms": 1461,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

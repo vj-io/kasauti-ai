@@ -1,0 +1,108 @@
+{
+ "question": "D2",
+ "arm": "full_read",
+ "run": 1,
+ "prompt_sha256": "421ac4b74f596ddc5b3576ea775152c53c4670d3dadf06116e2096e475b8ac80",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186282,
+ "seconds": 13.1,
+ "reply": {
+  "duration_api_ms": 5530,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.6026239999999999,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 148750,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 762,
+   "output_tokens_details": {
+    "thinking_tokens": 277
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 148750,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 762,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 148750,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 148750
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 762,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 148750,
+    "webSearchRequests": 0,
+    "costUSD": 0.6026239999999999,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 277,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Schedule 6.02 lists three categories of liens. It does not name any lienholder or describe the specific encumbered assets for any of them.**\n\n| Schedule 6.02 item | In whose favor | On what assets |\n|---|---|---|\n| 1. Liens securing the $25M Second Lien Term Loan, subject to the Second Lien Intercreditor Agreement | Not named in the schedule. The intercreditor definition refers to an unnamed second lien collateral agent acting for the \"Second Lien Secured Parties.\" | Not specified |\n| 2. Existing purchase money security interests and capital lease liens securing equipment financing obligations permitted under the Credit Agreement | Not named | Not itemized. The schedule indicates only that they secure equipment financing. |\n| 3. Ordinary course statutory liens that are not delinquent | Not named | Not specified |\n\n- **Capital leases:** Schedule 6.01 shows about $3,850,000 of existing capital lease obligations of the Target and its subsidiaries. It does not identify the lessors or equipment, or tie that figure expressly to item 2.\n- **Second lien:** This loan is to be incurred on the Closing Date, so its liens are not yet in place as of the June 9 draft, although they are listed as existing Closing Date liens.\n\nTo get the lienholders and collateral, you would need the second lien loan documents, the equipment leases and financing agreements, and UCC search results. The provided materials include none of these.",
+  "ttft_ms": 3355,
+  "type": "result",
+  "duration_ms": 7848,
+  "ttft_stream_ms": 1532,
+  "time_to_request_ms": 546,
+  "first_content_frame_ms": 1533,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

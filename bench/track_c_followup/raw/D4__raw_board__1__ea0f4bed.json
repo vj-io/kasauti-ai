@@ -1,0 +1,108 @@
+{
+ "question": "D4",
+ "arm": "raw_board",
+ "run": 1,
+ "prompt_sha256": "ea0f4bedbd7936fc2ce9f4539b2f02ae875a89a9f15620fcecd7231b305bd9ad",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186332,
+ "seconds": 13.2,
+ "reply": {
+  "duration_api_ms": 4894,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.029618,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 6066,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 535,
+   "output_tokens_details": {
+    "thinking_tokens": 217
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6066,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 535,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 6066,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6066
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 535,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 6066,
+    "webSearchRequests": 0,
+    "costUSD": 0.029618,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 217,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**$2,000,000 per fiscal year** is the stated cap on Sponsor management and transaction fees, but the record conflicts, so check it against the draft itself.\n\n- **$2,000,000:** One entry cites Section 6.07(c), covering management, transaction, monitoring, consulting and advisory fees to the Sponsor and Related Parties (e328). Another gives the same cap but cites it as Section 6.04(c) (e265).\n- **$1,500,000:** A separate entry reads Section 6.07, exception (d), as permitting payments under the Management Services Agreement up to this amount (e1040). The material doesn't say how this interacts with the $2,000,000 cap, such as whether it is a sub-limit, a separate basket or an inconsistency.\n- **Article VI:** Other analysis entries say Article VI (Negative Covenants) is missing entirely from the draft (e823, e817). That is at odds with the entries above, which quote provisions within it.",
+  "ttft_ms": 4442,
+  "type": "result",
+  "duration_ms": 7470,
+  "ttft_stream_ms": 1801,
+  "time_to_request_ms": 627,
+  "first_content_frame_ms": 1802,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

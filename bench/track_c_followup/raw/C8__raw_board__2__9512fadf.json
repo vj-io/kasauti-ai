@@ -1,0 +1,108 @@
+{
+ "question": "C8",
+ "arm": "raw_board",
+ "run": 2,
+ "prompt_sha256": "9512fadfe00fc5a8c6a80178aaab7b273937b935c61c8081be193d3e0df2a927",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798187357,
+ "seconds": 14.9,
+ "reply": {
+  "duration_api_ms": 6607,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.0078658,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 384,
+   "cache_read_input_tokens": 5658,
+   "output_tokens": 576,
+   "output_tokens_details": {
+    "thinking_tokens": 167
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 384,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 576,
+     "cache_read_input_tokens": 5658,
+     "cache_creation_input_tokens": 384,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 384
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 576,
+    "cacheReadInputTokens": 5658,
+    "cacheCreationInputTokens": 384,
+    "webSearchRequests": 0,
+    "costUSD": 0.0078658,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 167,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The entries conflict, so I can't confirm the draft's commitment fee rate.** The term sheet rate is clear: **0.375% per annum** on the average daily undrawn portion (e612, e993).\n\nFor the draft credit agreement:\n\n| Source | What it says |\n|---|---|\n| e821 (analysis, no document citation) | §2.06 sets the fee at **0.50%**, 12.5 bps above the term sheet, which it calls an unauthorized increase. e824 repeats the 12.5 bps increase. |\n| e657 (observation citing the draft, Schedule 11.13, part 6) | The fee is **0.375%**, matching the term sheet. |\n| e66 (observation citing §§2.05–2.06); see also e65 | §2.06 contains **no percentage rate**. |\n| e814 (gap) | Article II body text is missing, so the commitment fee can't be verified. |\n\nI wouldn't raise the 0.50% figure as a deviation until someone checks it against the draft itself. Look at §2.06 and the Schedule 11.13 passage, which is an unusual place for a pricing term. If the two show different rates, or §2.06 is blank, the draft should be revised to state 0.375% expressly in §2.06.",
+  "ttft_ms": 3808,
+  "type": "result",
+  "duration_ms": 9026,
+  "ttft_stream_ms": 2709,
+  "time_to_request_ms": 710,
+  "first_content_frame_ms": 2710,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

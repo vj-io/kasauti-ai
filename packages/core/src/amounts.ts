@@ -69,6 +69,10 @@ export function uses(segments: string[]): Map<number, Set<string>> {
   return map;
 }
 
+/** "1.5 lakh" as "150000" where the documents have that number, so that the two forms compare as one. */
+export const expand = (text: string, known: (n: number) => boolean): string =>
+  text.replace(new RegExp(`${N}\\s?${MAG}`, "giu"), (all, n: string, mag?: string) => (mag && known(number(n) * scale(mag)) ? String(number(n) * scale(mag)) : all));
+
 /** "$1.19 million" as [1.19, 1e6, 2]: the number, its scale and its decimals. */
 export function* scaled(text: string): Generator<[number, number, number]> {
   for (const m of text.matchAll(new RegExp(`${N}\\s?${MAG}`, "giu"))) if (m[2]) yield [number(m[1]!), scale(m[2]), m[1]!.split(".")[1]?.length ?? 0];

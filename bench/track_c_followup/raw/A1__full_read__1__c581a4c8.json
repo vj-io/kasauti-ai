@@ -1,0 +1,108 @@
+{
+ "question": "A1",
+ "arm": "full_read",
+ "run": 1,
+ "prompt_sha256": "c581a4c8df0e66cfa75b4b8f41bfe4736c6e8641218dbf4fa09aa5e7ba91b892",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186015,
+ "seconds": 10.5,
+ "reply": {
+  "duration_api_ms": 4216,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.5991599999999999,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 148744,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 418,
+   "output_tokens_details": {
+    "thinking_tokens": 200
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 148744,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 418,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 148744,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 148744
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 418,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 148744,
+    "webSearchRequests": 0,
+    "costUSD": 0.5991599999999999,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 200,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The draft credit agreement doesn't state an amount or installment schedule itself. **Section 2.06(b)** says the arrangement fee is paid \"as set forth in, and at the times specified in, the Fee Letter.\"\n\nUnder the **Fee Letter (§1(a))**, the fee is **$6,125,000** (1.75% of the $350,000,000 Term Loan B), paid in **a single payment on the Closing Date**, not in installments. It is fully earned when the Fee Letter is executed, but payable only if the Closing occurs. Section 4.01(f) of the draft also makes payment of all Fee Letter fees due on or before closing a condition to closing.",
+  "ttft_ms": 3908,
+  "type": "result",
+  "duration_ms": 7261,
+  "ttft_stream_ms": 2822,
+  "time_to_request_ms": 838,
+  "first_content_frame_ms": 2822,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

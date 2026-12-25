@@ -1,0 +1,108 @@
+{
+ "question": "A5",
+ "arm": "raw_board",
+ "run": 2,
+ "prompt_sha256": "b5b519fc7631b681ec05a2fe20344b6e6a27f7b8b9b6e783b091b8dfed01eb8d",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186930,
+ "seconds": 16.5,
+ "reply": {
+  "duration_api_ms": 6878,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.0124181,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 381,
+   "cache_read_input_tokens": 4401,
+   "output_tokens": 1045,
+   "output_tokens_details": {
+    "thinking_tokens": 350
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 381,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1045,
+     "cache_read_input_tokens": 4401,
+     "cache_creation_input_tokens": 381,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 381
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 1045,
+    "cacheReadInputTokens": 4401,
+    "cacheCreationInputTokens": 381,
+    "webSearchRequests": 0,
+    "costUSD": 0.0124181,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 350,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The material covers only some of the Schedule 6.01 items, so I can't give a complete list.\n\n| Item | Indebtedness | Interest rate | Maturity |\n|---|---|---|---|\n| 4 | $5,000,000 intercompany loan, Hawthorne Capital Holdings LP to HC Ridgeline Holdings | 5.00% per annum | Not stated |\n| 7 | $1,200,000 promissory note to former shareholders of Ridgeline Manufacturing Group LLC | 4.00% | December 31, 2024 |\n| 8 | $3,500,000 industrial revenue bond (State of Texas) | 3.25% | July 1, 2030 |\n| 9 | $500,000 vehicle financing, Ford Motor Credit | 6.50% | March 31, 2027 |\n| 10 | $10,000,000 term loan, JPMorgan Chase | SOFR + 350 bps | December 31, 2027 |\n| 12 | $1,500,000 equipment financing, Siemens Financial Services | 5.75% | June 30, 2026 |\n| 13 | $800,000 revolving line of credit, PNC Bank | Prime + 1.00% | August 15, 2025 |\n| 17 | $300,000 credit card facility, American Express | Variable (no index or margin given) | No maturity date stated; \"due monthly\" |\n\n**Not covered:**\n- Item 3 is described as ordinary course letters of credit and surety bonds, with no rate or maturity given.\n- The material has no details for items 1, 2, 5, 6, 11 and 14–16, or for any items after 17.\n\n**Dates to check:**\n- **Item 7:** The stated maturity is before the anticipated Closing Date. That date appears to be July 31, 2025, based on the commitment letter's seven-year Term Loan B maturity of July 31, 2032. Confirm whether the note was repaid, extended or is in default.\n- **Items 12 and 13:** Their stated maturities have also passed as of today (December 25, 2026), so confirm their current status if the schedule is still being relied on.",
+  "ttft_ms": 3857,
+  "type": "result",
+  "duration_ms": 9893,
+  "ttft_stream_ms": 2274,
+  "time_to_request_ms": 800,
+  "first_content_frame_ms": 2275,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

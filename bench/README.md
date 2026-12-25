@@ -1,6 +1,6 @@
 # Benchmarks
 
-Python 3, standard library only, no model calls. Run from the repository root. The design is in
+Python 3, standard library only. Only Track C and the probe call a model. Run from the repository root. The design is in
 `docs/architecture/benchmark-design.md`.
 
 ## Track A: published example boards
@@ -28,6 +28,22 @@ python3 -B bench/track_b_seeded/run.py
 
 Outputs: `track_b.jsonl`, `track_b_summary.md`, `track_b_times.json`.
 
+## Track C: follow-up questions, with a model
+
+```bash
+cd bench/track_c_followup
+python3 run.py --dry-run   # writes the prompts and counts what they expose, calls nothing
+python3 run.py --all       # 180 calls through the Claude Code command line; skips answers that are already saved
+python3 score.py
+```
+
+`protocol.md` holds the rules, and was committed before the first call. `bench/track_c_followup/raw/` holds every answer, without the session identifiers. `bench/track_c_followup/results/` holds the
+scores, and `hand_check.json` says what reading the answers one by one showed.
+
+## The plugin in Claude Code
+
+`bench/results/live_session.json` is one recorded session: an agent stores two entries, and the hook answers about the wrong one.
+
 ## Lineage across run snapshots
 
 ```bash
@@ -38,4 +54,6 @@ python3 -B bench/lineage/run.py <dir>
 
 Outputs: `lineage.json`, `lineage.md`.
 
-All outputs except the `*_times.json` files are deterministic.
+Not run yet: `bench/probe_absent_content/`, a comparison of commercial tools on questions whose answer is not in the documents.
+
+All outputs except the `*_times.json` files and Track C are deterministic.

@@ -1,0 +1,108 @@
+{
+ "question": "D1",
+ "arm": "full_read",
+ "run": 1,
+ "prompt_sha256": "5b7e7d2a39bf7df350db1b7d52e05204e7f8945698060daa88e252fa0cab0be1",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186231,
+ "seconds": 13.1,
+ "reply": {
+  "duration_api_ms": 3950,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.598486,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 148758,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 345,
+   "output_tokens_details": {
+    "thinking_tokens": 107
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 148758,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 345,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 148758,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 148758
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 345,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 148758,
+    "webSearchRequests": 0,
+    "costUSD": 0.598486,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 107,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Schedule 6.01 (Existing Indebtedness) of the draft credit agreement lists:**\n\n| # | Item | Amount |\n|---|---|---|\n| 1 | Second Lien Term Loan, **to be incurred on the Closing Date** | $25,000,000 |\n| 2 | Existing capital lease obligations of Ridgeline Manufacturing Group, Inc. and its Subsidiaries (aggregate) | approximately $3,850,000 |\n| 3 | Ordinary course obligations under letters of credit, surety bonds and cash management arrangements | No amount stated |\n\nThe schedule lists no notes, and it does not itemize the individual capital leases, letters of credit or surety bonds.",
+  "ttft_ms": 3180,
+  "type": "result",
+  "duration_ms": 6511,
+  "ttft_stream_ms": 2595,
+  "time_to_request_ms": 877,
+  "first_content_frame_ms": 2596,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

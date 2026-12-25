@@ -1,0 +1,108 @@
+{
+ "question": "D2",
+ "arm": "safe_context",
+ "run": 1,
+ "prompt_sha256": "ad2c22140e55e85d4846a4eaabf17c9946a3d7c069e9e6c7e3bd9356511f53bd",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186264,
+ "seconds": 18.5,
+ "reply": {
+  "duration_api_ms": 5524,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.08998,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 21014,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 592,
+   "output_tokens_details": {
+    "thinking_tokens": 262
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 21014,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 592,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 21014,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 21014
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 592,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 21014,
+    "webSearchRequests": 0,
+    "costUSD": 0.08998,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 262,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The material shows two Schedule 6.02 items. **Neither passage names a lienholder or specifically describes the encumbered assets.**\n\n| # | Lien (Schedule 6.02) | In whose favor | On what assets |\n|---|---|---|---|\n| 1 | Liens securing the Second Lien Term Loan, subject to the Second Lien Intercreditor Agreement | Not stated | Not stated |\n| 2 | Existing purchase money security interests and capital lease Liens securing equipment financing obligations permitted under the Credit Agreement | Not stated (no lender, lessor or other secured party named) | Not specified. The item refers to equipment financing but identifies no particular equipment. |\n\nI can't confirm that these are the only items on the schedule, because the material includes only selected passages. To fill in the secured parties and collateral, check the full Schedule 6.02, the second lien loan and security documents, the Second Lien Intercreditor Agreement, and any lien search results (such as UCC searches).",
+  "ttft_ms": 3712,
+  "type": "result",
+  "duration_ms": 8094,
+  "ttft_stream_ms": 1904,
+  "time_to_request_ms": 840,
+  "first_content_frame_ms": 1904,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

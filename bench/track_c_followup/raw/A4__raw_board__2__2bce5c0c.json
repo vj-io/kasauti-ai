@@ -1,0 +1,108 @@
+{
+ "question": "A4",
+ "arm": "raw_board",
+ "run": 2,
+ "prompt_sha256": "2bce5c0caea747f5b13a1330b10e97d1feef8161cba6df6b3013975e97cba8c0",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186896,
+ "seconds": 11.9,
+ "reply": {
+  "duration_api_ms": 5540,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.009386499999999999,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 385,
+   "cache_read_input_tokens": 4225,
+   "output_tokens": 742,
+   "output_tokens_details": {
+    "thinking_tokens": 287
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 385,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 742,
+     "cache_read_input_tokens": 4225,
+     "cache_creation_input_tokens": 385,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 385
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 742,
+    "cacheReadInputTokens": 4225,
+    "cacheCreationInputTokens": 385,
+    "webSearchRequests": 0,
+    "costUSD": 0.009386499999999999,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 287,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "| Item | Secured party / lien | UCC-1 File No. | Date |\n|---|---|---|---|\n| 1 | First National Bank, against Ridgeline Manufacturing Group, LLC | 2019-004521 | March 12, 2019 (financing statement date) |\n| 2 | Equipment Leasing Corp., CNC machinery | 2020-88921 | June 5, 2020 (recorded) |\n| 4 | TechPatent Holdings, LLC, IP assets | Not stated | November 20, 2021 (Security Agreement date) |\n| 5 | Statutory landlord lien, warehouse at 1200 Logistics Drive, Memphis, TN | Not stated | August 1, 2017 (lease date) |\n| 6 | HeavyDuty Trucks, Inc., PMSI on fleet vehicles | 2022-11034 | Not stated |\n| 10 | Global Bank N.A., all deposit accounts | Not stated | October 5, 2019 (Control Agreement date) |\n\n**This list may be incomplete.** The material has no entries for items 3 or 7–9, or for any items after 10, so I can't say what they contain or how many liens the schedule lists. \"Not stated\" means the excerpts don't give the information, not that no filing or date exists. Check Schedule 6.02 in the draft credit agreement directly to confirm.",
+  "ttft_ms": 3349,
+  "type": "result",
+  "duration_ms": 7180,
+  "ttft_stream_ms": 1358,
+  "time_to_request_ms": 535,
+  "first_content_frame_ms": 1359,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

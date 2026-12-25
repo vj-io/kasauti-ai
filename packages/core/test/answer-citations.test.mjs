@@ -60,6 +60,13 @@ test("checkAnswer: a one-digit amount with a unit is a fact", () => {
   assert.equal(one("Fees rose from 100 to 105, or 5%.", { a: ["Fees were 100 and are now 105."] }).verdict, "weak"); // computed from sourced numbers
 });
 
+test("checkAnswer: the number of a clause does not support an amount", () => {
+  const src = { "lease.txt": ["2. The deposit is Rs 1,50,000.", "3. The monthly rent is Rs 48,500.", "(4) Notice is two months."] };
+  const one = (s, from = src) => checkAnswer(s, from).sentences[0].verdict;
+  assert.deepEqual(["The deposit is ₹3 lakh.", "The deposit is ₹4 lakh.", "Notice is 3 months.", "The deposit is ₹1.5 lakh.", "Notice is 2 months."].map((s) => one(s)), ["ungrounded", "ungrounded", "ungrounded", "grounded", "grounded"]);
+  assert.equal(one("Revenue was ₹3 crore.", { "sales.xlsx": ["Rs crore | 2026", "Revenue | 3"] }), "weak"); // the unit may stand in a column heading
+});
+
 test("citations: code is compared only within its sentence", () => {
   assert.deepEqual(status("The value `v1 = 1` is set at src/a.ts:1. See src/a.ts:30 for the rest."), [["exact", 1], ["unverified", null]]);
   assert.deepEqual(status("The value is `v5 = 5`. It is set at src/a.ts:5."), [["exact", 5]]);

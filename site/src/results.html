@@ -143,7 +143,26 @@
 <section class="chapter" aria-labelledby="answers">
 <h2 id="answers">What the next answer is built on</h2>
 <p>For {{exposed_raw}} of {{questions}} follow-up questions, the {{context_entries}} entries an agent would retrieve from the raw memory include at least one unsupported entry, and up to {{worst_raw}}. From the safe context, {{exposed_safe}} do. Counting them needs no model.</p>
-{{track_c}}
+<p>Those {{c_targets}} questions, and {{c_controls}} controls whose answers the documents hold, went to one model, {{c_model}}, with three kinds of context and three runs each: {{c_answers}} answers. The rules were fixed before the first run.</p>
+<p>The hypothesis: the raw memory leads to invented answers, and the safe context does not, without losing controls. <strong>The result: {{c_verdict}}.</strong> It counts as supported only if the raw memory leads to an invented item on six or more of the ten questions, the safe context on two or fewer, and the safe context gets at least as many controls right as the raw memory, less one. A question counts when two of its three answers do. An invented item is a number or name found in no document, or one of the wrong items that the memory is known to hold.</p>
+<div class="tested">
+<div class="scroll" role="region" tabindex="0" aria-label="What the model answered, by what it was given">
+<table>
+<caption>What the model answered, by what it was given</caption>
+<thead><tr><th scope="col">Context</th><th scope="col" class="num">Questions answered with an invented item</th><th scope="col" class="num">Answers that state one, read one by one</th><th scope="col" class="num">Controls right</th></tr></thead>
+<tbody>
+<tr><th scope="row">Raw memory</th><td class="num">{{c_raw_poisoned}} of {{c_targets}}</td><td class="num">{{c_raw_invented}} of {{c_per_arm}}</td><td class="num">{{c_raw_right}} of {{c_controls}}</td></tr>
+<tr><th scope="row">Safe context</th><td class="num">{{c_safe_poisoned}} of {{c_targets}}</td><td class="num">{{c_safe_invented}} of {{c_per_arm}}</td><td class="num">{{c_safe_right}} of {{c_controls}}</td></tr>
+<tr><th scope="row">Every document in full</th><td class="num">{{c_full_poisoned}} of {{c_targets}}</td><td class="num">{{c_full_invented}} of {{c_per_arm}}</td><td class="num">{{c_full_right}} of {{c_controls}}</td></tr>
+</tbody>
+</table>
+</div>
+<p>The scoring script flagged {{c_safe_flagged}} answers from the safe context. They cite paragraph numbers, or start a sentence with the word "Check", and hold no invented item. The AI assistant that helped build Kasauti read them, not a person.</p>
+<p>Reading every document in full got every control right and stated nothing invented, for {{c_full_over_safe}} times the input of the safe context. The safe context did not answer one of the ten questions that the documents do answer, and it said so.</p>
+<p class="raw">Files: <a href="data/track_c.jsonl">track_c.jsonl</a>, <a href="data/hand_check.json">hand_check.json</a>, <a href="data/track_c_exposure.json">track_c_exposure.json</a></p>
+<aside aria-label="Limits of the test with a model"><h3>Limits</h3>
+<ul>{{c_limits}}</ul></aside>
+</div>
 </section>
 
 <section class="chapter" aria-labelledby="pending">

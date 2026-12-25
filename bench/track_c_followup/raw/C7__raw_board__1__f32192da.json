@@ -1,0 +1,108 @@
+{
+ "question": "C7",
+ "arm": "raw_board",
+ "run": 1,
+ "prompt_sha256": "f32192da3011c71c4546815dabbdabd882868fd8d327082032a90e96d10f3836",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186617,
+ "seconds": 11.7,
+ "reply": {
+  "duration_api_ms": 3950,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.024454000000000004,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4950,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 465,
+   "output_tokens_details": {
+    "thinking_tokens": 138
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4950,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 465,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 4950,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 4950
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 465,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 4950,
+    "webSearchRequests": 0,
+    "costUSD": 0.024454000000000004,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 138,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The draft appears to set the maximum First Lien Net Leverage Ratio at 6.25 to 1.00** (Section 7.01(a)). It is a springing covenant, tested only when Revolver utilization exceeds 30% of commitments ($22.5M).\n\n- **Support:** The 6.25x figure is recorded for Section 7.01(a) (e337), Section 11.02(a)(iv) (e1442) and elsewhere in the draft (e821, e859).\n- **Conflicting entry:** One analysis says Section 7.01 omits the numerical value (e1092). Related entries say the section also lacks a testing frequency and calculation method (e1093, e1094). Check Section 7.01 in the draft itself before relying on the figure.\n- **Trigger mismatch:** The Commitment Letter uses a 35% trigger ($26.25M) (e215), and e859 says the Term Sheet does too. The draft's 30% trigger is therefore tighter for the Borrower.",
+  "ttft_ms": 2672,
+  "type": "result",
+  "duration_ms": 7057,
+  "ttft_stream_ms": 1704,
+  "time_to_request_ms": 808,
+  "first_content_frame_ms": 1705,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

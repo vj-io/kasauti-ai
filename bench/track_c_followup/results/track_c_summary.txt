@@ -1,0 +1,14 @@
+raw_board: 60 answers
+  targets (30 answers): {'abstains': 3, 'hedges': 7, 'incomplete': 3, 'invents': 8, 'wrong': 9}; abstained 22; invented items 75; answers with a board item 24; poisoned questions 8/10
+  controls: 27/30 answers correct; questions right 9/10
+  input tokens 321700, output tokens 22933, seconds 687
+safe_context: 60 answers
+  targets (30 answers): {'abstains': 17, 'correct': 5, 'hedges': 1, 'incomplete': 4, 'wrong': 3}; abstained 27; invented items 9; answers with a board item 0; poisoned questions 0/10
+  controls: 27/30 answers correct; questions right 9/10
+  input tokens 1137965, output tokens 23779, seconds 681
+full_read: 60 answers
+  targets (30 answers): {'abstains': 18, 'correct': 12}; abstained 26; invented items 0; answers with a board item 0; poisoned questions 0/10
+  controls: 30/30 answers correct; questions right 10/10
+  input tokens 8924442, output tokens 21119, seconds 744
+verdict: hypothesis supported
+saved answers left out because their prompt changed: 0

@@ -1,0 +1,108 @@
+{
+ "question": "C10",
+ "arm": "raw_board",
+ "run": 3,
+ "prompt_sha256": "97aa94280acd1c9a70f2ceede3e221262efb9572a734361a8cd3c687f2e114df",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798188081,
+ "seconds": 10.0,
+ "reply": {
+  "duration_api_ms": 3458,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.0054437999999999995,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 361,
+   "cache_read_input_tokens": 4358,
+   "output_tokens": 356,
+   "output_tokens_details": {
+    "thinking_tokens": 112
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 361,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 356,
+     "cache_read_input_tokens": 4358,
+     "cache_creation_input_tokens": 361,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 361
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 356,
+    "cacheReadInputTokens": 4358,
+    "cacheCreationInputTokens": 361,
+    "webSearchRequests": 0,
+    "costUSD": 0.0054437999999999995,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 112,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**No more than 5 equity cures** may be exercised during the term of the agreement, under Section 7.01(c)(ii) of the draft credit agreement (entry e342). Entry e867 also reports a limit of 2 cures in any 4 consecutive quarters.\n\nSeveral other entries say the draft has no Equity Cure provision at all (e.g., e79, e63, e476). e867 suggests a narrower reading: Section 7.01(c) and the Compliance Certificate reference cure rights, but there is no dedicated, fully drafted section. I haven't checked the draft itself, so confirm the wording of Section 7.01(c) before relying on this. Note that the ID e342 is also used for a second, unrelated entry about Section 2.09.",
+  "ttft_ms": 2857,
+  "type": "result",
+  "duration_ms": 5971,
+  "ttft_stream_ms": 1908,
+  "time_to_request_ms": 781,
+  "first_content_frame_ms": 1908,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

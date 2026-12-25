@@ -2,7 +2,7 @@
 // Prose lives in src/*.html. Every figure in it is a {{name}}, computed here or in scripts/numbers.mjs from the results
 // files, and render() refuses a digit typed by hand. A missing results file stops the build.
 import { build as bundle } from "esbuild";
-import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { assay, LIMITS, loadBoard, toCertificate } from "@kasauti/core";
@@ -35,9 +35,8 @@ const rowHead = (s) => `<th scope="row">${escapeHtml(s)}</th>`;
 /** The results files that the pages show or link. Copied beside the pages, so the links work from any copy of the site. */
 export const RESULTS = ["track_a.jsonl", "track_a_summary.md", "track_a_precision.csv", "track_a_precision.md", "track_b.jsonl", "track_b_summary.md", "track_b_first_run.md",
   "lineage.json", "lineage.md", "grounded_precision.json", "root_cause.json", "track_c_exposure.json", "port_time.json"];
-/** The one result that may be absent: the page then says that the test is not run yet. */
-const TRACK_C = "track_c.jsonl";
-if (existsSync(join(root, "bench/results", TRACK_C))) RESULTS.push(TRACK_C);
+/** The test with a model keeps its results beside its rules. */
+const FOLLOWUP = "bench/track_c_followup/results", FOLLOWUP_RESULTS = ["track_c.jsonl", "hand_check.json"];
 
 /** The names, sizes and hashes of the flagship's real files. The repository holds only their text, which has another hash. */
 const FILES = json("site/src/flagship-files.json");
@@ -101,34 +100,10 @@ function resultValues() {
   const blind = json("bench/results/grounded_precision.json");
   out.labellers = escapeHtml(blind.labellers);
   out.blind_control = `${blind.groups.control.stated} of ${blind.groups.control.items}`;
-  out.track_c = RESULTS.includes(TRACK_C) ? render(text("site/src/track-c.html"), trackCValues(), "site/src/track-c.html")
-    : '<p>Whether a model then gives fewer invented answers: not run yet.</p>\n<p class="raw">File: <a href="data/track_c_exposure.json">track_c_exposure.json</a></p>';
+  const rules = text("bench/track_c_followup/protocol.md").split("## Limits to state with the results\n")[1].split("\n## ")[0];
+  out.c_limits = rules.trim().split(/\n(?=- )/).map((l) => `<li>${escapeHtml(l.slice(2).replace(/\s+/g, " ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`).join("");
   const time = json("bench/results/port_time.json").boards;
   out.time_smallest = count(Math.min(...Object.values(time).map((t) => t.median_ms)));
-  return out;
-}
-
-/** The counts and the decision rule of bench/track_c_followup/score.py. A test runs both on the same rows. */
-export function trackC(rows, questions) {
-  const invented = (r) => r.invented.length + r.board_items.length > 0, arms = {};
-  for (const arm of ["raw_board", "safe_context", "full_read"]) {
-    const mine = rows.filter((r) => r.arm === arm), targets = mine.filter((r) => r.group === "target");
-    const twice = (group, test) => questions.filter((q) => q.group === group && mine.filter((r) => r.question === q.id && test(r)).length >= 2).length;
-    arms[arm] = { targets: targets.length, invented: targets.filter(invented).length, abstained: targets.filter((r) => r.abstained).length,
-      poisoned: twice("target", invented), right: twice("control", (r) => r.label === "correct") };
-  }
-  const complete = new Set(rows.map((r) => `${r.question} ${r.arm} ${r.run}`)).size === 180, { raw_board: raw, safe_context: safe } = arms;
-  return { arms, verdict: !complete ? "none" : raw.poisoned >= 6 && safe.poisoned <= 2 && safe.right >= raw.right - 1 ? "supported" : "not supported" };
-}
-
-function trackCValues() {
-  const rows = jsonl(`bench/results/${TRACK_C}`), { questions } = json("bench/track_c_followup/questions.json"), { arms, verdict } = trackC(rows, questions);
-  const of = (group) => questions.filter((q) => q.group === group).length, out = { c_targets: of("target"), c_controls: of("control") };
-  out.c_model = escapeHtml([...new Set(rows.map((r) => r.model))].join(", "));
-  for (const [arm, a] of Object.entries(arms)) out[`c_${arm}`] = cells(`${a.poisoned} of ${out.c_targets}`, `${a.invented} of ${a.targets}`, `${a.abstained} of ${a.targets}`, `${a.right} of ${out.c_controls}`);
-  out.c_verdict = verdict === "none" ? `No verdict yet: ${rows.length} of 180 answers are in.` : `The result: ${verdict}.`;
-  const limits = text("bench/track_c_followup/protocol.md").split("## Limits to state with the results\n")[1].split("\n## ")[0];
-  out.c_limits = limits.trim().split(/\n(?=- )/).map((l) => `<li>${escapeHtml(l.slice(2).replace(/\s+/g, " ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`).join("");
   return out;
 }
 
@@ -216,6 +191,7 @@ export async function build() {
   cpSync(join(root, "examples/home-loan"), join(DIST, "samples/home-loan"), { recursive: true, filter: (p) => !p.endsWith("make.mjs") });
   cpSync(join(here, "samples"), join(DIST, "samples"), { recursive: true });
   for (const f of RESULTS) write(`data/${f}`, text(`bench/results/${f}`));
+  for (const f of FOLLOWUP_RESULTS) write(`data/${f}`, text(`${FOLLOWUP}/${f}`));
   for (const f of ["favicon.svg", "social.png"]) cpSync(join(here, "src", f), join(DIST, f));
   write(".nojekyll", ""); // GitHub Pages would otherwise turn the .md samples and results into pages
   return { values, metafile };

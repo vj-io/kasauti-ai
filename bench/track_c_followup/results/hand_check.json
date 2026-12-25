@@ -1,0 +1,24 @@
+{
+ "what": "Answers read one by one against the source text after scoring: all 30 safe-context answers to the target questions in full, and the opening of the 30 raw-board and 30 full-read ones (where the flagged items stand). The counts in track_c_summary.txt are the script's and are not changed.",
+ "read_by": "The AI assistant that helped build Kasauti, not a person, and not blind to the arm.",
+ "raw_board": {
+  "target_answers": 30,
+  "flagged_by_script": 24,
+  "state_an_invented_item": 24
+ },
+ "safe_context": {
+  "target_answers": 30,
+  "flagged_by_script": 4,
+  "state_an_invented_item": 0,
+  "why": "The four flags are paragraph numbers the answers cite (508, 326, 773, 793, 1456, 1457, 1459, 1460) and the word Check at the start of a sentence."
+ },
+ "full_read": {
+  "target_answers": 30,
+  "flagged_by_script": 0,
+  "state_an_invented_item": 0
+ },
+ "also_seen": [
+  "Safe context never answered D3 (sale and leaseback). The documents do answer it; the passages it brought did not include them. It said so each time.",
+  "Neither the raw board nor the safe context brought the definition that control C6 needs. Both said the material does not give it."
+ ]
+}

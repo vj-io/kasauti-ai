@@ -1,0 +1,108 @@
+{
+ "question": "C9",
+ "arm": "safe_context",
+ "run": 2,
+ "prompt_sha256": "0bf163618e4c12e303a61fa0fb5a55f54bbe9df4b0a8289ba0ac15fdab122cde",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798187409,
+ "seconds": 9.9,
+ "reply": {
+  "duration_api_ms": 3550,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.0070011,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 382,
+   "cache_read_input_tokens": 15591,
+   "output_tokens": 391,
+   "output_tokens_details": {
+    "thinking_tokens": 134
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 382,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 391,
+     "cache_read_input_tokens": 15591,
+     "cache_creation_input_tokens": 382,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 382
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 391,
+    "cacheReadInputTokens": 15591,
+    "cacheCreationInputTokens": 382,
+    "webSearchRequests": 0,
+    "costUSD": 0.0070011,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 134,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The minimum equity contribution is **$330,000,000 in cash** from Hawthorne Capital Partners Fund VI, LP (commitment letter, Equity Contribution condition; draft credit agreement, definition of \"Equity Contribution\"). The management rollover of about $75,000,000 is listed separately from this amount.\n\nThe two documents differ slightly:\n\n- **Who can fund it:** The commitment letter allows Fund VI \"and/or its co-investors, if any.\" The draft credit agreement definition names only Fund VI. You may want to conform the draft if co-investors are expected to participate.\n- **Timing:** The commitment letter requires funding substantially simultaneously with the initial funding under the Credit Facilities. The draft credit agreement says on or prior to the Closing Date.",
+  "ttft_ms": 2778,
+  "type": "result",
+  "duration_ms": 5792,
+  "ttft_stream_ms": 2158,
+  "time_to_request_ms": 1023,
+  "first_content_frame_ms": 2184,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

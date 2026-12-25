@@ -20,6 +20,19 @@ const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 const n = (x) => x.toLocaleString("en-US");
 const pct = (a, b) => `${((100 * a) / b).toFixed(1)}%`;
 
+/** The counts and the decision rule of bench/track_c_followup/score.py. A test of the site runs both on the same rows. */
+export function trackC(rows, questions) {
+  const invented = (r) => r.invented.length + r.board_items.length > 0, arms = {};
+  for (const arm of ["raw_board", "safe_context", "full_read"]) {
+    const mine = rows.filter((r) => r.arm === arm), targets = mine.filter((r) => r.group === "target");
+    const twice = (group, test) => questions.filter((q) => q.group === group && mine.filter((r) => r.question === q.id && test(r)).length >= 2).length;
+    arms[arm] = { targets: targets.length, invented: targets.filter(invented).length, abstained: targets.filter((r) => r.abstained).length,
+      poisoned: twice("target", invented), right: twice("control", (r) => r.label === "correct"), tokens: sum(mine.map((r) => r.input_tokens ?? 0)) };
+  }
+  const complete = new Set(rows.map((r) => `${r.question} ${r.arm} ${r.run}`)).size === 180, { raw_board: raw, safe_context: safe } = arms;
+  return { arms, verdict: !complete ? "none" : raw.poisoned >= 6 && safe.poisoned <= 2 && safe.right >= raw.right - 1 ? "supported" : "not supported" };
+}
+
 export function numbers() {
   const a = jsonl("bench/results/track_a.jsonl"), b = jsonl("bench/results/track_b.jsonl");
   const flagship = a.find((r) => r.task.includes("credit-agreement")), total = (k) => sum(a.map((r) => r[k]));
@@ -36,6 +49,12 @@ export function numbers() {
   const controls = ["untouched", "unit_reformat", "light_paraphrase"];
   const before = readFileSync(join(ROOT, "bench/results/track_b_first_run.md"), "utf8").match(/^\| unit_reformat \| (\d+)\/(\d+)/m);
   const revision = json("bench/results/reference-expected/revision_sim.json").targeted_margin_revision;
+
+  const followup = "bench/track_c_followup/", { questions: asks } = json(followup + "questions.json"), answers = jsonl(followup + "results/track_c.jsonl");
+  const { arms: { raw_board: raw, safe_context: safe, full_read: full }, verdict } = trackC(answers, asks), hand = json(followup + "results/hand_check.json");
+  if (hand.raw_board.flagged_by_script !== raw.invented || hand.safe_context.flagged_by_script !== safe.invented) throw new Error("numbers.mjs: hand_check.json is about other answers. Read them again.");
+
+  if (full.right !== 10 || full.invented) throw new Error("numbers.mjs: the README and the site say that reading every document got every control right and stated nothing invented.");
 
   const out = {
     boards: a.length, entries: total("entries"), observations: total("observations"), unsupported: total("ungrounded"),
@@ -73,6 +92,12 @@ export function numbers() {
 
     questions: targets.length, exposed_raw: targets.filter((t) => t.raw_board).length, exposed_safe: targets.filter((t) => t.safe_context).length,
     worst_raw: Math.max(...targets.map((t) => t.raw_board)), context_entries: Number(asked.what.match(/of (\d+)/)[1]),
+
+    c_answers: answers.length, c_model: [...new Set(answers.map((r) => r.model))].join(", "), c_verdict: verdict,
+    c_targets: asks.filter((q) => q.group === "target").length, c_controls: asks.filter((q) => q.group === "control").length,
+    c_raw_poisoned: raw.poisoned, c_safe_poisoned: safe.poisoned, c_full_poisoned: full.poisoned, c_raw_right: raw.right, c_safe_right: safe.right, c_full_right: full.right,
+    c_per_arm: raw.targets, c_raw_invented: raw.invented, c_safe_flagged: safe.invented, c_safe_invented: hand.safe_context.state_an_invented_item, c_full_invented: full.invented,
+    c_full_over_safe: Math.round(full.tokens / safe.tokens),
 
     seconds: (time.boards["credit-agreement"].median_ms / 1000).toFixed(1), time_runs: time.runs, time_cpu: time.cpu,
     revision_document: revision.document_level, revision_span: revision.span_level,

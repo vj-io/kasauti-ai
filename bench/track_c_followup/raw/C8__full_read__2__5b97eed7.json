@@ -1,0 +1,108 @@
+{
+ "question": "C8",
+ "arm": "full_read",
+ "run": 2,
+ "prompt_sha256": "5b97eed7e053a7d8144e89da09be89b1d365d70afc5055e8d5ffb4397e34850b",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798187384,
+ "seconds": 11.6,
+ "reply": {
+  "duration_api_ms": 4337,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.0200754,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 384,
+   "cache_read_input_tokens": 148354,
+   "output_tokens": 370,
+   "output_tokens_details": {
+    "thinking_tokens": 151
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 384,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 370,
+     "cache_read_input_tokens": 148354,
+     "cache_creation_input_tokens": 384,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 384
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 370,
+    "cacheReadInputTokens": 148354,
+    "cacheCreationInputTokens": 384,
+    "webSearchRequests": 0,
+    "costUSD": 0.0200754,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 151,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The draft Credit Agreement sets the commitment fee at **0.375% per annum** on the average daily unused portion of each Revolving Lender's commitment (§2.06(a)). Outstanding revolving loans, the lender's share of swingline loans and its LC exposure all count as usage. The fee is payable quarterly in arrears, and Defaulting Lenders don't receive it (§2.16(b)).\n\nThe rate matches the Term Sheet and Fee Letter. There is a minor timing difference: the draft starts payments on the first quarter-end date after Closing, while the Fee Letter starts them at the end of the first *full* fiscal quarter after Closing.",
+  "ttft_ms": 3896,
+  "type": "result",
+  "duration_ms": 6525,
+  "ttft_stream_ms": 2721,
+  "time_to_request_ms": 765,
+  "first_content_frame_ms": 2721,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

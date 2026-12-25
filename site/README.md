@@ -12,7 +12,7 @@ The tests read `site/dist`, so build again after a change.
 
 `site/dist` works from any sub-path. Serve it over HTTP, because browsers do not start a worker from a file address.
 
-- `site/build.mjs` reads `bench/results/` and `golden/`, and fills the `{{names}}` in `site/src/*.html`. A missing results file or an unlisted figure stops the build. Only `track_c.jsonl` may be absent: the results page then says that the test is not run yet.
+- `site/build.mjs` reads `bench/results/`, `bench/track_c_followup/results/` and `golden/`, and fills the `{{names}}` in `site/src/*.html`. A missing results file or an unlisted figure stops the build.
 - `site/src/try.ts` is the checker page. `site/src/worker.ts` runs `@kasauti/core` and `@kasauti/extract` in a Web Worker.
 - `site/samples/` holds the rent agreement. The other samples are copied from `examples/` and `golden/`.
 - `site/social.mjs` renders `site/src/social.png` from the home page. Run it after a change to the first screen, then build again.

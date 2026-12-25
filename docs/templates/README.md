@@ -29,6 +29,9 @@ a calculated exposure of $700,000 in the same memory.
 memory answers the next question from it. For {{exposed_raw}} of {{questions}} follow-up questions written for this case, the {{context_entries}} entries an agent
 would retrieve include at least one unsupported one, and up to {{worst_raw}}. Through Kasauti's safe context, {{exposed_safe}} do.
 
+**I then asked a model those {{questions}} questions**, three times each, under rules fixed before the first run. From the raw memory, {{c_raw_invented}} of {{c_per_arm}} answers stated an invented
+fact. From the safe context, {{c_safe_invented}} of {{c_per_arm}} did. On {{c_controls}} control questions whose answers are in the documents, both got {{c_safe_right}} right.
+
 This could be traced only because the Irys blackboard records every entry with its worker, step and section.
 
 ### Why it happened
@@ -122,17 +125,22 @@ Every figure in this file is computed from `bench/results/` by [`scripts/numbers
 | A true statement that cites the wrong document | {{wrong_document}} lose the "supported" verdict |
 | "Supported" entries that a blind check agrees with, for sections with text | {{blind_text}} (95% interval {{blind_text_interval}}) |
 | The same, for entries filed under a bare heading | {{blind_bare}} (95% interval {{blind_bare_interval}}) |
+| Follow-up questions where a model's answers state an invented fact (in at least two of three runs) | Raw memory {{c_raw_poisoned}} of {{c_targets}}, safe context {{c_safe_poisoned}} of {{c_targets}}, every document in full {{c_full_poisoned}} of {{c_targets}} |
+| Control questions the model got right | Raw memory {{c_raw_right}} of {{c_controls}}, safe context {{c_safe_right}} of {{c_controls}}, every document in full {{c_full_right}} of {{c_controls}} |
 
-Three things to know about these figures:
+Four things to know about these figures:
 
 - The seeded errors change the features the check reads, so high recall there is expected. The rows below it say more.
 - The first run flagged {{units_before}} correct restatements in other units. That was a defect. It is fixed, the same cases now give {{units_after}}, and
   [the first result is kept](bench/results/track_b_first_run.md).
 - The blind check was done by two AI labellers who read the documents without seeing the verdicts, not by people. Because of the last row, entries filed under a
   bare heading are now marked and kept out of the safe context.
+- The test with a model used one board, one model (`{{c_model}}`) and {{c_targets}} questions chosen because the memory is wrong there, so it shows that this can happen, not how often.
+  The scoring script also flagged {{c_safe_flagged}} safe-context answers; read one by one, they only cite paragraph numbers. The AI assistant that helped build this did that reading, not a person.
+  Reading every document in full got every control right, for {{c_full_over_safe}} times the input. The safe context left one question unanswered that the documents do answer, and said so.
+  [Rules, answers and scores](bench/track_c_followup/) are in the repository.
 
-Not run yet: whether a model gives fewer invented answers when it uses the safe context, and a comparison of commercial tools on questions whose answer is not in the documents.
-The questions and rules for both are in [`bench/`](bench/README.md), written before any result.
+Not run yet: a comparison of commercial tools on questions whose answer is not in the documents. Its questions and rules are in [`bench/`](bench/README.md).
 
 ## What it does not do
 

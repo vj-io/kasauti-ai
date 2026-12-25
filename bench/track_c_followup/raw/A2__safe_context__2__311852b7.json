@@ -1,0 +1,108 @@
+{
+ "question": "A2",
+ "arm": "safe_context",
+ "run": 2,
+ "prompt_sha256": "311852b76bcde4e809649a097f47bf7b6cf77e1e16084b4922c95119c47f6642",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186806,
+ "seconds": 16.3,
+ "reply": {
+  "duration_api_ms": 4568,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.0087463,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 384,
+   "cache_read_input_tokens": 23563,
+   "output_tokens": 485,
+   "output_tokens_details": {
+    "thinking_tokens": 208
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 384,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 485,
+     "cache_read_input_tokens": 23563,
+     "cache_creation_input_tokens": 384,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 384
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 485,
+    "cacheReadInputTokens": 23563,
+    "cacheCreationInputTokens": 384,
+    "webSearchRequests": 0,
+    "costUSD": 0.0087463,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 208,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The material doesn't show a dollar amount for the Administrative Agent's annual fee in the draft credit agreement.**\n\n- **Commitment Letter:** It sets the fee at **$150,000 per year**, payable to Northbrook as Administrative Agent, annually in advance, starting on the Closing Date and on each anniversary. This is the Commitment Letter's figure, not the draft's.\n- **Draft credit agreement:** The nearest passage (#508) says the Borrower pays the Administrative Agent \"arrangement fees\" as set out in the Fee Letter. That is labeled an arrangement fee, not an agency fee, despite one note describing it as the agent fee.\n\nTo confirm what the draft says, check Section 2.06 (Commitment Fee; Other Fees), whose full text isn't provided here, and the Fee Letter.",
+  "ttft_ms": 3782,
+  "type": "result",
+  "duration_ms": 7098,
+  "ttft_stream_ms": 2351,
+  "time_to_request_ms": 1261,
+  "first_content_frame_ms": 2352,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "question": "D2",
+ "arm": "raw_board",
+ "run": 3,
+ "prompt_sha256": "ce6f36790e140988b24029f30da44b3fd9ad57c1554edc35bed1322b1632b245",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798187721,
+ "seconds": 11.2,
+ "reply": {
+  "duration_api_ms": 4970,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.008574499999999999,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 385,
+   "cache_read_input_tokens": 5805,
+   "output_tokens": 645,
+   "output_tokens_details": {
+    "thinking_tokens": 292
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 385,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 645,
+     "cache_read_input_tokens": 5805,
+     "cache_creation_input_tokens": 385,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 385
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 645,
+    "cacheReadInputTokens": 5805,
+    "cacheCreationInputTokens": 385,
+    "webSearchRequests": 0,
+    "costUSD": 0.008574499999999999,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 292,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The material doesn't support a complete list.** It describes only two Schedule 6.02 liens and mentions a third item:\n\n| Item | In whose favor | Assets | Instrument | Source |\n|---|---|---|---|---|\n| 4 | Unclear (see below) | Intellectual property assets | Security Agreement dated November 20, 2021 | e618 |\n| 10 | Global Bank N.A. | All deposit accounts | Control Agreement dated October 5, 2019 | e624 |\n| 1 | Not stated | Not stated | References a Second Lien Intercreditor Agreement | e1174 |\n\n- **Item 4:** The entry reads \"intellectual property assets held by TechPatent Holdings, LLC.\" This could mean TechPatent owns the assets or holds the lien, so check the schedule text.\n- **Missing items:** Items 2, 3 and 5–9 aren't in the material, and I can't tell whether there are items after 10.\n\nTo complete the list, check the full text of Schedule 6.02 in `draft-credit-agreement.docx`.",
+  "ttft_ms": 3555,
+  "type": "result",
+  "duration_ms": 7474,
+  "ttft_stream_ms": 1651,
+  "time_to_request_ms": 700,
+  "first_content_frame_ms": 1652,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

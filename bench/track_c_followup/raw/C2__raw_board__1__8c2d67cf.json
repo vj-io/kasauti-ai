@@ -1,0 +1,108 @@
+{
+ "question": "C2",
+ "arm": "raw_board",
+ "run": 1,
+ "prompt_sha256": "8c2d67cff40c1113b791efd7989610d55d7be5fd8948c4d30e658fcdd5786b2f",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186411,
+ "seconds": 10.3,
+ "reply": {
+  "duration_api_ms": 2435,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.01801,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4184,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 127,
+   "output_tokens_details": {
+    "thinking_tokens": 32
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4184,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 127,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 4184,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 4184
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 127,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 4184,
+    "webSearchRequests": 0,
+    "costUSD": 0.01801,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 32,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The aggregate Revolving Commitments on the Closing Date are $75,000,000**, per Schedule 11.13 of the draft credit agreement [e42, e400]. This matches the $75,000,000 first lien senior secured revolving facility in the Commitment Letter [e717].",
+  "ttft_ms": 2308,
+  "type": "result",
+  "duration_ms": 4188,
+  "ttft_stream_ms": 1999,
+  "time_to_request_ms": 547,
+  "first_content_frame_ms": 2000,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

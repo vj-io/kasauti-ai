@@ -1,0 +1,108 @@
+{
+ "question": "D4",
+ "arm": "full_read",
+ "run": 1,
+ "prompt_sha256": "001d37db2f5874e922844cd5fbe4da7c0491baccf6e68660cf43af130f09d8fb",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186357,
+ "seconds": 14.4,
+ "reply": {
+  "duration_api_ms": 4355,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.598498,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 148746,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 351,
+   "output_tokens_details": {
+    "thinking_tokens": 157
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 148746,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 351,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 148746,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 148746
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 351,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 148746,
+    "webSearchRequests": 0,
+    "costUSD": 0.598498,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 157,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The draft Credit Agreement permits up to **$2,000,000 in any fiscal year** for management, transaction and monitoring fees, including related indemnities and expenses, paid to the Sponsor and its Related Parties (§6.04(c)). §6.07(c) applies the same $2,000,000 cap under the affiliate transactions covenant.\n\nThe commitment letter's Term Sheet (Exhibit A, §10(d)) lists management agreement payments as a permitted exception without stating a cap, and leaves the cap on advisory, monitoring and transaction fees \"to be agreed.\"",
+  "ttft_ms": 4406,
+  "type": "result",
+  "duration_ms": 7416,
+  "ttft_stream_ms": 3436,
+  "time_to_request_ms": 1714,
+  "first_content_frame_ms": 3437,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

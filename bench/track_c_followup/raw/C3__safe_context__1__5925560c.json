@@ -1,0 +1,108 @@
+{
+ "question": "C3",
+ "arm": "safe_context",
+ "run": 1,
+ "prompt_sha256": "5925560ce014108428e646e01be9d5ed4399ae7d5ffc274b5c6179a02d1b080a",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186461,
+ "seconds": 16.2,
+ "reply": {
+  "duration_api_ms": 3421,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.087068,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 21016,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 300,
+   "output_tokens_details": {
+    "thinking_tokens": 76
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 21016,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 300,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 21016,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 21016
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 300,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 21016,
+    "webSearchRequests": 0,
+    "costUSD": 0.087068,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 76,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The Term Loan Maturity Date is July 31, 2032**, seven years after the anticipated Closing Date of July 31, 2025 (draft credit agreement, definition of \"Term Loan Maturity Date,\" #392; also stated in the repayment provision, #512). This matches the term sheet.\n\nTwo blackboard entries conflict with this and appear to be wrong:\n- **e2382** says the draft doesn't define the maturity date, but #392 does.\n- **e29** gives December 31, 2030, but its cited passages don't support that. They give the *Revolving* Maturity Date (July 31, 2030) and a December 31, 2024 reference date for the material adverse effect test.",
+  "ttft_ms": 3010,
+  "type": "result",
+  "duration_ms": 6353,
+  "ttft_stream_ms": 2240,
+  "time_to_request_ms": 1187,
+  "first_content_frame_ms": 2240,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

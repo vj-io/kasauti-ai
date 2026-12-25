@@ -1,0 +1,108 @@
+{
+ "question": "D3",
+ "arm": "full_read",
+ "run": 2,
+ "prompt_sha256": "c4a167c0e53d5d7f97acee59d4db24af11d93ae05726fe8d85d30ec983dd3862",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798187100,
+ "seconds": 11.8,
+ "reply": {
+  "duration_api_ms": 5669,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.0235038,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 386,
+   "cache_read_input_tokens": 148358,
+   "output_tokens": 712,
+   "output_tokens_details": {
+    "thinking_tokens": 361
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 386,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 712,
+     "cache_read_input_tokens": 148358,
+     "cache_creation_input_tokens": 386,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 386
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 712,
+    "cacheReadInputTokens": 148358,
+    "cacheCreationInputTokens": 386,
+    "webSearchRequests": 0,
+    "costUSD": 0.0235038,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 361,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Under **Section 6.10** of the draft credit agreement, a Sale and Leaseback Transaction is permitted only if **all three** conditions are met:\n\n1. **Timing:** it is entered into within 12 months after the acquisition, construction or completion of the relevant asset.\n2. **Debt capacity:** the resulting Capitalized Lease Obligation is permitted under Section 6.01(c). That basket is shared with Purchase Money Debt and capped at the greater of $10,000,000 and 10% of Consolidated Total Assets, measured by amount outstanding.\n3. **Proceeds:** the Net Cash Proceeds are applied under Section 2.09(c). This requires 100% prepayment of the Term Loans, subject to the $7,500,000 annual de minimis threshold and reinvestment rights (270 days, plus 90 days if committed).\n\nSale-leasebacks also fall within the definition of \"Asset Sale,\" so the Section 6.09 conditions apply too: fair market value and at least 75% cash or deemed-cash consideration.",
+  "ttft_ms": 4269,
+  "type": "result",
+  "duration_ms": 8037,
+  "ttft_stream_ms": 1920,
+  "time_to_request_ms": 588,
+  "first_content_frame_ms": 1921,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

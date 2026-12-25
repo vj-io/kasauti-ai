@@ -829,6 +829,7 @@ function uses(segments2) {
   }
   return map;
 }
+var expand = (text, known) => text.replace(new RegExp(`${N}\\s?${MAG2}`, "giu"), (all, n, mag) => mag && known(number(n) * scale(mag)) ? String(number(n) * scale(mag)) : all);
 function* scaled(text) {
   for (const m of text.matchAll(new RegExp(`${N}\\s?${MAG2}`, "giu")))
     if (m[2])
@@ -858,14 +859,13 @@ function checkAnswer(text, sources) {
     status: "active",
     supports: []
   }));
-  const plainSources = merged.map(plain), result = assay({ task: "", entries: entries.map((e) => ({ ...e, content: plain(e.content) })) }, { [ALL]: plainSources });
-  const known = /* @__PURE__ */ new Set(), use = uses(plainSources), counts = {};
-  for (const s of plainSources)
-    for (const t of numbers(s))
-      known.add(t);
-  const values = [...known].filter((t) => t[0] === "#").map((t) => Number(t.slice(1)));
+  const plainSources = merged.map(plain), known = new Set(plainSources.flatMap((s) => [...numbers(s)])), counts = {};
+  const unnumbered = plainSources.map((s) => s.replace(/^\s*\(?\d{1,2}[.)]\s+/, "")), stated = new Set(unnumbered.flatMap((s) => [...numbers(s)])), use = uses(unnumbered);
+  const read = (text2) => expand(plain(text2), (n) => known.has(`#${formatNumber(n)}`));
+  const result = assay({ task: "", entries: entries.map((e) => ({ ...e, content: read(e.content) })) }, { [ALL]: plainSources });
+  const values = [...stated].filter((t) => t[0] === "#").map((t) => Number(t.slice(1)));
   const checked = result.entries.map((r, i) => {
-    const text2 = parts[i], content = plain(text2), found = amounts(content);
+    const text2 = parts[i], content = read(text2), found = amounts(content);
     const notes = [], missing = [], absent = new Set(r.poison);
     const others = [...numbers(content)].filter((t) => t[0] === "#" && known.has(t)).map((t) => Number(t.slice(1)));
     for (const a of found) {
@@ -896,7 +896,7 @@ function checkAnswer(text, sources) {
         continue;
       if (near !== void 0)
         notes.push(`${grouped(f * mag)} is a rounded figure. The documents say ${grouped(near)}.`);
-      else if (known.has(`#${formatNumber(f)}`))
+      else if (stated.has(`#${formatNumber(f)}`))
         notes.push(`The documents have ${f}, but not with this unit beside it. The unit may stand in a column heading. Check it yourself.`);
       else
         continue;

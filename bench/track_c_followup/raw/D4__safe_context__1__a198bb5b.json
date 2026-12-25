@@ -1,0 +1,108 @@
+{
+ "question": "D4",
+ "arm": "safe_context",
+ "run": 1,
+ "prompt_sha256": "a198bb5bd7fbc8a70599131f697c7a43b59e4e8bc36d4e5988ea915125a0fad9",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186346,
+ "seconds": 11.0,
+ "reply": {
+  "duration_api_ms": 3444,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.098522,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 23797,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 333,
+   "output_tokens_details": {
+    "thinking_tokens": 225
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 23797,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 333,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 23797,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 23797
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 333,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 23797,
+    "webSearchRequests": 0,
+    "costUSD": 0.098522,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 225,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Up to $2,000,000 in aggregate during any fiscal year** (draft credit agreement, Section 6.07(c)).\n\nThe cap covers management, transaction, monitoring, consulting and advisory fee arrangements, and related indemnities and expense reimbursements, payable to the Sponsor and its Related Parties.",
+  "ttft_ms": 3108,
+  "type": "result",
+  "duration_ms": 5080,
+  "ttft_stream_ms": 2366,
+  "time_to_request_ms": 552,
+  "first_content_frame_ms": 2367,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

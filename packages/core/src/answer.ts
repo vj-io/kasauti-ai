@@ -1,6 +1,6 @@
 // Check any text, such as a chatbot's answer, against documents. No board needed.
 import { assay } from "./assay.js";
-import { amounts, grouped, plain, scaled, uses } from "./amounts.js";
+import { amounts, expand, grouped, plain, scaled, uses } from "./amounts.js";
 import { derivable } from "./checks.js";
 import { explainFlags } from "./explain.js";
 import { passagesOf, type Passage } from "./gate.js";
@@ -33,12 +33,14 @@ export function checkAnswer(text: string, sources: Sources): AnswerCheck {
     id: `s${i + 1}`, type: "observation", content, source: { document: ALL, section: null, evidence: "" },
     worker: "", iteration: 0, confidence: null, status: "active", supports: [],
   }));
-  const plainSources = merged.map(plain), result = assay({ task: "", entries: entries.map((e) => ({ ...e, content: plain(e.content) })) }, { [ALL]: plainSources });
-  const known = new Set<string>(), use = uses(plainSources), counts: Record<string, number> = {};
-  for (const s of plainSources) for (const t of numbers(s)) known.add(t);
-  const values = [...known].filter((t) => t[0] === "#").map((t) => Number(t.slice(1)));
+  const plainSources = merged.map(plain), known = new Set(plainSources.flatMap((s) => [...numbers(s)])), counts: Record<string, number> = {};
+  // The 3 of "3. Licence fee" counts nothing, so it cannot support "3 lakh".
+  const unnumbered = plainSources.map((s) => s.replace(/^\s*\(?\d{1,2}[.)]\s+/, "")), stated = new Set(unnumbered.flatMap((s) => [...numbers(s)])), use = uses(unnumbered);
+  const read = (text: string) => expand(plain(text), (n) => known.has(`#${formatNumber(n)}`));
+  const result = assay({ task: "", entries: entries.map((e) => ({ ...e, content: read(e.content) })) }, { [ALL]: plainSources });
+  const values = [...stated].filter((t) => t[0] === "#").map((t) => Number(t.slice(1)));
   const checked = result.entries.map((r, i): CheckedSentence => {
-    const text = parts[i]!, content = plain(text), found = amounts(content);
+    const text = parts[i]!, content = read(text), found = amounts(content);
     const notes: string[] = [], missing: string[] = [], absent = new Set(r.poison);
     const others = [...numbers(content)].filter((t) => t[0] === "#" && known.has(t)).map((t) => Number(t.slice(1)));
     for (const a of found) {
@@ -62,7 +64,7 @@ export function checkAnswer(text: string, sources: Sources): AnswerCheck {
       const token = `#${formatNumber(f * mag)}`, near = values.find((v) => Math.abs(v - f * mag) <= (mag / 10 ** decimals) / 2);
       if (!absent.has(token)) continue;
       if (near !== undefined) notes.push(`${grouped(f * mag)} is a rounded figure. The documents say ${grouped(near)}.`);
-      else if (known.has(`#${formatNumber(f)}`)) notes.push(`The documents have ${f}, but not with this unit beside it. The unit may stand in a column heading. Check it yourself.`);
+      else if (stated.has(`#${formatNumber(f)}`)) notes.push(`The documents have ${f}, but not with this unit beside it. The unit may stand in a column heading. Check it yourself.`);
       else continue;
       absent.delete(token); absent.delete(`#${formatNumber(f)}`);
     }

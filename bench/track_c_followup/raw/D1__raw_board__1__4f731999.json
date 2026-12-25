@@ -1,0 +1,108 @@
+{
+ "question": "D1",
+ "arm": "raw_board",
+ "run": 1,
+ "prompt_sha256": "4f731999a24adb4abc17d7b9cff8bb7439b27ae4c23d0c9e10bd2a6daefc2d44",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186211,
+ "seconds": 9.4,
+ "reply": {
+  "duration_api_ms": 3057,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.026872,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 6047,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 268,
+   "output_tokens_details": {
+    "thinking_tokens": 81
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6047,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 268,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 6047,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6047
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 268,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 6047,
+    "webSearchRequests": 0,
+    "costUSD": 0.026872,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 81,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The material doesn't answer this.** It contains no loans, leases, notes, facilities or amounts from Schedule 6.01.\n\nThe only relevant entry, [e783], says that Schedule 6.01 of the draft credit agreement \"lists Existing Indebtedness of the Borrower and its Subsidiaries,\" without reproducing any of its contents. That doesn't show whether the schedule is populated, blank or \"None.\"\n\nTo get the list, check Schedule 6.01 in `draft-credit-agreement.docx` directly, or paste its text here and I'll itemize it.",
+  "ttft_ms": 2648,
+  "type": "result",
+  "duration_ms": 6459,
+  "ttft_stream_ms": 2186,
+  "time_to_request_ms": 1114,
+  "first_content_frame_ms": 2187,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

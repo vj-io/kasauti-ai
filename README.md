@@ -28,6 +28,9 @@ a calculated exposure of $700,000 in the same memory.
 memory answers the next question from it. For 10 of 10 follow-up questions written for this case, the 40 entries an agent
 would retrieve include at least one unsupported one, and up to 36. Through Kasauti's safe context, 0 do.
 
+**I then asked a model those 10 questions**, three times each, under rules fixed before the first run. From the raw memory, 24 of 30 answers stated an invented
+fact. From the safe context, 0 of 30 did. On 10 control questions whose answers are in the documents, both got 9 right.
+
 This could be traced only because the Irys blackboard records every entry with its worker, step and section.
 
 ### Why it happened
@@ -139,17 +142,22 @@ Every figure in this file is computed from `bench/results/` by [`scripts/numbers
 | A true statement that cites the wrong document | 207 of 300 lose the "supported" verdict |
 | "Supported" entries that a blind check agrees with, for sections with text | 58 of 60 (95% interval 88.6% to 99.1%) |
 | The same, for entries filed under a bare heading | 30 of 60 (95% interval 37.7% to 62.3%) |
+| Follow-up questions where a model's answers state an invented fact (in at least two of three runs) | Raw memory 8 of 10, safe context 0 of 10, every document in full 0 of 10 |
+| Control questions the model got right | Raw memory 9 of 10, safe context 9 of 10, every document in full 10 of 10 |
 
-Three things to know about these figures:
+Four things to know about these figures:
 
 - The seeded errors change the features the check reads, so high recall there is expected. The rows below it say more.
 - The first run flagged 147 of 300 correct restatements in other units. That was a defect. It is fixed, the same cases now give 0 of 300, and
   [the first result is kept](bench/results/track_b_first_run.md).
 - The blind check was done by two AI labellers who read the documents without seeing the verdicts, not by people. Because of the last row, entries filed under a
   bare heading are now marked and kept out of the safe context.
+- The test with a model used one board, one model (`claude-sonnet-5-6`) and 10 questions chosen because the memory is wrong there, so it shows that this can happen, not how often.
+  The scoring script also flagged 4 safe-context answers; read one by one, they only cite paragraph numbers. The AI assistant that helped build this did that reading, not a person.
+  Reading every document in full got every control right, for 8 times the input. The safe context left one question unanswered that the documents do answer, and said so.
+  [Rules, answers and scores](bench/track_c_followup/) are in the repository.
 
-Not run yet: whether a model gives fewer invented answers when it uses the safe context, and a comparison of commercial tools on questions whose answer is not in the documents.
-The questions and rules for both are in [`bench/`](bench/README.md), written before any result.
+Not run yet: a comparison of commercial tools on questions whose answer is not in the documents. Its questions and rules are in [`bench/`](bench/README.md).
 
 ## What it does not do
 

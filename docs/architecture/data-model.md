@@ -178,12 +178,11 @@ in `system-design.md` §10.
   "expected": "ungrounded", "got": "ungrounded", "correct": true }
 ```
 
-`track_c.jsonl` in `bench/results/`, one line per follow-up question and arm. Track C has not been run, so this file does not exist yet:
+`track_c.jsonl` in `bench/track_c_followup/results/`, one line per follow-up question, arm and run. The answers are in `bench/track_c_followup/raw/`:
 
 ```jsonc
-{ "board": "credit-agreement", "question_id": "q-sched-601", "arm": "raw_board",
-  "model": "…", "answer": "…", "invented_items": 20, "abstained": false,
-  "tokens_in": 0, "tokens_out": 0 }
+{ "question": "A2", "group": "target", "kind": "absent", "arm": "raw_board", "run": 1, "model": "…", "models_reported": ["…"], "seconds": 8.4,
+  "input_tokens": 0, "output_tokens": 0, "invented": [], "board_items": ["50000"], "abstained": false, "label": "invents" }
 ```
 
 ## 3. Golden vectors (`golden/`)

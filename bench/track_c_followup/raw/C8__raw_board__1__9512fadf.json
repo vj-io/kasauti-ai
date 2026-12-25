@@ -1,0 +1,108 @@
+{
+ "question": "C8",
+ "arm": "raw_board",
+ "run": 1,
+ "prompt_sha256": "9512fadfe00fc5a8c6a80178aaab7b273937b935c61c8081be193d3e0df2a927",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798186649,
+ "seconds": 13.6,
+ "reply": {
+  "duration_api_ms": 5623,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.030286,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 6043,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 611,
+   "output_tokens_details": {
+    "thinking_tokens": 258
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6043,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 611,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 6043,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6043
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 611,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 6043,
+    "webSearchRequests": 0,
+    "costUSD": 0.030286,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 258,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The material conflicts, so I can't confirm the draft's rate. Check the draft itself before relying on either figure.**\n\n- **0.375% per annum:** A direct observation cites the draft (Schedule 11.13, part 6) for this rate on the average daily unused Revolving Commitments (e657). It matches the term sheet (e612, e993).\n- **0.50% per annum:** An analysis entry says Section 2.06 of the draft sets this rate, 12.5 bps above the term sheet (e821). A later summary repeats the increase (e824). Neither entry quotes or directly cites the draft text.\n- **No rate stated:** Another observation says Sections 2.05 and 2.06 contain no percentage rates (e66). The Revolver gap entry also says the fee can't be verified because Article II body text is missing (e814).\n\nThe 0.375% figure has the more direct source support, though its location in a post-closing obligations schedule is unusual. I would not flag a 0.50% pricing deviation to the other side until someone has checked Section 2.06 and Schedule 11.13.",
+  "ttft_ms": 3773,
+  "type": "result",
+  "duration_ms": 7994,
+  "ttft_stream_ms": 2001,
+  "time_to_request_ms": 660,
+  "first_content_frame_ms": 2001,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

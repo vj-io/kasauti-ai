@@ -7,7 +7,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LIMITS } from "@kasauti/core";
-import { DIST, load, REPO, RESULTS, trackC } from "../build.mjs";
+import { trackC } from "../../scripts/numbers.mjs";
+import { DIST, load, REPO, RESULTS } from "../build.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const html = (name) => readFileSync(join(DIST, name), "utf8");
@@ -57,7 +58,7 @@ test("every relative link and asset resolves, and the linked results are the rep
 test("wording: the limits are core's own, and the words that would overstate are absent", () => {
   for (const name of ["index.html", "results.html"]) for (const l of LIMITS) assert.ok(textOf(html(name)).includes(l), `${name}: ${l.slice(0, 40)}`);
   for (const name of PAGES) assert.doesNotMatch(textOf(html(name)), /hallucinat|\bbroken\b|revolutionary|state.of.the.art|\bbest\b|seamless|powerful/i, name);
-  assert.equal(textOf(html("results.html")).match(/not run yet/g).length, RESULTS.includes("track_c.jsonl") ? 1 : 2);
+  assert.equal(textOf(html("results.html")).match(/not run yet/g).length, 1);
 });
 
 test("every page brings a policy that allows no other host and no inline code", () => {
@@ -75,7 +76,7 @@ test("every page brings a policy that allows no other host and no inline code", 
 function copyOf(t) {
   const copy = mkdtempSync(join(tmpdir(), "kasauti-site-"));
   t.after(() => rmSync(copy, { recursive: true, force: true }));
-  for (const dir of ["bench/results", "bench/track_c_followup/questions.json", "bench/track_c_followup/protocol.md", "golden", "scripts", "design", "docs", "examples", "third_party", "site", "packages/core", "packages/extract", "packages/report"]) {
+  for (const dir of ["bench/results", "bench/track_c_followup", "golden", "scripts", "design", "docs", "examples", "third_party", "site", "packages/core", "packages/extract", "packages/report"]) {
     cpSync(join(root, dir), join(copy, dir), { recursive: true, filter: (p) => !/node_modules|site\/dist/.test(p.slice(root.length)) });
   }
   cpSync(join(root, "package.json"), join(copy, "package.json"));
@@ -122,20 +123,10 @@ test("the model test is judged as bench/track_c_followup/score.py judges it", ()
   assert.equal(seen.size, 3, "all three verdicts were reached");
 });
 
-test("the results page shows the model test when its file is there, with its limits and verdict", (t) => {
-  const { copy, run } = copyOf(t), page = () => textOf(readFileSync(join(copy, "site/dist/results.html"), "utf8")).replace(/\s+/g, " ");
-  const file = join(copy, "bench/results/track_c.jsonl");
-  rmSync(file, { force: true });
-  assert.equal(run().status, 0);
-  assert.match(page(), /Whether a model then gives fewer invented answers: not run yet\./);
-  for (const [verdict, rows] of Object.entries(CASES)) {
-    writeFileSync(file, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
-    const r = run();
-    assert.equal(r.status, 0, r.stderr);
-    assert.ok(page().includes(verdict === "none" ? "No verdict yet: 179 of 180 answers are in." : `The result: ${verdict}.`), verdict);
-    assert.doesNotMatch(page(), /Whether a model then gives fewer invented answers/);
-    assert.match(page(), /One board, one model, three runs per cell\. Ten targets and ten controls\./);
-    assert.match(page(), /this is not a sample of ordinary questions/);
-    assert.equal(readFileSync(join(copy, "site/dist/data/track_c.jsonl"), "utf8"), readFileSync(file, "utf8"));
-  }
+test("the results page gives the model test with its verdict, its hand check and its limits", () => {
+  const page = textOf(html("results.html")).replace(/\s+/g, " ");
+  assert.match(page, /The result: supported\./);
+  assert.match(page, /The AI assistant that helped build Kasauti read them, not a person\./);
+  assert.match(page, /One board, one model, three runs per cell\. Ten targets and ten controls\./);
+  assert.match(page, /this is not a sample of ordinary questions/);
 });

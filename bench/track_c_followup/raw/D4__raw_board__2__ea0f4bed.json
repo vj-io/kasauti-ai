@@ -1,0 +1,108 @@
+{
+ "question": "D4",
+ "arm": "raw_board",
+ "run": 2,
+ "prompt_sha256": "ea0f4bedbd7936fc2ce9f4539b2f02ae875a89a9f15620fcecd7231b305bd9ad",
+ "model": "claude-sonnet-5-6",
+ "blobs": {
+  "questions.json": "19e3c3f9a395a1d46843e6baced679401f830f9c",
+  "protocol.md": "326b6f61e389346e39c759a18b99dce536cd56b4"
+ },
+ "started": 1798187112,
+ "seconds": 8.5,
+ "reply": {
+  "duration_api_ms": 3323,
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0.0059563,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 386,
+   "cache_read_input_tokens": 5683,
+   "output_tokens": 384,
+   "output_tokens_details": {
+    "thinking_tokens": 119
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 386,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 384,
+     "cache_read_input_tokens": 5683,
+     "cache_creation_input_tokens": 386,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 386
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard"
+  },
+  "modelUsage": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 384,
+    "cacheReadInputTokens": 5683,
+    "cacheCreationInputTokens": 386,
+    "webSearchRequests": 0,
+    "costUSD": 0.0059563,
+    "contextWindow": 200000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 119,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**$2,000,000 per fiscal year** is the stated limit on management and transaction fees to the Sponsor. The limit in Section 6.07(c) also covers monitoring, consulting and advisory fees and extends to the Sponsor's Related Parties (e328). Another entry records the same $2,000,000 figure but cites it as Section 6.04(c) (e265).\n\n**Possible inconsistency:** Section 6.07, exception (d), separately permits payments under the Management Services Agreement only up to **$1,500,000** per fiscal year (e1040). The entries don't say whether these two caps overlap, stack, or conflict. If the management fees are paid under that agreement, the lower cap could be argued to apply. Check the text of Section 6.07 and confirm the section numbering before relying on either figure.",
+  "ttft_ms": 1753,
+  "type": "result",
+  "duration_ms": 5110,
+  "ttft_stream_ms": 1035,
+  "time_to_request_ms": 248,
+  "first_content_frame_ms": 1036,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}
