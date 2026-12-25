@@ -143,7 +143,7 @@ async function runAssay([boardPath]: string[], v: Values) {
   const written = await writeOutputs(run, v);
   if (v.json) { out(json(run.result)); return 0; }
   const s = run.result.summary;
-  const row = (label: string, value: number, tail = "") => `  ${label.padEnd(17)}${n(value).padStart(5)}${tail}`;
+  const row = (label: string, value: number, tail = "") => `  ${label.padEnd(18)}${n(value).padStart(5)}${tail}`;
   const verdict = (k: string) => s.observation_verdicts[k] ?? 0;
   out(`Kasauti ${VERSION} — assay`);
   out(boardLine(run));
@@ -214,6 +214,8 @@ async function runGate([boardPath]: string[], v: Values) {
 const FIELDS: (keyof EntryResult)[] = ["uid", "id", "verdict", "coverage", "anchors", "alternates", "flags", "poison", "tainted_by"];
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
+const verdictName = (v: unknown) => (typeof v === "string" && Object.hasOwn(VERDICTS, v) ? VERDICTS[v as Verdict].label.toLowerCase() : String(v));
+
 /** Where a saved result disagrees with one recomputed from the same board and sources. Empty when it matches. */
 async function differences(savedPath: string, run: Run): Promise<string[]> {
   const saved = await readJson(savedPath);
@@ -237,11 +239,11 @@ async function differences(savedPath: string, run: Run): Promise<string[]> {
     const fields = FIELDS.filter((k) => !isObject(t) || JSON.stringify(t[k]) !== JSON.stringify(entry[k]));
     if (!fields.length) return;
     found.push(fields.includes("verdict") && isObject(t)
-      ? `Entry #${i} (${entry.id}): saved verdict ${String(t["verdict"])}, recomputed ${entry.verdict}.`
+      ? `Entry #${i} (${entry.id}): saved verdict ${verdictName(t["verdict"])}, recomputed ${verdictName(entry.verdict)}.`
       : `Entry #${i} (${entry.id}): ${fields.join(", ")} differ.`);
   });
   for (const [key, value] of Object.entries(now.summary)) {
-    if (JSON.stringify(saved["summary"][key]) !== JSON.stringify(value)) found.push(`Summary field ${key} differs.`);
+    if (JSON.stringify(saved["summary"][key]) !== JSON.stringify(value)) found.push(`Summary field ${key.replace("ungrounded", "unsupported")} differs.`);
   }
   if (JSON.stringify(saved["options"]) !== JSON.stringify(now.options)) found.push("The assay options differ.");
   return found;
@@ -305,21 +307,28 @@ async function runCheck([path]: string[], v: Values) {
   return unsupported ? 1 : 0;
 }
 
-const SNAPSHOT = /^blackboard_iter_(\d+)_([a-z]+)(?:_(\d+))?\.json$/;
+const SNAPSHOT = /^blackboard_iter_(\d+)_([A-Za-z][\w-]*?)(?:_(\d+))?\.json$/;
 const STAGES = ["seed", "pre", "post"];
 
 async function runLineage([dir]: string[], v: Values) {
   const sourcesDir = need(v.sources, "lineage needs --sources <dir>: swarm snapshots hold no document text.");
   const names = await readdir(dir!).catch(() => { throw new UsageError(`${dir} is not a folder. Pass the folder of blackboard_iter_*.json snapshots.`); });
   const rank = (stage: string) => (STAGES.indexOf(stage) + STAGES.length + 1) % (STAGES.length + 1);
-  const snapshots = names.flatMap((name) => {
+  const found = names.flatMap((name) => {
     const m = SNAPSHOT.exec(name);
-    return m ? [{ name, iteration: Number(m[1]), stage: m[2]!, step: Number(m[3] ?? 0) }] : [];
-  }).sort((a, b) => a.iteration - b.iteration || rank(a.stage) - rank(b.stage) || (a.stage < b.stage ? -1 : a.stage > b.stage ? 1 : a.step - b.step));
-  if (!snapshots.length) throw new UsageError(`No blackboard_iter_<n>_<stage>.json files in ${dir}. Pass the swarm's snapshot folder.`);
+    if (m) return [{ name, iteration: Number(m[1]), stage: m[2]!, step: Number(m[3] ?? 0) }];
+    // Leaving a snapshot out would move every "first appearance", so an odd name is not ignored.
+    if (/^blackboard_iter_.*\.json$/.test(name)) throw new UsageError(`Cannot place ${name} in the run. Name it blackboard_iter_<n>_<stage>.json or move it out of the folder.`);
+    if (/^blackboard.*\.json$/.test(name)) err(`skipped ${name}: it is not named blackboard_iter_<n>_<stage>.json.`);
+    return [];
+  });
+  if (!found.length) throw new UsageError(`No blackboard_iter_<n>_<stage>.json files in ${dir}. Pass the swarm's snapshot folder.`);
   const loaded = await readSources(sourcesDir);
-  const runs: AssayResult[] = [];
-  for (const s of snapshots) runs.push(assay(loadBoard(await readJson(join(dir!, s.name)), "swarm").board, loaded.sources, { files: loaded.files }));
+  const assayed = [];
+  for (const s of found) assayed.push({ ...s, run: assay(loadBoard(await readJson(join(dir!, s.name)), "swarm").board, loaded.sources, { files: loaded.files }) });
+  // Stages other than seed, pre and post have no fixed order; snapshots only grow, so size decides.
+  assayed.sort((a, b) => a.iteration - b.iteration || rank(a.stage) - rank(b.stage) || a.run.entries.length - b.run.entries.length || a.step - b.step || (a.name < b.name ? -1 : 1));
+  const snapshots = assayed, runs = assayed.map((s) => s.run);
 
   const final = runs[runs.length - 1]!, kept = new Set(final.entries.map((e) => e.uid));
   const first = new Map<string, string>();
@@ -328,6 +337,8 @@ async function runLineage([dir]: string[], v: Values) {
       if (!kept.has(e.uid)) throw new UsageError(`${snapshots[i]!.name} has an entry that the final snapshot lacks. Snapshots of one run only add entries; pass one run's folder.`);
       if (!first.has(e.uid)) first.set(e.uid, snapshots[i]!.name);
     }
+    const next = new Set(runs[i + 1]?.entries.map((e) => e.uid));
+    if (runs[i + 1] && run.entries.some((e) => !next.has(e.uid))) err(`warning: ${snapshots[i + 1]!.name} lacks entries of ${snapshots[i]!.name}. Check that "first appearance" follows the real run order.`);
   });
   const result = {
     snapshots: snapshots.map((s, i) => ({
@@ -421,9 +432,12 @@ async function runCiteCheck([answerPath]: string[], v: Values) {
   };
   const citations = checkCitations(answer, (cited) => {
     const wanted = resolve(root, cited);
+    const refuse = () => { err(`refused ${cited}: it leaves --root.`); return null; };
+    // Tested before touching the disk, so the answer cannot probe for files outside the root.
+    if (!inside(wanted)) return refuse();
     let real: string;
     try { real = realpathSync(wanted); } catch { return null; }
-    if (!inside(wanted) || !inside(real)) { err(`refused ${cited}: it leaves --root.`); return null; }
+    if (!inside(real)) return refuse();
     const info = statSync(real);
     return info.isFile() && info.size <= MAX_CITED_BYTES ? readFileSync(real, "utf8") : null;
   });

@@ -65,12 +65,12 @@ test("assay on the five public boards matches the golden summaries and prints th
     const v = (k) => group(s.observation_verdicts[k] ?? 0).padStart(5);
     for (const line of [
       `board      ${f}  (${group(s.entries)} entries, ${group(s.observations)} observations)`,
-      `  grounded         ${v("grounded")}   ${s.observations_grounded_pct.toFixed(1)}%`,
-      `  weak             ${v("weak")}`,
-      `  unanchored       ${v("unanchored")}`,
-      `  misattributed?   ${v("misattributed?")}`,
-      `  UNSUPPORTED      ${v("ungrounded")}   ← a cited document, number or section reference found in no source`,
-      `  TAINTED          ${group(s.tainted_derived_entries).padStart(5)}   ← restate an unsupported value`,
+      `  grounded          ${v("grounded")}   ${s.observations_grounded_pct.toFixed(1)}%`,
+      `  weak              ${v("weak")}`,
+      `  unanchored        ${v("unanchored")}`,
+      `  misattributed?    ${v("misattributed?")}`,
+      `  UNSUPPORTED       ${v("ungrounded")}   ← a cited document, number or section reference found in no source`,
+      `  TAINTED           ${group(s.tainted_derived_entries).padStart(5)}   ← restate an unsupported value`,
       `  evidence quotes  ${group(s.observations_with_evidence_quote).padStart(5)} / ${group(s.observations)} observations`,
       `  shared IDs       ${group(s.entries_sharing_an_id).padStart(5)} / ${group(s.entries)} entries`,
       `  ambiguous links  ${group(s.supports_edges_ambiguous_target).padStart(5)} / ${group(s.supports_edges)}`,
@@ -79,6 +79,14 @@ test("assay on the five public boards matches the golden summaries and prints th
     boards++;
   }
   assert.equal(boards, 5);
+});
+
+test("the credit-agreement output is the block in the contract, byte for byte", () => {
+  const block = (text) => text.slice(text.indexOf("\nobservations\n"), text.indexOf("\n", text.indexOf("  ambiguous links")));
+  const contract = readFileSync(join(root, "docs/architecture/mcp-and-cli-contracts.md"), "utf8").replaceAll("\r\n", "\n");
+  const got = expect(0, ["assay", join(root, "golden/board_credit-agreement.json"), "--sources", join(work, "golden/credit-agreement")]).stdout;
+  assert.ok(block(contract).length > 300);
+  assert.equal(block(got), block(contract));
 });
 
 test("help, version and usage errors", () => {
@@ -102,12 +110,15 @@ test("unreadable JSON, a board without entries, and a folder without sources", (
 test("control characters from a board or a file name never reach the terminal", () => {
   const evil = "\u001b[2J\u009b31m\u202e\r\n::error::x";
   const path = file("evil/board\u001b[31m.json", { entries: [obs(evil, invented + evil), obs("e2", note, `ghost${evil}.txt`)] });
+  const codes = [0, 0, 1, 0, 1, 2];
   const results = [
     run(["assay", path, "--sources", src]), run(["assay", path, "--sources", src, "--json"]),
     run(["gate", path, "--sources", src]), run(["lineage", dirname(file(`evil/s/blackboard_iter_0_seed.json`, readFileSync(path, "utf8"))), "--sources", src]),
     run(["check", file("evil/answer.md", `The fee is 99,999 dollars ${evil}`), "--sources", src]),
     run(["assay", `x${evil}`, "--sources", src]),
   ];
+  assert.deepEqual(results.map((r) => r.status), codes);
+  assert.match(results[4].stdout, /\[2J/, "the text is printed, only the control characters are gone");
   for (const r of results) assert.doesNotMatch(r.stdout + r.stderr, /[\u001b\u009b\u202e\r]|^::/m);
   assert.equal(JSON.parse(results[1].stdout).entries[0].id, evil, "JSON keeps the value, escaped");
 });
@@ -167,7 +178,7 @@ test("verify recomputes and reports differences", () => {
   assert.match(expect(0, ["verify", saved, board, "--sources", src]).stdout, /^match: 3 verdicts and 1 source/);
   const forged = read(saved);
   forged.entries[1].verdict = "grounded";
-  assert.match(expect(1, ["verify", file("forged.json", forged), board, "--sources", src]).stdout, /Entry #1 \(e2\): saved verdict grounded, recomputed ungrounded/);
+  assert.match(expect(1, ["verify", file("forged.json", forged), board, "--sources", src]).stdout, /Entry #1 \(e2\): saved verdict supported, recomputed unsupported/);
   const edited = dirname(file("edited/agreement.txt", readFileSync(join(src, "agreement.txt"), "utf8") + "The agency fee is 73,500 dollars.\n"));
   assert.match(expect(1, ["verify", saved, board, "--sources", edited]).stdout, /Source agreement.txt differs/);
   expect(1, ["verify", saved, clean, "--sources", src]);
@@ -221,6 +232,13 @@ test("lineage says which snapshot each flagged entry first appears in", () => {
   assert.deepEqual(Object.keys(result.born[0]), ["uid", "id", "index", "verdict", "first"]);
   assert.match(expect(0, ["lineage", dir, "--sources", src]).stdout, /TAINTED +#2 e3 {2}blackboard_iter_10_post\.json/);
   expect(2, ["lineage", dir, "--sources", src, "--out", join(dir, "blackboard_iter_2_pre.json")]);
+  // Two stages without a fixed order: the smaller one is earlier, whatever its name.
+  snap("blackboard_iter_10_zz_gap.json", entries.slice(0, 2));
+  snap("blackboard_iter_10_aa_late.json", entries);
+  assert.deepEqual(JSON.parse(expect(0, ["lineage", dir, "--sources", src, "--json"]).stdout).snapshots.slice(3).map((s) => s.entries), [3, 2, 3]);
+  const odd = snap("blackboard_iter_x.json", entries);
+  assert.match(expect(2, ["lineage", dir, "--sources", src]).stderr, /Cannot place blackboard_iter_x\.json/);
+  rmSync(odd);
   snap("blackboard_iter_1_pre.json", [obs("gone", "A different fact about 5,000 units.")]);
   assert.match(expect(2, ["lineage", dir, "--sources", src]).stderr, /only add entries/);
   expect(2, ["lineage", src, "--sources", src]);
