@@ -14,6 +14,8 @@ const EACH = 1000;
 const MAX_ITEMS = 500_000;
 
 const latin1 = (data: Uint8Array) => new TextDecoder("latin1").decode(data); // one character per byte
+/** Remembers results, because thousands of pages may share one long object. */
+const once = <T>(read: (s: string) => T) => { const known = new Map<string, T>(); return (s: string): T => { if (!known.has(s)) known.set(s, read(s)); return known.get(s)!; }; };
 const references = (s = "") => [...s.matchAll(/(\d{1,10})\s{1,9}\d{1,5}\s{1,9}R\b/g)].map((m) => Number(m[1]));
 
 /**
@@ -28,7 +30,7 @@ async function checkStreams(data: Uint8Array): Promise<(page: number) => number>
   const text = latin1(data);
   const objects = [...text.matchAll(/(?<!\d)(\d{1,10})\s{1,9}\d{1,5}\s{1,9}obj\b/g)].map((m) => ({ id: Number(m[1]), start: m.index + m[0].length }));
   const bodies = new Map(objects.map(({ id, start }, i) => [id, text.slice(start, objects[i + 1]?.start)])), sizes = new Map<number, number>(), draws = new Map<number, Set<string>>();
-  let total = 0, end = 0, packed = 0, next = 0;
+  let total = 0, end = 0, packed = 0, next = 0, last = -1;
   for (let at = text.indexOf("stream"); at >= 0; at = text.indexOf("stream", at + 6)) {
     const from = at + 6 + (/^\r?\n/.exec(text.slice(at + 6, at + 8))?.[0].length ?? 0);
     if (end >= 0 && end < from) end = text.indexOf("endstream", from);
@@ -46,7 +48,9 @@ async function checkStreams(data: Uint8Array): Promise<(page: number) => number>
     if (text.startsWith("end", at - 3)) continue;
     while (next < objects.length && objects[next]!.start <= at) next++;
     const object = objects[next - 1];
-    if (!object) continue;
+    // An object has one stream, so its dictionary is read once, however many streams follow. By place, because a later version may use the number again.
+    if (!object || object.start === last) continue;
+    last = object.start;
     const head = text.slice(object.start, at);
     bodies.set(object.id, head);
     sizes.set(object.id, part.length);
@@ -63,19 +67,22 @@ async function checkStreams(data: Uint8Array): Promise<(page: number) => number>
     const at = body.indexOf(`/${key}`), rest = at < 0 ? "" : body.slice(at + key.length + 1), id = /^\s*(\d{1,10})\s+\d{1,5}\s+R\b/.exec(rest)?.[1];
     return id ? bodies.get(Number(id)) ?? "" : rest;
   };
+  const list = once(references), isForm = once((body) => /\/Form\b/.test(body));
+  const drawings = once((resources) => new Map([...value(resources, "XObject").split(">>", 1)[0]!.matchAll(/\/([^\s/<>()[\]%]+)\s+(\d{1,10})\s+\d{1,5}\s+R\b/g)].map((m) => [m[1]!, Number(m[2])])));
   const known = new Map<number, number>();
   const drawnBy = (id: number, inherited = "", level = 0): number => {
     if (known.has(id)) return known.get(id)!;
     known.set(id, Infinity); // for a form that draws itself
     const body = bodies.get(id) ?? "", resources = value(body, "Resources") || inherited;
-    const names = new Map([...value(resources, "XObject").split(">>")[0]!.matchAll(/\/([^\s/<>()[\]%]+)\s+(\d{1,10})\s+\d{1,5}\s+R\b/g)].map((m) => [m[1]!, Number(m[2])]));
-    const contents = references(/\/Contents\s*(\[[^\]]*|\d+\s+\d+\s+R)/.exec(body)?.[1]).flatMap((c) => (sizes.has(c) ? [c] : references(bodies.get(c))));
+    const names = drawings(resources);
+    const own = references(/\/Contents\s*(\[[^\]]*|\d+\s+\d+\s+R)/.exec(body)?.[1]);
+    const contents = own.length === 1 && !sizes.has(own[0]!) ? list(bodies.get(own[0]!) ?? "") : own; // one reference may lead to the list; pdf.js reads no lists inside a list
     let bytes = EACH;
     for (const stream of sizes.has(id) ? [id] : contents) {
       bytes += 1 + (sizes.get(stream) ?? 0);
       for (const name of draws.get(stream) ?? []) {
         const form = names.get(name);
-        if (form !== undefined && /\/Form\b/.test(bodies.get(form) ?? "")) bytes += level < 100 ? drawnBy(form, resources, level + 1) : Infinity;
+        if (form !== undefined && isForm(bodies.get(form) ?? "")) bytes += level < 100 ? drawnBy(form, resources, level + 1) : Infinity;
       }
     }
     known.set(id, bytes);

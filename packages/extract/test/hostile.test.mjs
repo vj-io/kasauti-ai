@@ -162,6 +162,17 @@ test("input made to be slow is read or refused in seconds", async () => {
   await any("parts.eml", Buffer.from(`Content-Type: multipart/mixed; boundary="b"\n\n${"--b\n\n".repeat(n / 5)}`));
   await any("overlap.pdf", Buffer.from(`%PDF-1.4\n${"stream\nx\x01".repeat(n / 9)}`, "latin1"));
   await any("streams.pdf", Buffer.from(`%PDF-1.4\n${"stream\n".repeat(n / 7)}`));
+  // One object with very many streams, and one list of page content that names another list again and again.
+  const page = (contents, fifth) => pdfObjects(["<</Type/Catalog/Pages 2 0 R>>", "<</Type/Pages/Count 1/Kids[4 0 R]>>", "<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>",
+    `<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F 3 0 R>>>>/Contents ${contents}>>`, fifth, `<</Length ${show("Good").length}>>stream\n${show("Good")}\nendstream`]);
+  const tiny = `stream\n${deflateSync("x").toString("latin1")}\nendstream\n`;
+  await any("objects.pdf", page("6 0 R", Buffer.from(`<<>>${tiny.repeat(n / tiny.length)}`, "latin1")));
+  await any("contents.pdf", page(`[${"5 0 R ".repeat(10_000)}]`, `[${"6 0 R ".repeat(10_000)}]`));
+  // 500 pages that share one long object, as their resources and as their list of content.
+  for (const [key, shared] of [["Resources", `<</XObject<<${"/A 9 0 R".repeat(60_000)}>>>>`], ["Contents", `[${"1 1 1 ".repeat(80_000)}]`]]) {
+    await any(`${key}.pdf`, pdfObjects(["<</Type/Catalog/Pages 2 0 R>>", `<</Type/Pages/Count 500/Kids[${Array.from({ length: 500 }, (_, i) => `${4 + i} 0 R`).join(" ")}]>>`, shared,
+      ...Array(500).fill(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/${key} 3 0 R>>`)]));
+  }
   await refused("lines.txt", Buffer.from("a\n".repeat(200_001)), /more than 200,000 segments/);
   let email = "Content-Type: text/plain\n\nx";
   for (let i = 0; i < 30; i++) email = `Content-Type: multipart/mixed; boundary="b${i}"\n\n--b${i}\n${email}\n--b${i}--\n`;
@@ -197,6 +208,9 @@ test("pdf: a small file that draws the same content again and again, or very muc
   await refused("shared.pdf", shared(11), /draws more than 100 MB of page content/);
   await refused("array.pdf", shared(6, "[5 0 R 5 0 R]"), /draws more than 100 MB of page content/);
   await refused("indirect.pdf", shared(6, "6 0 R", ["[5 0 R 5 0 R]"]), /draws more than 100 MB of page content/);
+  // Two versions of object 6, one right after the other. The later one counts.
+  const versions = [packed("", "q Q"), Buffer.from("\nendobj\n6 0 obj\n"), packed("", "%".repeat(10 * MB))];
+  await refused("versions.pdf", paged(11, "", { contents: "6 0 R", more: [Buffer.concat(versions)] }), /draws more than 100 MB of page content/);
   // The page object inside an object stream, as most programs write it. The plain one with its number is older.
   const inner = "<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents[5 0 R 5 0 R]>>";
   await refused("packed.pdf", shared(6, "5 0 R", [packed(`/Type/ObjStm/N 2/First 8`, `4 0 9 ${inner.length} ${inner}<<>>`)]), /draws more than 100 MB of page content/);
