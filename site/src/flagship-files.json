@@ -1,0 +1,22 @@
+{
+  "commitment-letter.docx": {
+    "sha256": "7e6d34d3337c2bf8d225bb5ea3eeb48bbe863ed9c8dfb6b4c2130b17a3dbeb7a",
+    "bytes": 63844
+  },
+  "comparison-template.xlsx": {
+    "sha256": "88f3b60a71b6d22141461e75493cea35310ee3bf860b5d7665039176ea679c04",
+    "bytes": 15862
+  },
+  "draft-credit-agreement.docx": {
+    "sha256": "00f9d1c18509c308909f127a32cc1efea7bb1b6663b1697c67dae38662da9ede",
+    "bytes": 137442
+  },
+  "no-flex-confirmation.eml": {
+    "sha256": "888af5d403f08e9682c388dd7f2289e4a44dd43d56fff043f0f999c34c49528c",
+    "bytes": 3289
+  },
+  "term-sheet.docx": {
+    "sha256": "40c0e344904e1ccfea874c91e6525c6bbab7dc669ae7f524dac220acd8706ffe",
+    "bytes": 51800
+  }
+}

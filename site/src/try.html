@@ -1,0 +1,46 @@
+<!-- typed: 50 -->
+<h1 class="headline">Check your own files</h1>
+<p class="lead">Your files stay in this browser tab. There is no server to send them to, and the page's security policy stops it from contacting any address but its own, where its code and samples come from.</p>
+<noscript><p class="lead">This page needs JavaScript to read your files. Without it, use the <a href="index.html#where">command line</a>, which does the same check.</p></noscript>
+
+<form id="check" class="needs-js" novalidate>
+<fieldset class="choice">
+<legend>What do you want to check?</legend>
+<label><input type="radio" name="task" value="memory" checked> An agent's memory</label>
+<label><input type="radio" name="task" value="answer"> An AI answer</label>
+</fieldset>
+
+<div class="samples" role="group" aria-label="Samples">
+<p>No files at hand? Check a sample:</p>
+<p class="actions" data-for="memory"><button type="button" class="button quiet" data-sample="credit-agreement">Credit agreement, {{flagship_entries}} entries, {{sample_size}}</button><button type="button" class="button quiet" data-sample="home-loan">Home loan, a small board</button></p>
+<p class="actions" data-for="answer" hidden><button type="button" class="button quiet" data-sample="rent-answer">Rent agreement</button><button type="button" class="button quiet" data-sample="loan-answer">Home loan letter</button></p>
+</div>
+
+<div class="sides">
+<section class="stone" aria-labelledby="claims-title">
+<h2 id="claims-title"><span data-for="memory">What was remembered</span><span data-for="answer" hidden>What the AI said</span></h2>
+<div data-for="memory">
+<p class="soft" id="board-help">The agent's blackboard: a <bdi>state.json</bdi> from blackboard-mcp, or a <bdi>blackboard_iter</bdi> snapshot from Stateful Swarms.</p>
+<label class="drop"><span class="look">Choose the board file</span> or drop it here<input type="file" id="board-input" accept=".json,application/json" aria-describedby="board-help"></label>
+<ul class="chosen" id="board-list" aria-label="Chosen board"></ul>
+</div>
+<div data-for="answer" hidden>
+<label for="answer-text" class="soft">Paste the answer. Each sentence is checked.</label>
+<textarea id="answer-text" rows="9" spellcheck="false" dir="auto"></textarea>
+</div>
+</section>
+<section class="paper" aria-labelledby="documents-title">
+<h2 id="documents-title">What the documents say</h2>
+<p class="soft" id="documents-help"><span data-for="memory">Every document the agent read. A board that stores its documents' text needs none.</span><span data-for="answer" hidden>Every document the chatbot was given.</span> Word, Excel, PDF with a text layer, .eml, .txt or .md, up to 50 MB each.</p>
+<label class="drop"><span class="look">Choose documents</span> or drop them here<input type="file" id="documents-input" multiple accept=".docx,.xlsx,.eml,.txt,.md,.pdf" aria-describedby="documents-help"></label>
+<ul class="chosen" id="documents-list" aria-label="Chosen documents"></ul>
+</section>
+</div>
+
+<p class="problem" id="problem" role="alert"></p>
+<div class="actions run"><button type="submit" class="button">Check</button>
+<div id="progress" hidden><label for="bar" id="step"></label><progress id="bar"></progress><button type="button" class="button quiet" id="stop">Stop</button></div></div>
+<p class="unseen" role="status" id="status"></p>
+</form>
+
+<div id="results"></div>
