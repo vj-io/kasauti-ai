@@ -109,7 +109,7 @@ form { margin-top: var(--space-8); }
 .problem { white-space: pre-line; overflow-wrap: anywhere; color: var(--refuted); font-weight: 600; max-width: 46rem; margin-top: var(--space-4); }
 .problem:empty { display: none; }
 .run { margin-top: var(--space-4); gap: var(--space-4) var(--space-6); }
-#progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); min-width: 0; }
+#progress { scroll-margin-block: var(--space-20); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); min-width: 0; }
 #progress progress { accent-color: var(--grounded); width: 12rem; }
 
 /* The result: the verdict first, then each claim beside the passage closest to it */

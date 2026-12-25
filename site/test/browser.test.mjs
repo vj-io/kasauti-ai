@@ -7,6 +7,7 @@ import { mkdtempSync, readFileSync, rmSync, statSync, truncateSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { meaningOf } from "@kasauti/core";
 import { chromium } from "playwright";
 import { serve } from "./serve.mjs";
 
@@ -58,6 +59,36 @@ test("answer samples: the page finds what the command line finds", { skip }, asy
     assert.deepEqual([problems, leaks(requests)], [[], []]);
     await close();
   }
+});
+
+test("units, currencies and number words: same result as the command line, and only the figures it names are marked", { skip }, async () => {
+  const { page, close } = await open("try.html#answer"), answer = "The rent is $38,500 a month.\nThe lock-in lasts 9 months.\nThe deposit is returned within 2 weeks.\nThe lock-in lasts six months.";
+  await page.locator("#answer").fill(answer);
+  await page.locator("#documents-input").setInputFiles(at(`${RENT}/documents/rent-agreement.txt`));
+  await check(page);
+  await result(page);
+  const wanted = kasauti("check", file("units.md", answer), "--sources", `${RENT}/documents`, "--json").json();
+  assert.deepEqual(wanted.counts, { weak: 2, ungrounded: 1, grounded: 1 }, "the control: the answer holds all three kinds");
+  assert.deepEqual(JSON.parse(await save(page, "kasauti-answer.json")), wanted);
+  assert.equal(await text(page, "#result-title"), "1 of 4 sentences states something that is in none of the documents. 2 more could not be confirmed.");
+  assert.deepEqual(await page.locator("#results .m-missing").allInnerTexts(), ["9"]);
+  for (const s of wanted.sentences) for (const r of s.reasons) assert.equal(await page.locator("#results .reasons").getByText(r, { exact: true }).count(), 1, r);
+  await close();
+});
+
+test("a conclusion with a figure found in no source is explained in core's words", { skip }, async () => {
+  const { page, close } = await open("try.html"), source = { document: "rent.txt" };
+  const board = { entries: [{ id: "e1", type: "observation", content: "The rent is Rs 38,500 every month.", source }, { id: "a1", type: "analysis", content: "Moving elsewhere would probably cost 91,250 altogether.", source }] };
+  await page.locator("#board-input").setInputFiles(file("unconfirmed.json", JSON.stringify(board)));
+  await page.locator("#documents-input").setInputFiles(file("rent.txt", "The rent is Rs 38,500 every month."));
+  await check(page);
+  await result(page);
+  const saved = JSON.parse(await save(page, "kasauti-certificate.json")), wanted = saved.entries[1];
+  assert.equal(wanted.unconfirmed, true, "the control: core marks the conclusion");
+  const row = page.locator("#results .compare").filter({ hasText: "91,250" });
+  assert.ok((await row.innerText()).includes(meaningOf(wanted)));
+  assert.match(await text(page, "#results"), /1 derived entry states a number or section found in no source/);
+  await close();
 });
 
 test("the flagship sample gives the published counts and does not freeze the page", { skip }, async () => {
@@ -163,7 +194,8 @@ test("nothing unsupported, and nothing to check, are said plainly", { skip }, as
   const { page, close } = await open("try.html#answer");
   await page.locator("#documents-input").setInputFiles(at(`${RENT}/documents/rent-agreement.txt`));
   const ask = async (answer) => { await page.locator("#answer").fill(answer); await check(page); await result(page); return text(page, "#result-title"); };
-  assert.equal(await ask("The rent is ₹38,500 a month, to be paid on or before the 5th day of the month."), "No sentence states a number or reference that the documents lack. Each one is supported by a passage.");
+  assert.equal(await ask("The rent is ₹38,500 a month, to be paid on or before the 5th day of the month."), "Every sentence that can be checked is supported by a passage.");
+  assert.equal(await ask("The rent is $38,500 a month."), "1 of 1 sentence could not be confirmed from the documents. Check it yourself.", "a figure in another currency is not called supported");
   assert.match(await ask("Hello there."), /^Nothing in this answer could be checked/);
   await pick(page, "memory");
   await page.locator("#board-input").setInputFiles(file("empty-board.json", JSON.stringify({ entries: [] })));

@@ -1,6 +1,6 @@
 // The whole check, off the page's thread: read the files, compare, and prepare what the page shows and saves.
 // Mirrors the command line's `assay` and `check`, so both give the same result for the same files.
-import { assay, checkAnswer, gate, hardNumbers, LIMITS, loadBoard, numbers, toCertificate, toks, toMarkdown, VERDICTS, type AnswerCheck, type CheckedSentence, type Sources, type Verdict } from "@kasauti/core";
+import { assay, checkAnswer, gate, LIMITS, loadBoard, meaningOf, numbers, toCertificate, toks, toMarkdown, VERDICTS, type AnswerCheck, type CheckedSentence, type Sources, type Verdict } from "@kasauti/core";
 import { extractBytes, MAX_FILE_BYTES } from "@kasauti/extract";
 import { renderReport } from "@kasauti/report";
 import type { Context } from "../../packages/report/src/data.js";
@@ -79,7 +79,7 @@ async function memory({ board: file, documents }: Extract<Job, { task: "memory" 
     const view = plain(entryView(ctx, index)), r = result.entries[index]!, part = (name: string) => all(view, (el) => el.attrs["class"] === name)[0];
     const which = pick(view, "entry-title").children, claim = pick(view, "big"), went = reached(index);
     return compare(which, { ...claim, attrs: { ...claim.attrs, class: "stone tile claim" } },
-      [part("note"), part("reasons"), went > 0 && h("p", {}, h("strong", {}, `${some(went, "conclusion")} ${went === 1 ? "repeats it or rests" : "repeat it or rest"} on it.`))],
+      [part("note"), r.unconfirmed && !r.tainted_by.length && h("p", {}, meaningOf(r)), part("reasons"), went > 0 && h("p", {}, h("strong", {}, `${some(went, "conclusion")} ${went === 1 ? "repeats it or rests" : "repeat it or rest"} on it.`))],
       r.tainted_by.length
         ? [h("p", { class: "which" }, "Rests on"), r.tainted_by.slice(0, 3).map((i) => h("div", { class: "stone tile" }, h("p", {}, pick(plain(entryView(ctx, i)), "entry-title").children), h("p", { class: "claim", dir: "auto" }, board.entries[i]!.content.slice(0, 600))))]
         : all(view, (el) => el.tag === "figure")[0] ?? h("p", { class: "paper tile" }, "No passage shares enough words with this entry to compare."));
@@ -121,22 +121,23 @@ const marked = (text: string, facts: Facts): Children => annotate(text, facts).m
 function headline({ sentences, counts }: AnswerCheck): string[] {
   const bad = counts["ungrounded"] ?? 0, checked = sentences.length - (counts["context"] ?? 0), open = checked - bad - (counts["grounded"] ?? 0);
   if (!checked) return ["Nothing in this answer could be checked.", "No sentence holds a number, a reference or enough words to compare."];
-  if (bad) return [`${count(bad)} of ${some(checked, "sentence")} ${bad === 1 ? "states" : "state"} something that is in none of the documents.`];
-  return ["No sentence states a number or reference that the documents lack.", open ? `${some(open, "sentence")} could not be confirmed either.` : "Each one is supported by a passage."];
+  // "Could not be confirmed" is all that a weak sentence allows: it may well state a figure that no document has.
+  if (bad) return [`${count(bad)} of ${some(checked, "sentence")} ${bad === 1 ? "states" : "state"} something that is in none of the documents.`, ...(open ? [`${count(open)} more could not be confirmed.`] : [])];
+  return open ? [`${count(open)} of ${some(checked, "sentence")} could not be confirmed from the documents.`, `Check ${open === 1 ? "it" : "them"} yourself.`] : ["Every sentence that can be checked is supported by a passage."];
 }
 
 async function answer({ text, documents }: Extract<Job, { task: "answer" }>) {
   const { sources, unread, warnings } = await read(documents);
   say({ kind: "step", text: `Comparing the answer with ${some(Object.keys(sources).length, "document")}` });
   const checked = checkAnswer(text, sources), lines = headline(checked);
-  let known: Set<string> | null = null;
-  const missing = (s: string) => { known ??= new Set(Object.values(sources).flat().flatMap((t) => [...numbers(t)])); return new Set(hardNumbers(s).filter((t) => !known!.has(t))); };
+  // Core's reasons name the figures that are in no document. Marking anything else would contradict them.
+  const missing = (s: CheckedSentence) => new Set(s.reasons.filter((r) => /not appear in any source document|not exist in any source/.test(r)).flatMap((r) => [...numbers(r)]));
   const row = (s: CheckedSentence): El => {
     if (s.verdict === "context") return h("li", { class: "compare" }, h("div", {}, h("p", { class: "which soft" }, "Nothing to check"), h("p", { class: "stone tile claim", dir: "auto" }, s.text)));
     // Several passages may support a sentence together. Otherwise only the closest one helps.
     const found = new Set(s.passages.flatMap((p) => [...toks(p.text)])), passages = s.verdict === "grounded" ? s.passages : s.passages.slice(0, 1);
-    return compare(badge(s.verdict), h("p", { class: "stone tile claim", dir: "auto" }, marked(s.text, { found, ...(s.verdict === "ungrounded" ? { missing: missing(s.text) } : {}) })),
-      h("ul", { class: "reasons" }, (s.reasons.length || s.verdict === "grounded" ? s.reasons : [s.verdict === "unanchored" ? "Too little of this sentence occurs in the documents to call it supported." : "The documents hold only part of this sentence."]).map((r) => h("li", { dir: "auto" }, r))),
+    return compare(badge(s.verdict), h("p", { class: "stone tile claim", dir: "auto" }, marked(s.text, { found, ...(s.verdict === "ungrounded" ? { missing: missing(s) } : {}) })),
+      h("ul", { class: "reasons" }, (s.reasons.length || s.verdict === "grounded" ? s.reasons : [VERDICTS[s.verdict].meaning]).map((r) => h("li", { dir: "auto" }, r))),
       passages.length ? passages.map((p) => h("figure", { class: "paper" }, h("figcaption", {}, h("bdi", { class: "file" }, p.document), `, segment ${p.segment}`), h("blockquote", { class: "quote", dir: "auto" }, marked(p.text, { found: toks(s.text) }))))
         : h("p", { class: "paper tile" }, "No passage shares enough words with this sentence to compare."), s.verdict === "grounded");
   };
