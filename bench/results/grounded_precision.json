@@ -1,0 +1,53 @@
+{
+ "agree_on_label": 140,
+ "agree_on_stated_or_not": 140,
+ "control_passed": true,
+ "gap_points": 46.7,
+ "groups": {
+  "control": {
+   "contradicted": 2,
+   "interval_95": [
+    0.0,
+    16.1
+   ],
+   "items": 20,
+   "stated": 0,
+   "stated_by_labeller": [
+    0,
+    0
+   ],
+   "stated_pct": 0.0
+  },
+  "heading_only": {
+   "contradicted": 2,
+   "interval_95": [
+    37.7,
+    62.3
+   ],
+   "items": 60,
+   "stated": 30,
+   "stated_by_labeller": [
+    30,
+    30
+   ],
+   "stated_pct": 50.0
+  },
+  "with_text": {
+   "contradicted": 1,
+   "interval_95": [
+    88.6,
+    99.1
+   ],
+   "items": 60,
+   "stated": 58,
+   "stated_by_labeller": [
+    58,
+    58
+   ],
+   "stated_pct": 96.7
+  }
+ },
+ "labellers": "two AI models working apart; no human labels. Each let the same third model review its labels once and then changed one: they agreed on 138 of 140 before that and on all 140 after, so they are not fully independent",
+ "of": 140,
+ "rule_met_report_separately_and_withhold": true
+}
