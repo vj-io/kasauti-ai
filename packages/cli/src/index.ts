@@ -18,7 +18,7 @@ Usage: kasauti <command> [options]
 
   assay <board> [--sources <dir>] [--out <file>] [--report <dir>]
   gate <board> [same as assay] [--max-ungrounded <n>] [--max-tainted <n>]
-       [--min-grounded-pct <p>] [--fail-on-id-collision] [--policy <file>]
+       [--max-unconfirmed <n>] [--min-grounded-pct <p>] [--fail-on-id-collision] [--policy <file>]
   report <assay.json> <board> [--sources <dir>] --out <dir>
   verify <assay.json> <board> [--sources <dir>]
   check <answer.md|-> --sources <dir> [--strict]
@@ -34,7 +34,7 @@ Exit codes: 0 done or passed, 1 findings (gate, check, verify, report, cite-chec
 const OPTIONS = {
   sources: { type: "string" }, out: { type: "string" }, report: { type: "string" }, root: { type: "string" },
   export: { type: "string" }, format: { type: "string" }, policy: { type: "string" },
-  "max-ungrounded": { type: "string" }, "max-tainted": { type: "string" }, "min-grounded-pct": { type: "string" },
+  "max-ungrounded": { type: "string" }, "max-tainted": { type: "string" }, "max-unconfirmed": { type: "string" }, "min-grounded-pct": { type: "string" },
   "fail-on-id-collision": { type: "boolean" }, "no-source-text": { type: "boolean" }, strict: { type: "boolean" }, verbose: { type: "boolean" },
   json: { type: "boolean" }, help: { type: "boolean", short: "h" }, version: { type: "boolean" },
 } satisfies ParseArgsConfig["options"];
@@ -45,7 +45,7 @@ type Values = { [K in Name]?: (typeof OPTIONS)[K]["type"] extends "boolean" ? bo
 const ASSAY: Name[] = ["sources", "out", "report", "format", "no-source-text", "verbose"];
 const COMMANDS: Record<string, { args: string[]; options: Name[]; run: (args: string[], v: Values) => Promise<number> }> = {
   assay: { args: ["<board>"], options: ASSAY, run: runAssay },
-  gate: { args: ["<board>"], options: [...ASSAY, "policy", "max-ungrounded", "max-tainted", "min-grounded-pct", "fail-on-id-collision"], run: runGate },
+  gate: { args: ["<board>"], options: [...ASSAY, "policy", "max-ungrounded", "max-tainted", "max-unconfirmed", "min-grounded-pct", "fail-on-id-collision"], run: runGate },
   report: { args: ["<assay.json>", "<board>"], options: ["sources", "out", "format", "no-source-text", "verbose"], run: runReport },
   verify: { args: ["<assay.json>", "<board>"], options: ["sources", "format", "verbose"], run: runVerify },
   check: { args: ["<answer.md|->"], options: ["sources", "no-source-text", "strict"], run: runCheck },
@@ -174,16 +174,17 @@ async function runAssay([boardPath]: string[], v: Values) {
 }
 
 async function policyFrom(v: Values): Promise<GatePolicy> {
-  const number = (name: "max-ungrounded" | "max-tainted" | "min-grounded-pct", pattern: RegExp) => {
+  const number = (name: "max-ungrounded" | "max-tainted" | "max-unconfirmed" | "min-grounded-pct", pattern: RegExp) => {
     const raw = v[name];
     if (raw === undefined) return undefined;
     if (!pattern.test(raw)) throw new UsageError(`--${name} needs a number such as 0, not "${raw}".`);
     return Number(raw);
   };
   const flags: GatePolicy = {};
-  const u = number("max-ungrounded", /^\d+$/), t = number("max-tainted", /^\d+$/), p = number("min-grounded-pct", /^\d+(\.\d+)?$/);
+  const u = number("max-ungrounded", /^\d+$/), t = number("max-tainted", /^\d+$/), c = number("max-unconfirmed", /^\d+$/), p = number("min-grounded-pct", /^\d+(\.\d+)?$/);
   if (u !== undefined) flags.maxUngrounded = u;
   if (t !== undefined) flags.maxTainted = t;
+  if (c !== undefined) flags.maxUnconfirmed = c;
   if (p !== undefined) flags.minGroundedPct = p;
   if (v["fail-on-id-collision"]) flags.failOnIdCollision = true;
   const file = v.policy === undefined ? {} : parsePolicy(await readJson(v.policy));
@@ -210,7 +211,7 @@ async function runGate([boardPath]: string[], v: Values) {
   return verdict.pass ? 0 : 1;
 }
 
-const FIELDS: (keyof EntryResult)[] = ["uid", "id", "verdict", "coverage", "anchors", "alternates", "flags", "poison", "tainted_by", "heading_only", "inactive"];
+const FIELDS: (keyof EntryResult)[] = ["uid", "id", "verdict", "coverage", "anchors", "alternates", "flags", "poison", "tainted_by", "heading_only", "inactive", "unconfirmed"];
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 const verdictName = (v: unknown) => (typeof v === "string" && Object.hasOwn(VERDICTS, v) ? VERDICTS[v as Verdict].label.toLowerCase() : String(v));

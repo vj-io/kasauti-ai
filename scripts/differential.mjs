@@ -16,7 +16,7 @@ const int = (n) => Math.floor(rnd() * n), pick = (a) => a[int(a.length)];
 // so the reference reads "Section 6.56İstanbul" as a reference to "6.56İ" and flags it. The port does not.
 const WORDS = "the Borrower shall pay Agent annual fee Lender Zürich Zurich naïve covenant's cross-default Schedule Estimate leverage ratio Sept straße ﬁnance ＦＵＬＬ किराया Москва 日本 😀 _x_ Notes due".split(" ");
 const NUMBERS = ["$50,000", "$4.1 million", "4,100,000", "2.01 million", "0.0078125", "0.00001", "0.0000001", "1e5", "4.25%", "425 bps", "4.25 per cent", "4.25 per\u00a0cent",
-  "₹5 crore", "12.5 lakh", "₹५,००,०००", "٣٤٥", "1.2B", "2bn", "1.5 bn", "$4.1 billion", "3 mm", "7 kk", "5 mé", "12345678901234567890123", "99.9999999999", "1,", "10,20", "3.5.2", "250 basis points", "$ 9", "10%", "0.5", "007", "2028", "1.0000001"];
+  "₹5 crore", "12.5 lakh", "₹५,००,०००", "٣٤٥", "1.2B", "2bn", "1.5 bn", "$4.1 billion", "3 mm", "7 kk", "5 mé", "12345678901234567890123", "99.9999999999", "1,", "10,20", "3.5.2", "250 basis points", "$ 9", "10%", "0.5", "007", "2028", "1.0000001", "₹2.5 Cr", "25,000,000", "25 lacs", "5 lack", "12 mn", "1.2 trillion", "3 tn", "2 crow", ".75%", "$.5 million", "x.5", "0.75%"];
 const REFS = ["Section 2.06", "Section 2.0", "Section 6.5", "Section 6.56", "section 6.5a", "Article 9", "Annexure 4", "Annex 12", "Schedule 6.01", "Rule 10B", "xSection 7", "éSection 8", "Clause  3.1"];
 const GLUE = [" ", " ", " ", " ", ". ", ": ", ", ", "\n", "\u00a0", " (", ") ", "; ", ""];
 const text = (n) => { let t = ""; for (let i = 0; i < n; i++) t += pick(rnd() < 0.55 ? WORDS : rnd() < 0.7 ? NUMBERS : REFS) + pick(GLUE); return t; };
@@ -29,7 +29,7 @@ const input = Array.from({ length: cases }, () => {
   const entries = Array.from({ length: int(9) }, () => ({
     id: `e${int(5)}`, type: pick(["observation", "observation", "observation", "analysis", "calculation"]),
     content: rnd() < 0.4 && all.length ? pick(all) + pick(GLUE) + text(int(3)) : text(int(12)),
-    source: pick([null, { document: pick([...DOCS, "Draft Credit Agreement", "commitment", "nowhere.pdf", "", " fees "]), evidence: pick(["", "q"]) }]),
+    source: pick([null, { document: pick([...DOCS, "Draft Credit Agreement", "commitment", "nowhere.pdf", "", " fees ", "Side commitment letter no 7 of 2031", "Commitment Letter dated 2 May", "r", "credit"]), evidence: pick(["", "q"]) }]),
     confidence: pick([null, 0.5, 0.9, 1]), supports: Array.from({ length: int(3) }, () => `e${int(6)}`),
   }));
   return { sources, entries, paragraphs: Array.from({ length: 2 }, () => text(40 + int(160))) };
@@ -50,7 +50,7 @@ JSON.parse(py.stdout).forEach((want, n) => {
   const c = input[n];
   const got = assay({ task: "", entries: c.entries.map((e) => ({ worker: "", iteration: 0, status: "active", ...e })) }, c.sources);
   want.assay.entries.forEach((e, i) => {
-    const { index, id, uid, ...g } = got.entries[i];
+    const { index, id, uid, unconfirmed, ...g } = got.entries[i];
     assert.deepEqual(g, e, `case ${n} entry ${i}: ${JSON.stringify(c.entries[i].content)}`);
     seen[e.verdict] = (seen[e.verdict] ?? 0) + 1;
   });

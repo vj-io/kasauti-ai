@@ -11,7 +11,7 @@ export function toSidecar(result: AssayResult, sources: Sources, meta: { boardId
     state_sha256: meta.stateSha256,
     sources: result.sources.map((s) => ({ name: s.name, sha256: s.sha256, segments: sources[s.name]!.map((_, i) => ({ i, sha256_16: hash(s.name, i) })) })),
     entries: Object.fromEntries(result.entries.map((r) => [r.uid, {
-      id: r.id, verdict: r.verdict, coverage: r.coverage, flags: r.flags, ...(r.heading_only && { heading_only: true }),
+      id: r.id, verdict: r.verdict, coverage: r.coverage, flags: r.flags, ...(r.heading_only && { heading_only: true }), ...(r.unconfirmed && { unconfirmed: true }),
       anchors: r.anchors.map(([doc, i]) => ({ doc, i, sha256_16: hash(doc, i) })),
     }])),
   };

@@ -9,11 +9,12 @@ const STOP = new Set(
 
 const MAG = new Map<string, number>([
   ["thousand", 1e3], ["k", 1e3], ["million", 1e6], ["mm", 1e6], ["m", 1e6], ["billion", 1e9], ["bn", 1e9], ["b", 1e9],
-  ["lakh", 1e5], ["lakhs", 1e5], ["crore", 1e7], ["crores", 1e7],
+  ["mn", 1e6], ["trillion", 1e12], ["tn", 1e12],
+  ["lakh", 1e5], ["lakhs", 1e5], ["lac", 1e5], ["lacs", 1e5], ["crore", 1e7], ["crores", 1e7], ["cr", 1e7],
 ]);
 
 // Python's \d and \b are Unicode-aware; JavaScript's are not. \p{Nd} and the lookahead restore that.
-const NUM = /\$?\s?(\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?)\s?(%|per\s?cent|percent|bps|basis points|thousand|million|billion|lakhs?|crores?|bn(?![\p{L}\p{N}_])|[kKmMbB]{1,2}(?![\p{L}\p{N}_]))?/giu;
+const NUM = /\$?\s?(\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?|(?<![\p{L}\p{N}_.])\.\p{Nd}+)\s?(%|per\s?cent|percent|bps|basis points|thousand|million|billion|trillion|lakhs?|lacs?(?![\p{L}\p{N}_])|crores?|(?:cr|[bmt]n)(?![\p{L}\p{N}_])|[kKmMbB]{1,2}(?![\p{L}\p{N}_]))?/giu;
 const WORD = /[A-Za-z][A-Za-z'-]+/g;
 
 /** "५" -> "5". Unicode digit blocks are contiguous runs of ten. */
@@ -72,6 +73,12 @@ export function bareDigits(text: string, known: Set<string>): Set<string> {
   for (const t of own) bare.delete(t);
   return bare;
 }
+
+/**
+ * Text as a reader sees it. A zero-width space inside "$50,000" is not drawn, but it splits the number, so an invented
+ * amount would be read as two harmless ones. Not in the reference; it changes nothing in text without such characters.
+ */
+export const visible = (text: string): string => text.replace(/\p{Default_Ignorable_Code_Point}/gu, "");
 
 /** Strip diacritics so "Zürich" and "Zurich" compare equal. */
 export const fold = (text: string): string => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");

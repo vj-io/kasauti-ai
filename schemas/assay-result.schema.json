@@ -64,7 +64,8 @@
           "poison": { "type": "array", "items": { "type": "string" } },
           "tainted_by": { "type": "array", "items": { "type": "integer" } },
           "heading_only": { "const": true },
-          "inactive": { "const": true }
+          "inactive": { "const": true },
+          "unconfirmed": { "const": true }
         }
       }
     }

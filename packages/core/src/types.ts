@@ -61,6 +61,8 @@ export interface EntryResult {
   tainted_by: number[];
   /** Present when the entry is filed under a line of the contents page. See origin.ts. Never changes the verdict. */
   heading_only?: true;
+  /** Present when an entry that is not an observation states a number or section found in no source and not computed from its other numbers. Never changes the verdict. */
+  unconfirmed?: true;
   /** Present when the board marks the entry superseded or retracted. The gate and the safe context skip it. */
   inactive?: true;
 }
@@ -105,5 +107,6 @@ export interface GatePolicy {
   maxUngrounded?: number;
   maxTainted?: number;
   minGroundedPct?: number;
+  maxUnconfirmed?: number;
   failOnIdCollision?: boolean;
 }

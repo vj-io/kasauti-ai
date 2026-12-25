@@ -42,3 +42,10 @@ because the document has a Section 6.14. No golden value changed.
 The last change closes a gap in the arithmetic exemption. "Fees of 30 and 70 total 100" passed against a document with none of those numbers,
 because each could be computed from the other two. In an observation, the numbers a figure is computed from must now come from a source or be
 computed themselves. The gap was found while writing the upstream patch. No golden value changed.
+
+Four more changes followed a security review. No golden value changed.
+
+- A cited name matches part of a file name by whole words only, and "Side Letter No. 7" no longer matches `letter.txt`.
+- Taint passes on. A conclusion that rests on a tainted conclusion is tainted too, with the same unsupported observations as its cause.
+- "Cr", "lac", "lacs", "mn", "tn" and "trillion" are read as scales.
+- ".75%" is read as 0.75%.
