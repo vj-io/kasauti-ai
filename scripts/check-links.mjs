@@ -20,7 +20,8 @@ const GENERATED = [
 ];
 
 const files = execFileSync("git", ["ls-files", "*.md"], { cwd: root, encoding: "utf8" })
-  .split("\n").filter(Boolean);
+  .split("\n").filter(Boolean)
+  .filter((f) => !f.startsWith("docs/templates/")); // their links hold in the page made from them, which is checked
 
 const LINK = /\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
 const CODE = /`([^`\n]+)`/g;
