@@ -58,7 +58,8 @@ export interface Resolved {
   files?: Record<string, { sha256: string; bytes: number }>;
   /** Project-relative folder, or null for the text stored on the board. */
   dir: string | null;
-  skipped: { name: string; reason: string }[];
+  /** `unreadable`: a supported file that could not be read, so facts found only in it look unsupported. */
+  skipped: { name: string; reason: string; unreadable: boolean }[];
   warnings: string[];
 }
 

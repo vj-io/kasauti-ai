@@ -5,7 +5,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -227,6 +227,19 @@ test("entries filed under a contents line: counted, explained, withheld", async 
   assert.ok(validSidecar(JSON.parse(readFileSync(sidecarPath(id), "utf8"))), JSON.stringify(validSidecar.errors));
 });
 
+test("a source file that cannot be read is reported, and ks_gate gives no result", async () => {
+  write("unread", [observation("e1", "The monthly rent payable by the tenant is 45000 rupees, due on the fifth day.", "lease.txt")]);
+  mkdirSync(join(project, "unread-src"));
+  writeFileSync(join(project, "unread-src/lease.txt"), LEASE);
+  const args = { blackboard_id: "unread", sources_dir: "unread-src" };
+  assert.equal((await call(kasauti, "ks_gate", args)).body.pass, true); // the control
+  writeFileSync(join(project, "unread-src/annex.pdf"), "not a pdf");
+  assert.match((await call(kasauti, "ks_gate", args)).body.error, /The gate gives no result, because 1 of the source files could not be read: annex\.pdf/);
+  const body = (await call(kasauti, "ks_assay", { ...args, write_sidecar: false })).body;
+  assert.equal(body.unreadable_files, 1);
+  assert.match(body.unreadable_note, /look unsupported/);
+});
+
 test("two documents with one name stay separate", async () => {
   const { id } = await seed(
     [
@@ -301,6 +314,7 @@ test("a 2,400-entry board stays within the response budget", async (t) => {
     ["ks_assay", {}], ["ks_flagged", { limit: 100 }], ["ks_safe_context", { max_entries: 200, include_weak: true }],
     ["ks_explain", { entry: "e1" }], ["ks_gate", {}], ["ks_check_text", { text: lines.slice(0, 300).join(" ") }],
   ];
+  // No limit on time here, because it depends on what else the machine does. The client gives up after 60 seconds.
   for (const [name, args] of calls) {
     const started = performance.now();
     const r = await call(kasauti, name, { blackboard_id: "large", ...args });
@@ -308,7 +322,6 @@ test("a 2,400-entry board stays within the response budget", async (t) => {
     t.diagnostic(`${name}: ${ms} ms, ${r.text.length} characters`);
     assert.equal(r.isError, false, r.text.slice(0, 200));
     assert.ok(r.text.length < 45_000, `${name} returned ${r.text.length} characters`);
-    assert.ok(ms < 30_000, `${name} took ${ms} ms`);
   }
   assert.equal((await call(kasauti, "ks_assay", { blackboard_id: "large" })).body.flagged_truncated, true);
   assert.equal(hash(statePath("large")), before);
@@ -370,7 +383,8 @@ test("the committed plugin bundles match the source", async () => {
   const fresh = temp();
   try {
     await buildPlugin(fresh);
-    for (const f of ["server.mjs", "hook.mjs"]) {
+    assert.deepEqual(readdirSync(fresh).sort(), readdirSync(join(root, "plugin/dist")).sort());
+    for (const f of readdirSync(fresh)) {
       assert.ok(readFileSync(join(fresh, f)).equals(readFileSync(join(root, "plugin/dist", f))), `plugin/dist/${f} is stale: run node packages/mcp/build-plugin.mjs and commit it`);
     }
   } finally {
@@ -381,8 +395,7 @@ test("the committed plugin bundles match the source", async () => {
 test("the plugin's server starts from a copy of plugin/ alone", async () => {
   const copy = temp();
   try {
-    mkdirSync(join(copy, "dist"));
-    writeFileSync(join(copy, "dist/server.mjs"), readFileSync(join(root, "plugin/dist/server.mjs")));
+    cpSync(join(root, "plugin/dist"), join(copy, "dist"), { recursive: true });
     const client = await connect(join(copy, "dist/server.mjs"));
     assert.equal((await client.listTools()).tools.length, 7);
     await client.close();

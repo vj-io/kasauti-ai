@@ -79,7 +79,7 @@ async function readSources(dir: string): Promise<LoadedSources> {
   const root = await realpath(dir).catch(() => null);
   if (root === null || !statSync(root).isDirectory()) throw new UsageError(`${dir} is not a folder. Pass the folder that holds the source files to --sources.`);
   const loaded = await loadSources(root);
-  for (const s of loaded.skipped) err(`skipped ${s.name}: ${s.reason}`);
+  for (const s of loaded.skipped) err(s.unreadable ? `could not read ${s.reason} Facts found only in this file will look unsupported.` : `skipped ${s.name}: ${s.reason}`);
   for (const w of loaded.warnings) err(`warning: ${w}`);
   return loaded;
 }
@@ -193,6 +193,8 @@ async function policyFrom(v: Values): Promise<GatePolicy> {
 async function runGate([boardPath]: string[], v: Values) {
   const policy = await policyFrom(v);
   const run = await load(boardPath!, v);
+  const unread = run.loaded?.skipped.filter((s) => s.unreadable).map((s) => s.name) ?? [];
+  if (unread.length) throw new UsageError(`The gate gives no result, because ${count(unread.length, "source file")} could not be read: ${unread.slice(0, 5).join(", ")}. Fix the file, or take it out of the folder if no entry cites it.`);
   const verdict = gate(run.result, policy);
   const s = run.result.summary, checked = s.observations - (s.observation_verdicts["no_document"] ?? 0);
   await writeOutputs(run, v);

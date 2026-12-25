@@ -61,7 +61,8 @@ function brief(c: Checked, r: EntryResult) {
 
 const sourcesUsed = (src: Resolved) => ({
   sources: src.dir === null ? "document text stored on the board" : `folder ${src.dir}`,
-  ...(src.skipped.length && { skipped_files: src.skipped.length, skipped_examples: src.skipped.slice(0, 5) }),
+  ...(src.skipped.length && { skipped_files: src.skipped.length, skipped_examples: src.skipped.slice(0, 5).map((s) => ({ ...s, name: clip(s.name, 200), reason: clip(s.reason, 300) })) }),
+  ...(src.skipped.some((s) => s.unreadable) && { unreadable_files: src.skipped.filter((s) => s.unreadable).length, unreadable_note: "Facts found only in these files look unsupported. Fix the files and check again before you act on the flags." }),
   ...(src.warnings.length && { source_warnings: src.warnings.slice(0, 5).map((w) => clip(w, 200)) }),
 });
 
@@ -196,6 +197,8 @@ server.registerTool("ks_gate", {
   annotations: readOnly,
 }, ({ blackboard_id, sources_dir, ...policy }) => reply(async () => {
   const c = await check(projectDir(), blackboard_id, sources_dir);
+  const unread = c.src.skipped.filter((s) => s.unreadable).map((s) => s.name);
+  if (unread.length) throw new Fail(`The gate gives no result, because ${unread.length} of the source files could not be read: ${unread.slice(0, 5).join(", ")}. Fix the file, or take it out of the folder if no entry cites it.`);
   return { ...gate(c.result, policy), ...sourcesUsed(c.src), limits: LIMITS };
 }));
 

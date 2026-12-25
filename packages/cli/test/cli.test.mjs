@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -104,7 +104,7 @@ test("unreadable JSON, a board without entries, and a folder without sources", (
   assert.doesNotMatch(bad.stderr, /secret|\x1b/);
   expect(2, ["assay", file("noentries.json", {}), "--sources", src]);
   mkdirSync(join(work, "nothing"));
-  assert.match(expect(2, ["assay", board, "--sources", join(work, "nothing")]).stderr, /No readable source files/);
+  assert.match(expect(2, ["assay", board, "--sources", join(work, "nothing")]).stderr, /No source file could be read/);
 });
 
 test("control characters from a board or a file name never reach the terminal", () => {
@@ -318,4 +318,36 @@ test("action.yml runs the gate, writes the summary and does not run its inputs",
   assert.equal(step({ KASAUTI_BOARD: `$(touch ${pwned})` }).status, 2);
   assert.equal(step({ KASAUTI_MAX_UNGROUNDED: `0; touch ${pwned}` }).status, 2);
   assert.ok(!existsSync(pwned));
+});
+
+test("a source file that cannot be read is named, and the gate gives no result", () => {
+  const dir = "unread/sources", b = file("unread/board.json", { task_instruction: "Review", entries: [entries[0]] });
+  file(`${dir}/agreement.txt`, note);
+  expect(0, ["gate", b, "--sources", join(work, dir)]); // the control: the same board passes without the damaged file
+  file(`${dir}/annex.docx`, "not a zip");
+  const r = expect(2, ["gate", b, "--sources", join(work, dir)]);
+  assert.match(r.stderr, /could not read annex\.docx: This is not a \.docx[^\n]*Facts found only in this file will look unsupported\.\n.*The gate gives no result, because 1 source file could not be read: annex\.docx\. Fix the file/s);
+  assert.equal(r.stdout, "");
+  assert.match(expect(0, ["assay", b, "--sources", join(work, dir)]).stderr, /could not read annex\.docx/);
+});
+
+test("the built files run without node_modules beside them, and read a PDF", () => {
+  const away = join(work, "away");
+  cpSync(join(root, "packages/cli/dist"), away, { recursive: true });
+  writeFileSync(join(away, "package.json"), '{"type":"module"}');
+  const pdfs = join(work, "pdfs");
+  mkdirSync(pdfs);
+  cpSync(join(root, "packages/extract/test/fixtures/chromium.pdf"), join(pdfs, "letter.pdf"));
+  const r = spawnSync(process.execPath, [join(away, "index.js"), "check", "-", "--sources", pdfs, "--json"], { cwd: work, input: `The Commitment is $94,000,000 at SOFR + 4.25% per annum. A fee of 918273 rupees is payable.`, encoding: "utf8" });
+  assert.equal(r.stderr, "");
+  const got = JSON.parse(r.stdout);
+  assert.deepEqual(got.sentences.map((s) => s.verdict), ["grounded", "ungrounded"]);
+});
+
+const lab = process.env.KASAUTI_LAB ?? join(root, "_work/lab");
+test("the public credit agreement, from its Word, Excel and email files, gives the golden result", { skip: !existsSync(lab) && "no source documents; run bash scripts/repro.sh" }, () => {
+  const r = expect(0, ["assay", join(root, "golden/board_credit-agreement.json"), "--sources", join(lab, "tasks/banking-finance/compare-credit-agreement-to-commitment-letter/documents"), "--json"]);
+  const golden = read(join(root, "golden/assay_credit-agreement.json")), got = JSON.parse(r.stdout);
+  assert.deepEqual(got.entries.map((e) => [e.verdict, e.flags, e.anchors]), golden.entries.map((e) => [e.verdict, e.flags, e.anchors]));
+  assert.equal(got.entries.length, 2400);
 });
