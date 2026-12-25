@@ -1,0 +1,34 @@
+{
+ "document": "draft-credit-agreement.docx",
+ "examples": {
+  "Schedule 6.01                       Existing Indebtedness": "Schedule 6.01                       Existing Indebtedness",
+  "Schedule 6.02                       Existing Liens": "Schedule 6.02                       Existing Liens",
+  "Section 2.06            Commitment Fee; Other Fees": "Section 2.06            Commitment Fee; Other Fees",
+  "Section 6.10            Sale and Leaseback Transactions": "Section 6.10            Sale and Leaseback Transactions"
+ },
+ "findings_requested_by_prompt": 65,
+ "headings_identical": true,
+ "headings_on_board": 130,
+ "headings_rebuilt": 130,
+ "observations": {
+  "heading_only": {
+   "grounded": 999,
+   "misattributed?": 5,
+   "total": 1183,
+   "unanchored": 6,
+   "ungrounded": 76,
+   "weak": 97
+  },
+  "with_text": {
+   "grounded": 693,
+   "total": 717,
+   "unanchored": 3,
+   "weak": 21
+  }
+ },
+ "sections_sent": 60,
+ "sections_sent_equal_sections_recorded_as_read": true,
+ "sections_sent_with_heading_only": 51,
+ "unsupported_from_other_workers": 1,
+ "upstream_commit": "df4904836f9132288ecc110192798d59ab00f943"
+}
