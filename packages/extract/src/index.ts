@@ -29,6 +29,7 @@ const READERS: Record<string, (data: Uint8Array) => Promise<Reading>> = {
 };
 
 export async function extractBytes(name: string, data: Uint8Array): Promise<ExtractedFile> {
+  name = name.normalize("NFC"); // a browser on macOS may hand over the name with separate accents; boards write one character
   try {
     if (data.length > MAX_FILE_BYTES) throw new Error(TOO_LARGE);
     const read = READERS[/\.[a-z0-9]+$/.exec(name.toLowerCase())?.[0] ?? ""];

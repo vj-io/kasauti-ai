@@ -6,6 +6,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import fs from "node:fs/promises";
+import { syncBuiltinESMExports } from "node:module";
 import { deflateSync } from "node:zlib";
 import { extractBytes, ExtractError, MAX_FILE_BYTES } from "../dist/index.js";
 import { loadSources } from "../dist/node.js";
@@ -302,4 +304,32 @@ test("folders: names, order, and what was skipped or unreadable", async (t) => {
   symlinkSync(join(root, "secret.txt"), join(dir, "link.txt"));
   await assert.rejects(loadSources(dir), (e) => e instanceof ExtractError && /^link\.txt: This is a link to a place outside the folder/.test(e.message));
   await assert.rejects(loadSources(join(root, "missing")), (e) => e instanceof ExtractError && /cannot be read \(ENOENT\)/.test(e.message));
+});
+
+test("folders: names that macOS stores with separate accents are given in the short form (NFC)", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "kasauti-extract-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const long = "Mu\u0308ller", short = "M\u00fcller";
+  mkdirSync(join(dir, long));
+  for (const [name, text] of [[`${long}/${long}-Vertrag.txt`, "Eins"], [`${long}.docx`, "not a zip"], [`${long}.png`, "png"], ["Mz.txt", "Zwei"]]) writeFileSync(join(dir, name), text);
+  assert.ok(readdirSync(dir).includes(`${long}.docx`)); // the disk kept the long form
+  const r = await loadSources(dir);
+  assert.deepEqual(r.sources, { "Mz.txt": ["Zwei"], [`${short}/${short}-Vertrag.txt`]: ["Eins"] });
+  for (const names of [Object.keys(r.sources), Object.keys(r.files)]) assert.deepEqual(names, ["Mz.txt", `${short}/${short}-Vertrag.txt`]); // in the order of the short form
+  assert.deepEqual(r.skipped.map((s) => s.name), [`${short}.docx`, `${short}.png`]);
+  assert.ok(r.skipped[0].reason.startsWith(`${short}.docx: `));
+  const empty = await extractBytes(`${long}.txt`, new Uint8Array());
+  assert.deepEqual([empty.name, empty.warnings], [`${short}.txt`, [`${short}.txt: The file holds no text.`]]);
+  await refused(`${short}.docx`, Buffer.from("x"), /not a \.docx/);
+
+  // Linux can hold both forms side by side. macOS cannot, so the folder listing says so here.
+  const { readdir } = fs;
+  t.after(() => { fs.readdir = readdir; syncBuiltinESMExports(); });
+  fs.readdir = async () => [`${short}.txt`, `${long}.txt`].map((name) => ({ name, isDirectory: () => false }));
+  syncBuiltinESMExports();
+  for (const name of [long, short]) writeFileSync(join(dir, `${name}.txt`), "Drei");
+  const both = await loadSources(dir);
+  assert.deepEqual(both.sources, { [`${short}.txt`]: ["Drei"] });
+  assert.deepEqual(both.skipped.map((s) => [s.name, s.unreadable]), [[`${short}.txt`, true]]);
+  assert.match(both.skipped[0].reason, /same name.*Rename one/);
 });
