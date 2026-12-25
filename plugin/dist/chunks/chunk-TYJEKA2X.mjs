@@ -616,9 +616,9 @@ function gate(result, policy = {}) {
   if (s.observations === uncited)
     fail("nothing_to_check", 0, null, "No observation names a source document, so nothing was checked. Record findings with the document they come from, then run the gate again.");
   if (ungrounded > maxUngrounded)
-    fail("maxUngrounded", ungrounded, maxUngrounded, `${ungrounded} unsupported observations (limit ${maxUngrounded}).`);
+    fail("maxUngrounded", ungrounded, maxUngrounded, `${ungrounded} unsupported observation${ungrounded === 1 ? "" : "s"} (limit ${maxUngrounded}).`);
   if (tainted > maxTainted)
-    fail("maxTainted", tainted, maxTainted, `${tainted} derived entries rest on unsupported observations (limit ${maxTainted}).`);
+    fail("maxTainted", tainted, maxTainted, `${tainted} derived ${tainted === 1 ? "entry rests" : "entries rest"} on unsupported observations (limit ${maxTainted}).`);
   const unconfirmed = result.entries.filter((r) => r.unconfirmed && r.verdict !== "tainted" && !r.inactive).length;
   if (maxUnconfirmed !== void 0 && unconfirmed > maxUnconfirmed)
     fail("maxUnconfirmed", unconfirmed, maxUnconfirmed, `${unconfirmed} derived entries state a number or section found in no source (limit ${maxUnconfirmed}).`);
@@ -632,10 +632,10 @@ function gate(result, policy = {}) {
   if (failOnIdCollision && s.entries_sharing_an_id > 0)
     fail("failOnIdCollision", s.entries_sharing_an_id, 0, `${s.entries_sharing_an_id} entries share an ID with another entry.`);
   if (uncited)
-    notes.push(`${uncited} observations name no document, so they could not be checked.`);
+    notes.push(`${uncited} ${uncited === 1 ? "observation names" : "observations name"} no document, so ${uncited === 1 ? "it" : "they"} could not be checked.`);
   const headings = result.entries.filter((r) => r.heading_only).length;
   if (headings)
-    notes.push(`${headings} observations are filed under a line of the contents page, where the agent may have seen a heading and no text. The safe context leaves them out.`);
+    notes.push(`${headings} ${headings === 1 ? "observation is" : "observations are"} filed under a line of the contents page, where the agent may have seen a heading and no text. The safe context leaves ${headings === 1 ? "it" : "them"} out.`);
   return { pass: violations.length === 0, violations, notes };
 }
 var passagesOf = (sources, refs) => refs.flatMap(([document, segment]) => {
@@ -724,7 +724,7 @@ function explainFlags(flags) {
 var LIMITS = [
   "Strong flags cover hard facts only: a cited document that does not exist, or a number or section reference found in no source. An invented statement without such a fact can pass as weak or unanchored.",
   "The trace follows repeated values and unambiguous links. A conclusion that depends on an unsupported fact without repeating it is not traced.",
-  "Supported means that a passage of the cited document contains the facts and most of the words. It does not mean the statement is a correct reading of that passage, and a guess that sounds like a standard clause can pass.",
+  "Supported means that a passage of the cited document contains the facts and most of the words. It does not mean the statement is a correct reading of that passage: a real number from another clause can pass, and so can a guess that sounds like a standard clause.",
   "Text in images, footnotes, headers and text boxes is not read, so a fact found only there is reported as absent.",
   "Word matching is English only."
 ];
@@ -814,7 +814,7 @@ function uses(segments2) {
       map.set(value, /* @__PURE__ */ new Set([unit]));
   };
   for (const s of segments2) {
-    let rest = s;
+    let rest = s.replace(/\b\d{1,2}:\d\d\b/g, " ");
     for (const a of amounts(s)) {
       add(a.value, a.unit);
       rest = rest.replace(a.written, " ");
@@ -875,7 +875,15 @@ function checkAnswer(text, sources) {
         continue;
       }
       const loose = a.shown >= 10 || !Number.isInteger(a.shown) || a.value !== a.shown && "\u20B9$\u20AC\xA3".includes(a.unit);
-      if (loose && (!units || units.has("")))
+      const about = a.unit === "month" ? `${a.value * 30} day` : a.unit === "day" && a.value % 30 === 0 ? `${a.value / 30} month` : "";
+      if (about && use.get(Number(about.split(" ")[0]))?.has(about.split(" ")[1])) {
+        notes.push(`The documents say ${about}s, not "${a.written}". That is about the same, not exactly.`);
+        absent.delete(`#${formatNumber(a.shown)}`);
+        continue;
+      }
+      if (loose && (units?.has("") || !known.has(`#${formatNumber(a.shown)}`)))
+        continue;
+      if (a.value !== a.shown && absent.has(`#${formatNumber(a.value)}`))
         continue;
       if (loose || units || values.includes(a.shown) || a.unit === "%" && known.has(`#${formatNumber(a.value / 100)}`) || derivable(a.shown, others.filter((v) => v !== a.shown)))
         notes.push(`No source document says "${a.written}". Check it yourself.`);

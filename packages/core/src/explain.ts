@@ -52,7 +52,7 @@ export function explainFlags(flags: string[]): string[] {
 export const LIMITS = [
   "Strong flags cover hard facts only: a cited document that does not exist, or a number or section reference found in no source. An invented statement without such a fact can pass as weak or unanchored.",
   "The trace follows repeated values and unambiguous links. A conclusion that depends on an unsupported fact without repeating it is not traced.",
-  "Supported means that a passage of the cited document contains the facts and most of the words. It does not mean the statement is a correct reading of that passage, and a guess that sounds like a standard clause can pass.",
+  "Supported means that a passage of the cited document contains the facts and most of the words. It does not mean the statement is a correct reading of that passage: a real number from another clause can pass, and so can a guess that sounds like a standard clause.",
   "Text in images, footnotes, headers and text boxes is not read, so a fact found only there is reported as absent.",
   "Word matching is English only.",
 ];

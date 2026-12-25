@@ -18,7 +18,7 @@ import {
   sha256,
   toSidecar,
   writeAtomic
-} from "./chunks/chunk-FSD3ZB3T.mjs";
+} from "./chunks/chunk-TYJEKA2X.mjs";
 import {
   __commonJS,
   __export,

@@ -160,3 +160,17 @@ published boards. It was designed after looking at the flagship board, so it is 
 
 **Decision.** `gate()` counts unsupported and tainted entries whose status is not `superseded` or `retracted`. Otherwise an agent that corrects
 its memory could never pass. The summary still counts every entry, as the reference does. A board on which no observation names a document fails with `nothing_to_check`.
+
+---
+
+## ADR-13: A conclusion with an unconfirmed fact keeps its verdict and leaves the safe context
+
+**Decision.** An entry that is not an observation, and states a number or section found in no source and not computed from its other numbers, is marked
+`unconfirmed`. Its verdict does not change. The safe context withholds it, the gate reports it as a note, and `maxUnconfirmed` makes the gate fail on it.
+
+**Why.** The reference never gives such an entry an `ungrounded` verdict, because a conclusion may be worked out over several entries. A security review
+showed the cost: an agent that stored an invented figure as an `analysis` had it handed back as supported. On the five published boards the mark holds back
+two conclusions that would otherwise be used. Both figures are correct and were worked out from others: 208 basis points, and an age gap of 7 years and 191 days.
+
+**Consequence.** A correct calculation over several entries is withheld until its inputs are stated beside it. Unknown entry types are checked as observations,
+so a misspelt type is not a way around this.

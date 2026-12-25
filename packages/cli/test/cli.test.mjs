@@ -145,7 +145,7 @@ test("gate never passes when nothing was checked, and passes notes through", () 
     assert.match(r.stdout, /nothing was checked/);
     assert.doesNotMatch(r.stdout, /result: pass/);
   }
-  assert.match(expect(0, ["gate", file("part.json", { entries: [entries[0], { id: "e9", type: "observation", content: note }] }), "--sources", src]).stdout, /note  1 observations name no document/);
+  assert.match(expect(0, ["gate", file("part.json", { entries: [entries[0], { id: "e9", type: "observation", content: note }] }), "--sources", src]).stdout, /note  1 observation names no document/);
 });
 
 test("an MCP state uses its own document text, with any line ending", () => {

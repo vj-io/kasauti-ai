@@ -42,4 +42,9 @@ test("checkAnswer: a changed unit or currency is not supported", () => {
   assert.equal(verdict("The notice period is 30 days."), "grounded");
   for (const s of ["The notice period is 30 months.", "The fee is \u20ac2,000.", "The notice period is ninety days."]) assert.notEqual(verdict(s), "grounded", s);
   assert.equal(verdict("The notice period is thirty days."), "grounded");
+  const more = { "loan.txt": ["The loan runs for 20 years and each instalment is due at 5:30 pm.", "The lender may recall the loan after ninety (90) days."] };
+  const say = (s) => checkAnswer(s, more).sentences[0];
+  for (const s of ["The loan runs for thirty years.", "The loan runs for 20 months.", "Each instalment is due after 30 days."]) assert.notEqual(say(s).verdict, "grounded", s); // 5:30 holds no 30
+  assert.deepEqual([say("The loan runs for 240 months.").reasons, say("Each instalment is due by 17:30.").verdict], [[], "grounded"]);
+  assert.deepEqual([say("The lender may recall the loan after three months.").verdict, say("The lender may recall the loan after three months.").reasons], ["weak", ['The documents say 90 days, not "3 months". That is about the same, not exactly.']]);
 });

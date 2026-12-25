@@ -328,7 +328,7 @@ test("a 2,400-entry board stays within the response budget", async (t) => {
 });
 
 // The hook. tool_input and tool_response come from a real call to the stock server. The envelope around them
-// follows the hooks reference; it was not captured from a running Claude Code session.
+// follows the hooks reference. The same case was run once in a real session (Claude Code 2.1.283, 25 December 2026): the message reached the agent.
 function hook(id, input, response, env = { CLAUDE_PROJECT_DIR: project }) {
   const event = {
     session_id: "s", transcript_path: "/dev/null", cwd: project, permission_mode: "default", hook_event_name: "PostToolUse",
