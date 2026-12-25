@@ -5,21 +5,22 @@ import { MAX_INFLATED_BYTES } from "./zip.js";
 
 /**
  * pdf.js unpacks streams without a limit, so refuse a file whose streams pass the limit before it sees them.
- * Images may be large in total, because pdf.js does not unpack them to read text; each one alone is still limited.
+ * An image counts for a twenty-fifth, because pdf.js does not unpack images to read text, but a stream may lie about being one.
  * ponytail: covers Flate, also when applied twice; not LZW, ASCII85 around Flate, or encrypted streams
  */
 async function checkStreams(data: Uint8Array): Promise<void> {
   const text = new TextDecoder("latin1").decode(data); // one character per byte
-  let total = 0, end = 0;
+  let total = 0, end = 0, packed = 0;
   for (let at = text.indexOf("stream"); at >= 0; at = text.indexOf("stream", at + 6)) {
     const from = at + 6 + (/^\r?\n/.exec(text.slice(at + 6, at + 8))?.[0].length ?? 0);
     if (end >= 0 && end < from) end = text.indexOf("endstream", from);
     let part: Uint8Array | null = data.subarray(from, end < 0 ? data.length : end);
     // A zlib header marks a Flate stream. Eight layers at most: data can be made that unpacks to itself.
     for (let layer = 0; layer < 8 && part.length > 2 && (part[0]! & 15) === 8 && ((part[0]! << 8) | part[1]!) % 31 === 0; layer++) {
-      part = await inflate(part, MAX_INFLATED_BYTES - total, "deflate").catch(() => new Uint8Array());
-      if (part && !/\/Subtype\s*\/Image\b/.test(text.slice(Math.max(0, at - 1000), at).split("obj").pop()!)) total += part.length;
-      if (!part || total > MAX_INFLATED_BYTES) throw new Error("The PDF unpacks to more than 200 MB. Split it, or export it to text.");
+      if (!layer && (packed += part.length) > data.length) throw new Error("The PDF is damaged: its streams overlap. Get a new copy, or export it to text.");
+      part = await inflate(part, MAX_INFLATED_BYTES, "deflate").catch(() => new Uint8Array());
+      const image = /\/Subtype\s*\/Image\b/.test(text.slice(Math.max(0, at - 1000), at).split("obj").pop()!);
+      if (!part || (total += image ? part.length / 25 : part.length) > MAX_INFLATED_BYTES) throw new Error("The PDF unpacks to more than 200 MB. Split it, or export it to text.");
     }
   }
 }

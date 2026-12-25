@@ -1,0 +1,478 @@
+{
+ "python": "3.14.7",
+ "cases": [
+  {
+   "name": "To: Marcus Roth <m@h.com>; Elena Vasquez <e@h.com>;\r\n Michael Torres <mt@a.com>",
+   "message": "To: Marcus Roth <m@h.com>; Elena Vasquez <e@h.com>;\r\n Michael Torres <mt@a.com>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: Marcus Roth <m@h.com>, <>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: A <a@b.c>; B <b@b.c>, C <c@b.c>",
+   "message": "To: A <a@b.c>; B <b@b.c>, C <c@b.c>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: A <a@b.c>, <>, C <c@b.c>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: a@b.c; d@e.f",
+   "message": "To: a@b.c; d@e.f\r\n\r\nbody\r\n",
+   "lines": [
+    "To: a@b.c, <>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: a@b.c, d@e.f",
+   "message": "To: a@b.c, d@e.f\r\n\r\nbody\r\n",
+   "lines": [
+    "To: a@b.c, d@e.f",
+    "body"
+   ]
+  },
+  {
+   "name": "To: \"Smith, John\" <j@s.com>, \"Jane Roe\" <r@s.com>",
+   "message": "To: \"Smith, John\" <j@s.com>, \"Jane Roe\" <r@s.com>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: \"Smith, John\" <j@s.com>, Jane Roe <r@s.com>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: Derek R. Liu <d@x.com>",
+   "message": "To: Derek R. Liu <d@x.com>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: \"Derek R. Liu\" <d@x.com>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: undisclosed-recipients:;",
+   "message": "To: undisclosed-recipients:;\r\n\r\nbody\r\n",
+   "lines": [
+    "To: undisclosed-recipients:;",
+    "body"
+   ]
+  },
+  {
+   "name": "To: Team: A <a@b.c>, b@b.c;",
+   "message": "To: Team: A <a@b.c>, b@b.c;\r\n\r\nbody\r\n",
+   "lines": [
+    "To: Team: A <a@b.c>, b@b.c;",
+    "body"
+   ]
+  },
+  {
+   "name": "To: =?utf-8?q?J=C3=BCrgen_M?= <j@m.de>",
+   "message": "To: =?utf-8?q?J=C3=BCrgen_M?= <j@m.de>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: J\u00fcrgen M <j@m.de>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: =?utf-8?q?Roe=2C_Jane?= <j@m.de>",
+   "message": "To: =?utf-8?q?Roe=2C_Jane?= <j@m.de>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: \"Roe, Jane\" <j@m.de>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: J\u00fcrgen M <j@m.de>",
+   "message": "To: J\u00c3\u00bcrgen M <j@m.de>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: J\u00fcrgen M <j@m.de>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: John (Johnny) Doe <a@b.c>",
+   "message": "To: John (Johnny) Doe <a@b.c>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: John Doe <a@b.c>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: a@b.c (Joe)",
+   "message": "To: a@b.c (Joe)\r\n\r\nbody\r\n",
+   "lines": [
+    "To: a@b.c",
+    "body"
+   ]
+  },
+  {
+   "name": "To: \"O'Brien\" <o@b.c>",
+   "message": "To: \"O'Brien\" <o@b.c>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: O'Brien <o@b.c>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: O'Brien <o@b.c>",
+   "message": "To: O'Brien <o@b.c>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: O'Brien <o@b.c>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: ",
+   "message": "To: \r\n\r\nbody\r\n",
+   "lines": [
+    "To: ",
+    "body"
+   ]
+  },
+  {
+   "name": "To: <a@b.c>",
+   "message": "To: <a@b.c>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: a@b.c",
+    "body"
+   ]
+  },
+  {
+   "name": "To: A <a@b.c>,, B <b@b.c>",
+   "message": "To: A <a@b.c>,, B <b@b.c>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: A <a@b.c>, B <b@b.c>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: \"John \\\"J\\\" D\" <j@d.e>",
+   "message": "To: \"John \\\"J\\\" D\" <j@d.e>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: \"John \\\"J\\\" D\" <j@d.e>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: John  Doe   <a@b.c>",
+   "message": "To: John  Doe   <a@b.c>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: John Doe <a@b.c>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: X <a@b.c> junk",
+   "message": "To: X <a@b.c> junk\r\n\r\nbody\r\n",
+   "lines": [
+    "To: X <a@b.c>, <>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: \"Roe\" \"Jane\" <a@b.c>",
+   "message": "To: \"Roe\" \"Jane\" <a@b.c>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: Roe Jane <a@b.c>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: not an address",
+   "message": "To: not an address\r\n\r\nbody\r\n",
+   "lines": [
+    "To: \"not an address\"",
+    "body"
+   ]
+  },
+  {
+   "name": "To: Foo [Ext] <a@b.c>",
+   "message": "To: Foo [Ext] <a@b.c>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: Foo, <>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: A.B. Corp, Inc. <x@y.z>",
+   "message": "To: A.B. Corp, Inc. <x@y.z>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: A.B.Corp, \"Inc.\" <x@y.z>",
+    "body"
+   ]
+  },
+  {
+   "name": "To: \"a b\"@c.d",
+   "message": "To: \"a b\"@c.d\r\n\r\nbody\r\n",
+   "lines": [
+    "To: \"a b\"@c.d",
+    "body"
+   ]
+  },
+  {
+   "name": "To: mailto:a@b.c",
+   "message": "To: mailto:a@b.c\r\n\r\nbody\r\n",
+   "lines": [
+    "To: mailto: a@b.c;",
+    "body"
+   ]
+  },
+  {
+   "name": "To: Foo@Bar <a@b.c>",
+   "message": "To: Foo@Bar <a@b.c>\r\n\r\nbody\r\n",
+   "lines": [
+    "To: Foo@Bar, <>",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: Fri, 4 Apr 2025 09:17:00 GMT",
+   "message": "Date: Fri, 4 Apr 2025 09:17:00 GMT\r\n\r\nbody\r\n",
+   "lines": [
+    "Date: Fri, 04 Apr 2025 09:17:00 +0000",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: Fri, 4 Apr 2025 9:17:00 +0530 (IST)",
+   "message": "Date: Fri, 4 Apr 2025 9:17:00 +0530 (IST)\r\n\r\nbody\r\n",
+   "lines": [
+    "Date: Fri, 04 Apr 2025 09:17:00 +0530",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: garbage",
+   "message": "Date: garbage\r\n\r\nbody\r\n",
+   "lines": [
+    "Date: garbage",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: 4 Apr 2025 09:17 EST",
+   "message": "Date: 4 Apr 2025 09:17 EST\r\n\r\nbody\r\n",
+   "lines": [
+    "Date: Fri, 04 Apr 2025 09:17:00 -0500",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: Fri, 04 Apr 2025 09:17:00",
+   "message": "Date: Fri, 04 Apr 2025 09:17:00\r\n\r\nbody\r\n",
+   "lines": [
+    "Date: Fri, 04 Apr 2025 09:17:00 -0000",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: 2025-04-04 09:17:00",
+   "message": "Date: 2025-04-04 09:17:00\r\n\r\nbody\r\n",
+   "lines": [
+    "Date: 2025-04-04 09:17:00",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: Mon, 31 Feb 2025 10:00:00 +0000",
+   "message": "Date: Mon, 31 Feb 2025 10:00:00 +0000\r\n\r\nbody\r\n",
+   "lines": [
+    "Date: Mon, 31 Feb 2025 10:00:00 +0000",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: Fri, 4 Apr 25 09:17:00 -0400",
+   "message": "Date: Fri, 4 Apr 25 09:17:00 -0400\r\n\r\nbody\r\n",
+   "lines": [
+    "Date: Fri, 04 Apr 2025 09:17:00 -0400",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: Mon, 4 Apr 2025 09:17:00 CEST",
+   "message": "Date: Mon, 4 Apr 2025 09:17:00 CEST\r\n\r\nbody\r\n",
+   "lines": [
+    "Date: Fri, 04 Apr 2025 09:17:00 -0000",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: Fri, 4 April 2025 09:17:00 +0000",
+   "message": "Date: Fri, 4 April 2025 09:17:00 +0000\r\n\r\nbody\r\n",
+   "lines": [
+    "Date: Fri, 04 Apr 2025 09:17:00 +0000",
+    "body"
+   ]
+  },
+  {
+   "name": "Date: ",
+   "message": "Date: \r\n\r\nbody\r\n",
+   "lines": [
+    "Date: ",
+    "body"
+   ]
+  },
+  {
+   "name": "Subject: =?utf-8?q?A?= =?utf-8?q?B?= c",
+   "message": "Subject: =?utf-8?q?A?= =?utf-8?q?B?= c\r\n\r\nbody\r\n",
+   "lines": [
+    "Subject: AB c",
+    "body"
+   ]
+  },
+  {
+   "name": "Subject: =?iso-8859-1?B?SvxyZ2Vu?=  two  spaces",
+   "message": "Subject: =?iso-8859-1?B?SvxyZ2Vu?=  two  spaces\r\n\r\nbody\r\n",
+   "lines": [
+    "Subject: J\u00fcrgen  two  spaces",
+    "body"
+   ]
+  },
+  {
+   "name": "Subject: x =?utf-8?Q?=E2=80=94?= y",
+   "message": "Subject: x =?utf-8?Q?=E2=80=94?= y\r\n\r\nbody\r\n",
+   "lines": [
+    "Subject: x \u2014 y",
+    "body"
+   ]
+  },
+  {
+   "name": "Subject: a\tb",
+   "message": "Subject: a\tb\r\n\r\nbody\r\n",
+   "lines": [
+    "Subject: a\tb",
+    "body"
+   ]
+  },
+  {
+   "name": "Subject: trail  \r\n   more",
+   "message": "Subject: trail  \r\n   more\r\n\r\nbody\r\n",
+   "lines": [
+    "Subject: trail     more",
+    "body"
+   ]
+  },
+  {
+   "name": "Subject: =?utf-8?q?broken",
+   "message": "Subject: =?utf-8?q?broken\r\n\r\nbody\r\n",
+   "lines": [
+    "Subject: =?utf-8?q?broken",
+    "body"
+   ]
+  },
+  {
+   "name": "Subject: =?utf-8?q?a_b?=c",
+   "message": "Subject: =?utf-8?q?a_b?=c\r\n\r\nbody\r\n",
+   "lines": [
+    "Subject: a bc",
+    "body"
+   ]
+  },
+  {
+   "name": "Subject: plain",
+   "message": "Subject: plain\r\n\r\nbody\r\n",
+   "lines": [
+    "Subject: plain",
+    "body"
+   ]
+  },
+  {
+   "name": "Subject: \r\n folded start",
+   "message": "Subject: \r\n folded start\r\n\r\nbody\r\n",
+   "lines": [
+    "Subject: folded start",
+    "body"
+   ]
+  },
+  {
+   "name": "plain",
+   "message": "From: A <a@b.c>\nSubject: =?utf-8?b?R3LDtsOfZSDigJQ=?= test\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: 8bit\nMIME-Version: 1.0\n\nLine one\n\nZweite Zeile: 5 \u00e2\u0082\u00ac\n",
+   "lines": [
+    "From: A <a@b.c>",
+    "Subject: Gr\u00f6\u00dfe \u2014 test",
+    "Line one",
+    "Zweite Zeile: 5 \u20ac"
+   ]
+  },
+  {
+   "name": "alternative",
+   "message": "From: A <a@b.c>\nSubject: =?utf-8?b?R3LDtsOfZSDigJQ=?= test\nMIME-Version: 1.0\nContent-Type: multipart/alternative;\n boundary=\"===============7426756512146884989==\"\n\n--===============7426756512146884989==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: 8bit\n\nLine one\n\nZweite Zeile: 5 \u00e2\u0082\u00ac\n\n--===============7426756512146884989==\nContent-Type: text/html; charset=\"utf-8\"\nContent-Transfer-Encoding: 7bit\nMIME-Version: 1.0\n\n<p>html</p>\n\n--===============7426756512146884989==--\n",
+   "lines": [
+    "From: A <a@b.c>",
+    "Subject: Gr\u00f6\u00dfe \u2014 test",
+    "Line one",
+    "Zweite Zeile: 5 \u20ac"
+   ]
+  },
+  {
+   "name": "attachments",
+   "message": "From: A <a@b.c>\nSubject: =?utf-8?b?R3LDtsOfZSDigJQ=?= test\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"===============0412860841748831989==\"\n\n--===============0412860841748831989==\nContent-Type: multipart/alternative;\n boundary=\"===============9203677523487849264==\"\n\n--===============9203677523487849264==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: 8bit\n\nLine one\n\nZweite Zeile: 5 \u00e2\u0082\u00ac\n\n--===============9203677523487849264==\nContent-Type: text/html; charset=\"utf-8\"\nContent-Transfer-Encoding: 7bit\nMIME-Version: 1.0\n\n<p>html</p>\n\n--===============9203677523487849264==--\n\n--===============0412860841748831989==\nContent-Type: application/pdf\nContent-Transfer-Encoding: base64\nContent-Disposition: attachment; filename=\"a b.pdf\"\nMIME-Version: 1.0\n\nJVBERg==\n\n--===============0412860841748831989==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: 7bit\nContent-Disposition: attachment; filename=\"n.txt\"\nMIME-Version: 1.0\n\nattached text\n\n--===============0412860841748831989==--\n",
+   "lines": [
+    "From: A <a@b.c>",
+    "Subject: Gr\u00f6\u00dfe \u2014 test",
+    "Line one",
+    "Zweite Zeile: 5 \u20ac"
+   ]
+  },
+  {
+   "name": "forwarded",
+   "message": "From: A <a@b.c>\nSubject: =?utf-8?b?R3LDtsOfZSDigJQ=?= test\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"===============1939588224303960397==\"\n\n--===============1939588224303960397==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: 8bit\n\nLine one\n\nZweite Zeile: 5 \u00e2\u0082\u00ac\n\n--===============1939588224303960397==\nContent-Type: message/rfc822\nContent-Transfer-Encoding: 8bit\nMIME-Version: 1.0\nContent-Disposition: attachment\n\nSubject: inner\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: 7bit\nMIME-Version: 1.0\n\ninner body\n\n--===============1939588224303960397==--\n",
+   "lines": [
+    "From: A <a@b.c>",
+    "Subject: Gr\u00f6\u00dfe \u2014 test",
+    "Line one",
+    "Zweite Zeile: 5 \u20ac"
+   ]
+  },
+  {
+   "name": "base64",
+   "message": "From: A <a@b.c>\nSubject: =?utf-8?b?R3LDtsOfZSDigJQ=?= test\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: base64\nMIME-Version: 1.0\n\nTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFu\nZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDi\ngJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMg\nTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFu\nZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDi\ngJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMg\nTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFu\nZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDi\ngJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMg\nTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFu\nZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDi\ngJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMg\nTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgTGFuZyDigJMgCg==\n",
+   "lines": [
+    "From: A <a@b.c>",
+    "Subject: Gr\u00f6\u00dfe \u2014 test",
+    "Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013 Lang \u2013"
+   ]
+  },
+  {
+   "name": "related",
+   "message": "From: A <a@b.c>\nSubject: =?utf-8?b?R3LDtsOfZSDigJQ=?= test\nMIME-Version: 1.0\nContent-Type: multipart/alternative;\n boundary=\"===============1208668245348418980==\"\n\n--===============1208668245348418980==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: 7bit\n\ntext part\n\n--===============1208668245348418980==\nMIME-Version: 1.0\nContent-Type: multipart/related;\n boundary=\"===============3911278341591486671==\"\n\n--===============3911278341591486671==\nContent-Type: text/html; charset=\"utf-8\"\nContent-Transfer-Encoding: 7bit\n\n<img src=\"cid:x\">\n\n--===============3911278341591486671==\nContent-Type: image/gif\nContent-Transfer-Encoding: base64\nContent-ID: <x>\nMIME-Version: 1.0\nContent-Disposition: inline\n\nR0lG\n\n--===============3911278341591486671==--\n\n--===============1208668245348418980==--\n",
+   "lines": [
+    "From: A <a@b.c>",
+    "Subject: Gr\u00f6\u00dfe \u2014 test",
+    "text part"
+   ]
+  },
+  {
+   "name": "latin1",
+   "message": "From: a@b.c\nContent-Type: text/plain; charset=iso-8859-1\nContent-Transfer-Encoding: 8bit\n\nGr\u00fcn 5 \u00a3\n",
+   "lines": [
+    "From: a@b.c",
+    "Gr\u00fcn 5 \u00a3"
+   ]
+  },
+  {
+   "name": "quoted boundary, preamble",
+   "message": "From: a@b.c\nContent-Type: multipart/mixed;\n boundary=\"b=1\"\n\npreamble\n--b=1\nContent-Type: text/plain\n\nfirst\n--b=1\nContent-Type: text/plain\n\nsecond\n--b=1--\nepilogue\n",
+   "lines": [
+    "From: a@b.c",
+    "first"
+   ]
+  },
+  {
+   "name": "no headers",
+   "message": "just some text\nmore\n",
+   "lines": []
+  },
+  {
+   "name": "form feed",
+   "message": "From: a@b.c\nContent-Type: text/plain; charset=utf-8\n\none\ftwo\u00e2\u0080\u00a8three\n",
+   "lines": [
+    "From: a@b.c",
+    "one",
+    "two",
+    "three"
+   ]
+  }
+ ]
+}
