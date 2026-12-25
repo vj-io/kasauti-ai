@@ -54,7 +54,7 @@ export function numbers() {
   const { arms: { raw_board: raw, safe_context: safe, full_read: full }, verdict } = trackC(answers, asks), hand = json(followup + "results/hand_check.json");
   if (hand.raw_board.flagged_by_script !== raw.invented || hand.safe_context.flagged_by_script !== safe.invented) throw new Error("numbers.mjs: hand_check.json is about other answers. Read them again.");
 
-  if (full.right !== 10 || full.invented) throw new Error("numbers.mjs: the README and the site say that reading every document got every control right and stated nothing invented.");
+  if (full.right !== 10 || full.invented || raw.right !== safe.right) throw new Error("numbers.mjs: the README and the site say that reading every document got every control right and stated nothing invented, and that the other two got the same number right.");
 
   const out = {
     boards: a.length, entries: total("entries"), observations: total("observations"), unsupported: total("ungrounded"),

@@ -197,6 +197,14 @@ test("all entries: few rows exist at a time, and every entry can be reached", { 
   }
   assert.equal(seen.size, total);
   assert.ok(most < 60, `${most} rows at most`);
+  // The row after the focused one exists at once, so a fast Tab cannot fall off the end between two frames.
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator('#entries a[href="#entry-0"]').waitFor();
+  assert.equal(await page.evaluate(() => {
+    let row = document.querySelector('#entries a[href="#entry-0"]').parentElement;
+    for (let i = 0; i < 50 && row; i++) { row.firstElementChild.focus(); row = row.nextElementSibling; }
+    return row?.firstElementChild.getAttribute("href");
+  }), "#entry-50");
   // Tab walks past the rows that existed at first.
   await page.evaluate(() => scrollTo(0, 0));
   await page.locator('#entries a[href="#entry-0"]').focus();

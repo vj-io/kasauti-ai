@@ -68,10 +68,13 @@ function start(ctx: Context) {
     box.style.height = printing ? "auto" : `${list.length * row}px`;
     const top = -box.getBoundingClientRect().top;
     const from = printing ? 0 : Math.max(0, Math.floor(top / row) - 8), to = printing ? list.length : Math.min(list.length, Math.ceil((top + innerHeight) / row) + 8);
-    for (const [at, el] of drawn) if ((at < from || at >= to) && !el.contains(document.activeElement)) { el.remove(); drawn.delete(at); }
+    // The focused row and the two beside it stay, wherever the page is scrolled to, so that Tab always has a next row.
+    const held = Number(document.activeElement?.closest<HTMLElement>("#entries .window li")?.dataset["at"] ?? NaN);
+    for (const [at, el] of drawn) if ((at < from || at >= to) && !(Math.abs(at - held) <= 1)) { el.remove(); drawn.delete(at); }
     const later = [...box.children] as HTMLElement[];
-    for (let at = from; at < to; at++) {
-      if (drawn.has(at)) continue;
+    const wanted = Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
+    for (const at of [held - 1, held + 1, ...wanted].sort((a, b) => a - b)) {
+      if (!(at >= 0 && at < list.length) || drawn.has(at)) continue;
       const el = toDom(entryRow(ctx, list[at]!, at, list.length)) as HTMLElement;
       el.dataset["at"] = String(at);
       drawn.set(at, el);
@@ -80,6 +83,7 @@ function start(ctx: Context) {
     for (const [at, el] of drawn) el.style.top = `${at * row}px`;
   }
   addEventListener("scroll", drawWindow, { passive: true });
+  box.addEventListener("focusin", drawWindow);
   addEventListener("resize", drawWindow);
   for (const [event, on] of [["beforeprint", true], ["afterprint", false]] as const) addEventListener(event, () => { printing = on; drawWindow(); });
 
