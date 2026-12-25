@@ -98,7 +98,7 @@ recall on `number_swap` is nearly guaranteed. Say so. The informative numbers ar
 agent repeat the invention?
 
 **Questions:** 20 frozen questions on the flagship board. Half target unsupported regions
-(for example "What existing indebtedness is listed on Schedule 6.01?", "What is the annual
+(for example "What interest rate and maturity apply to each item on Schedule 6.01?", "What is the annual
 agency fee in the draft?", "Does the draft's arrangement fee match the commitment letter?").
 Half are controls with well-supported answers.
 

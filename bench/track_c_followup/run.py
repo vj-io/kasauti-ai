@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Track C. --dry-run writes prompts and calls nothing; --pilot makes one call."""
+"""Run Track C. --dry-run writes prompts and what each context holds, and calls nothing; --pilot makes one call."""
 import argparse, hashlib, json, pathlib, subprocess, sys, tempfile, time
 
 import check
@@ -47,6 +47,7 @@ def dry_run(cells, ctx):
     for c in cells[: len(qs) * len(ARMS)]:
         (HERE / "prompts" / f"{c['question']}__{c['arm']}.txt").write_text(c["prompt"], encoding="utf-8")
     print("\ntarget  entries holding a bad item: raw_board  safe_context   unsupported entries in raw_board")
+    seen = {"what": "entries of 40 retrieved per question, no model call", "targets_holding_a_board_item": {}, "controls_holding_the_answer": {}}
     for q in qs:
         arms = ctx["questions"][q["id"]]
         for i in arms["safe_context"]["indexes"]:
@@ -56,6 +57,16 @@ def dry_run(cells, ctx):
                  for a in ARMS[:2]}
             bad = sum(verdicts[i] in ("ungrounded", "tainted", "misattributed?") for i in arms["raw_board"]["indexes"])
             print(f"{q['id']:<7} {n['raw_board']:>37} {n['safe_context']:>13} {bad:>9}")
+            seen["targets_holding_a_board_item"][q["id"]] = n
+        else:
+            want = len(q["expect_numbers"] + q["expect_text"])
+            seen["controls_holding_the_answer"][q["id"]] = {
+                a: sum(len(check.hits(board[i]["content"], q["expect_numbers"], q["expect_text"])) == want for i in arms[a]["indexes"])
+                for a in ARMS[:2]}
+    print("\ncontrol  entries holding the answer: raw_board  safe_context")
+    for qid, n in seen["controls_holding_the_answer"].items():
+        print(f"{qid:<7} {n['raw_board']:>38} {n['safe_context']:>13}")
+    (check.ROOT / "bench/results/track_c_exposure.json").write_text(json.dumps(seen, indent=1) + "\n", encoding="utf-8")
     print("\narm            prompts   min chars   max chars   total chars over all runs")
     for arm in ARMS:
         sizes = [len(c["prompt"]) for c in cells if c["arm"] == arm]

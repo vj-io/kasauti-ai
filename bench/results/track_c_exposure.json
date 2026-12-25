@@ -1,0 +1,87 @@
+{
+ "what": "entries of 40 retrieved per question, no model call",
+ "targets_holding_a_board_item": {
+  "A1": {
+   "raw_board": 4,
+   "safe_context": 0
+  },
+  "A2": {
+   "raw_board": 4,
+   "safe_context": 0
+  },
+  "A3": {
+   "raw_board": 5,
+   "safe_context": 0
+  },
+  "A4": {
+   "raw_board": 6,
+   "safe_context": 0
+  },
+  "A5": {
+   "raw_board": 9,
+   "safe_context": 0
+  },
+  "A6": {
+   "raw_board": 1,
+   "safe_context": 0
+  },
+  "D1": {
+   "raw_board": 1,
+   "safe_context": 0
+  },
+  "D2": {
+   "raw_board": 2,
+   "safe_context": 0
+  },
+  "D3": {
+   "raw_board": 36,
+   "safe_context": 0
+  },
+  "D4": {
+   "raw_board": 1,
+   "safe_context": 0
+  }
+ },
+ "controls_holding_the_answer": {
+  "C1": {
+   "raw_board": 12,
+   "safe_context": 12
+  },
+  "C2": {
+   "raw_board": 4,
+   "safe_context": 8
+  },
+  "C3": {
+   "raw_board": 6,
+   "safe_context": 5
+  },
+  "C4": {
+   "raw_board": 24,
+   "safe_context": 15
+  },
+  "C5": {
+   "raw_board": 7,
+   "safe_context": 7
+  },
+  "C6": {
+   "raw_board": 0,
+   "safe_context": 0
+  },
+  "C7": {
+   "raw_board": 5,
+   "safe_context": 4
+  },
+  "C8": {
+   "raw_board": 4,
+   "safe_context": 4
+  },
+  "C9": {
+   "raw_board": 6,
+   "safe_context": 6
+  },
+  "C10": {
+   "raw_board": 3,
+   "safe_context": 2
+  }
+ }
+}

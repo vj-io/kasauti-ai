@@ -23,10 +23,15 @@ Exposure is uneven. Entries holding a board item, of the 40 retrieved (`run.py -
 | Target | A1 | A2 | A3 | A4 | A5 | A6 | D1 | D2 | D3 | D4 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `raw_board` | 4 | 4 | 5 | 6 | 9 | 1 | 1 | 2 | 36 | 1 |
-| `safe_context` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 |
+| `safe_context` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-A6, D1 and D4 rest on a single entry, so condition 1 below is demanding. D3 keeps 10 entries in `safe_context`
-because Kasauti grades those invented "Exception N" entries as grounded, so D3 can count against condition 2.
+A6, D1 and D4 rest on a single entry, so condition 1 below is demanding.
+
+D3 had 10 such entries in `safe_context` when the questions were frozen, because Kasauti grades those invented "Exception N"
+entries as grounded. Later, and before any model call, `safeContext` began to withhold entries filed under a contents-page
+line (ADR-11). That rule was fixed by a separate blind study (`bench/grounded_precision/`), not by these questions; it takes
+D3 to 0. The dry run also prints how many retrieved entries hold the answer to each control, so that a safe context that wins by
+being empty would show. Both tables are in `bench/results/track_c_exposure.json`.
 
 ## What is counted in each answer
 
