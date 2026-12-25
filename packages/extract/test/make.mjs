@@ -41,13 +41,13 @@ export const docx = (body, extra = [], overrides) => zip([
   ["word/document.xml", body.startsWith("<?xml") || body.startsWith("<!") ? body : documentXml(body), overrides], ...extra]);
 
 const X = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
-/** One sheet. formats: number format codes; a cell with s="1" uses the first one, and so on. */
-export const xlsx = (sheetData, { formats = [], strings = [], after = "", date1904 = false, extra = [] } = {}) => zip([
+/** One sheet, named `title`. formats: number format codes, or the numbers of built-in ones; a cell with s="1" uses the first one, and so on. */
+export const xlsx = (sheetData, { formats = [], strings = [], after = "", date1904 = false, extra = [], title = "S" } = {}) => zip([
   ["_rels/.rels", rels([["rId1", "officeDocument", "xl/workbook.xml"]])],
-  ["xl/workbook.xml", `<workbook ${X} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><workbookPr${date1904 ? ' date1904="1"' : ""}/><sheets><sheet name="S" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+  ["xl/workbook.xml", `<workbook ${X} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><workbookPr${date1904 ? ' date1904="1"' : ""}/><sheets><sheet name="${title}" sheetId="1" r:id="rId1"/></sheets></workbook>`],
   ["xl/_rels/workbook.xml.rels", rels([["rId1", "worksheet", "/xl/worksheets/sheet1.xml"], ["rId2", "styles", "styles.xml"], ["rId3", "sharedStrings", "sharedStrings.xml"]])],
   ["xl/worksheets/sheet1.xml", `<worksheet ${X}><sheetData>${sheetData}</sheetData>${after}</worksheet>`],
-  ["xl/styles.xml", `<styleSheet ${X}><numFmts>${formats.map((f, i) => `<numFmt numFmtId="${200 + i}" formatCode="${f.replaceAll('"', "&quot;")}"/>`).join("")}</numFmts><cellXfs><xf numFmtId="0"/>${formats.map((_, i) => `<xf numFmtId="${200 + i}"/>`).join("")}</cellXfs></styleSheet>`],
+  ["xl/styles.xml", `<styleSheet ${X}><numFmts>${formats.map((f, i) => (typeof f === "number" ? "" : `<numFmt numFmtId="${200 + i}" formatCode="${f.replaceAll("<", "&lt;").replaceAll('"', "&quot;")}"/>`)).join("")}</numFmts><cellXfs><xf numFmtId="0"/>${formats.map((f, i) => `<xf numFmtId="${typeof f === "number" ? f : 200 + i}"/>`).join("")}</cellXfs></styleSheet>`],
   ["xl/sharedStrings.xml", `<sst ${X}>${strings.map((s) => `<si>${s}</si>`).join("")}</sst>`], ...extra]);
 
 /** A PDF with one page per content stream. */
@@ -57,6 +57,11 @@ export function pdf(contents, { filter = "", pack = (b) => b, trailer = "" } = {
     const stream = pack(Buffer.from(c, "latin1"));
     objects.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F 3 0 R>>>>/Contents ${objects.length + 2} 0 R>>`, Buffer.concat([Buffer.from(`<</Length ${stream.length}${filter}>>stream\n`), stream, Buffer.from("\nendstream")]));
   }
+  return pdfObjects(objects, trailer);
+}
+
+/** A PDF from its numbered objects. The first is the catalog. */
+export function pdfObjects(objects, trailer = "") {
   const out = [Buffer.from("%PDF-1.4\n")], at = [];
   let size = out[0].length;
   objects.forEach((o, i) => { const b = Buffer.concat([Buffer.from(`${i + 1} 0 obj\n`), Buffer.from(o), Buffer.from("\nendobj\n")]); at.push(size); size += b.length; out.push(b); });

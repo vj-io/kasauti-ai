@@ -28,18 +28,19 @@ class LeavesFolder extends ExtractError {}
 
 export async function loadSources(dir: string): Promise<LoadedSources> {
   const out: LoadedSources = { sources: {}, files: {}, skipped: [], warnings: [] };
-  let root: string, names: string[];
+  let root: string, names: [name: string, onDisk: string][];
   try {
     root = await realpath(dir);
-    names = (await list(root)).sort();
+    // macOS may store "ü" as "u" and a separate mark, and boards write one character. So the names given out are in that form (NFC).
+    names = (await list(root)).sort().map((n): [string, string] => [n.normalize("NFC"), n]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   } catch (e) {
     throw new ExtractError(dir, `The folder cannot be read (${(e as NodeJS.ErrnoException).code}). Check the path and its permissions.`);
   }
-  for (const name of names) {
+  for (const [name, onDisk] of names) {
     if (hidden(name)) { out.skipped.push({ name, reason: "Hidden and temporary files are not read.", unreadable: false }); continue; }
     const supported = SUPPORTED.some((e) => name.toLowerCase().endsWith(e));
     try {
-      const path = await realpath(join(root, name)).catch(() => { throw new ExtractError(name, "The file cannot be opened. Check its permissions, or replace the link with the file."); });
+      const path = await realpath(join(root, onDisk)).catch(() => { throw new ExtractError(name, "The file cannot be opened. Check its permissions, or replace the link with the file."); });
       const inside = relative(root, path);
       if (inside === ".." || inside.startsWith(`..${sep}`) || isAbsolute(inside)) {
         throw new LeavesFolder(name, "This is a link to a place outside the folder. Replace it with a copy of the file, or remove it.");
@@ -49,6 +50,7 @@ export async function loadSources(dir: string): Promise<LoadedSources> {
       if (!supported) { out.skipped.push({ name, reason: `This file type is not supported. Supported types: ${SUPPORTED.join(", ")}.`, unreadable: false }); continue; }
       if (!info.isFile()) throw new ExtractError(name, "This is not a regular file. Replace it with a copy of the file.");
       if (info.size > MAX_FILE_BYTES) throw new ExtractError(name, TOO_LARGE);
+      if (Object.hasOwn(out.sources, name)) throw new ExtractError(name, "Another file has the same name, written with other Unicode characters, and was read instead. Rename one of them.");
       const data = await readFile(path).catch(() => { throw new ExtractError(name, "The file cannot be opened. Check its permissions."); });
       const file = await extractBytes(name, data);
       out.sources[name] = file.segments;
