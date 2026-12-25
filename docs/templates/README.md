@@ -3,6 +3,8 @@
 
 # Kasauti
 
+![Beside each other: the agent remembers "The Borrower shall pay to the Administrative Agent an annual agency fee of $50,000". The document says "an annual administrative agent fee as set forth in the Fee Letter". Missing here: $50,000.](site/src/social.png)
+
 **Was it ever true?** Kasauti checks what an AI agent remembers against the documents it cites. It makes no model calls,
 runs offline and gives the same answer every time.
 
