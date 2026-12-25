@@ -6,7 +6,7 @@ import { MAX_INFLATED_BYTES } from "./zip.js";
 /**
  * pdf.js unpacks streams without a limit, so refuse a file whose streams pass the limit before it sees them.
  * An image counts for a twenty-fifth, because pdf.js does not unpack images to read text, but a stream may lie about being one.
- * ponytail: covers Flate, also when applied twice; not LZW, ASCII85 around Flate, or encrypted streams
+ * ponytail: covers Flate, also when applied twice; not LZW, ASCII85 around Flate, or damaged or encrypted streams
  */
 async function checkStreams(data: Uint8Array): Promise<void> {
   const text = new TextDecoder("latin1").decode(data); // one character per byte
@@ -14,7 +14,9 @@ async function checkStreams(data: Uint8Array): Promise<void> {
   for (let at = text.indexOf("stream"); at >= 0; at = text.indexOf("stream", at + 6)) {
     const from = at + 6 + (/^\r?\n/.exec(text.slice(at + 6, at + 8))?.[0].length ?? 0);
     if (end >= 0 && end < from) end = text.indexOf("endstream", from);
-    let part: Uint8Array | null = data.subarray(from, end < 0 ? data.length : end);
+    // Without the line end before "endstream": browsers refuse compressed data that something follows.
+    const to = end < 0 ? data.length : end - (/\r?\n$|\r$/.exec(text.slice(Math.max(from, end - 2), end))?.[0].length ?? 0);
+    let part: Uint8Array | null = data.subarray(from, to);
     // A zlib header marks a Flate stream. Eight layers at most: data can be made that unpacks to itself.
     for (let layer = 0; layer < 8 && part.length > 2 && (part[0]! & 15) === 8 && ((part[0]! << 8) | part[1]!) % 31 === 0; layer++) {
       if (!layer && (packed += part.length) > data.length) throw new Error("The PDF is damaged: its streams overlap. Get a new copy, or export it to text.");

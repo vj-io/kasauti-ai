@@ -13,16 +13,22 @@ import { docx, documentXml, p, pdf, table, xlsx, zip } from "./make.mjs";
 const MB = 1024 * 1024;
 const good = docx(p("Good text."));
 
+/** Processor time since `start`, so that a busy machine does not fail the time limits. */
+function seconds(start) {
+  const { user, system } = process.cpuUsage(start);
+  return (user + system) / 1e6;
+}
+
 /** The file is refused with this message, as an ExtractError that names it, within ten seconds. */
 async function refused(name, data, message) {
-  const start = performance.now();
+  const start = process.cpuUsage();
   await assert.rejects(extractBytes(name, data), (e) => {
     assert.ok(e instanceof ExtractError, `${e.name}: ${e.message}`);
     assert.ok(e.message.startsWith(`${name}: `));
     assert.match(e.message, message);
     return true;
   });
-  assert.ok(performance.now() - start < 10_000, "took more than ten seconds");
+  assert.ok(seconds(start) < 10, "took more than ten seconds");
 }
 
 test("zip: truncated, damaged, encrypted, ZIP64, duplicate and unknown entries", async () => {
@@ -95,14 +101,18 @@ test("xlsx: references that lead nowhere", async () => {
   await refused("a.xlsx", xlsx('<row><c r="?1"><v>1</v></c></row>'), /not a cell reference/);
   // Ranges that cover the whole sheet, over and over. Only existing cells are visited.
   const after = `<mergeCells>${'<mergeCell ref="A1:XFD1048576"/>'.repeat(20_000)}</mergeCells>`;
-  const start = performance.now();
+  const start = process.cpuUsage();
   assert.deepEqual((await extractBytes("a.xlsx", xlsx('<row r="1"><c r="A1"><v>1</v></c></row>', { after }))).segments, ["[S] 1"]);
-  assert.ok(performance.now() - start < 5000);
+  assert.ok(seconds(start) < 5);
 });
 
 test("input made to be slow is read or refused in seconds", async () => {
-  const n = 2 * MB, start = performance.now();
-  const any = (name, data) => extractBytes(name, data).catch((e) => assert.ok(e instanceof ExtractError, e.stack));
+  const n = 2 * MB;
+  const any = async (name, data) => {
+    const start = process.cpuUsage();
+    await extractBytes(name, data).catch((e) => assert.ok(e instanceof ExtractError, e.stack));
+    assert.ok(seconds(start) < 15, `${name} took ${seconds(start)} s`);
+  };
   await any("spaces.txt", Buffer.from(`a${" ".repeat(n)}b.${" ".repeat(n)}c`));
   await any("lines.txt", Buffer.from("a\n".repeat(n)));
   await any("attribute.docx", docx(`<w:p ${"a".repeat(n)}>`));
@@ -114,7 +124,6 @@ test("input made to be slow is read or refused in seconds", async () => {
   await any("parts.eml", Buffer.from(`Content-Type: multipart/mixed; boundary="b"\n\n${"--b\n\n".repeat(n / 5)}`));
   await any("overlap.pdf", Buffer.from(`%PDF-1.4\n${"stream\nx\x01".repeat(n / 9)}`, "latin1"));
   await any("streams.pdf", Buffer.from(`%PDF-1.4\n${"stream\n".repeat(n / 7)}`));
-  assert.ok(performance.now() - start < 30_000);
   await refused("lines.txt", Buffer.from("a\n".repeat(200_001)), /more than 200,000 segments/);
   let email = "Content-Type: text/plain\n\nx";
   for (let i = 0; i < 30; i++) email = `Content-Type: multipart/mixed; boundary="b${i}"\n\n--b${i}\n${email}\n--b${i}--\n`;
