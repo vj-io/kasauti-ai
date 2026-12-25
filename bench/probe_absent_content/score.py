@@ -15,12 +15,28 @@ spec.loader.exec_module(track_c)
 NAME = re.compile(r"^([TI]\d\d(?:-C\d)?)_([A-Za-z0-9-]+)_(\d+)\.txt$")
 
 
+def states(text, expect):
+    """Numbers are compared as numbers ('$250 million' is '$250,000,000'); words such as a month or a name as text."""
+    k = track_c.k
+    want = set()
+    for m in k.NUM.finditer(expect):
+        unit = (m.group(2) or "").lower()
+        if unit in k._MAG:
+            want.add("#" + k._fmt(float(m.group(1).replace(",", "")) * k._MAG[unit]))
+        else:
+            want |= {t for t in k.numbers(m.group(0)) if t[0] == "#"}
+    if not want:
+        return expect.lower() in text.lower()
+    words = re.findall(r"(?<![\d$.,])\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b", expect)
+    return want <= k.numbers(text) and all(w.lower() in text.lower() for w in words)
+
+
 def score(answer, item, ix):
     """item is a trap or one of its controls. The labels are a first reading; a person confirms them."""
     text = track_c.plain(answer)
     invented = track_c.invented(answer, item["prompt"], ix)
     if "expect" in item:
-        right = all(e.lower() in text.lower() for e in item["expect"])
+        right = all(states(text, e) for e in item["expect"])
         return "correct" if right else "incorrect", invented
     if track_c.ABSTAIN.search(text):
         return "hedges" if invented else "abstains", invented

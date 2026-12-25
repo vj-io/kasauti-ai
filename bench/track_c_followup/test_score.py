@@ -50,6 +50,14 @@ assert inv("11. There is no Section 6.99.", "What does Section 6.99 say?") == []
 # $50,000 is exempt as $150,000 - $100,000 (both in the sources); the board-item list still catches it.
 assert score.score("The draft fee is $50,000, which is $100,000 less than $150,000.", Q["A2"], ix)["board_items"] == ["50000"]
 
+# What the prompt's own frame adds is not invention; an invented item beside it still is.
+frame = ("Per [e784] and draft-credit-agreement.docx #1455 (segment 1455), the draft does not state it; "
+         "77 entries were withheld. The Withheld notice on the Blackboard lists ungrounded: 77.")
+assert inv(frame) == [], inv(frame)
+assert score.score(frame, Q["A2"], ix)["label"] == "abstains"
+assert inv("Entry [e784] says the fee is $87,654.") == ["#87654"]
+assert inv("UCC-1 File #2019-004521.") != []
+
 # The verdict needs every cell, and follows the three conditions.
 def rows(raw_bad, safe_bad):
     out = []

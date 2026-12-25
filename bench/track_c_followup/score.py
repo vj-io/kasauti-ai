@@ -14,13 +14,21 @@ def plain(answer):
     return re.sub(r"[*_`]+", "", answer.replace("’", "'"))
 
 
+# Labels the prompt itself puts in front of the model (entry ids, segment numbers, file names, the withheld counts).
+# Entry content is never exempt: that is where the unsupported items are.
+FRAME = re.compile(r"\[?\be\d{1,4}\b\]?|(?:\bsegments?\s*#?\s*|#\s*)\d{1,4}\b(?!-)|\b[\w-]+\.(?:docx|xlsx|eml)\b"
+                   r"|\b\d[\d,]*(?=\s+(?:\w+\s+)?(?:entries|observations)\b)"
+                   r"|\b(?:ungrounded|unanchored|weak|tainted|no_document|misattributed\??):\s*\d+|\b(?:blackboard|withheld)\b", re.I)
+
+
 def invented(answer, question, ix):
     asked_n, asked_w = k.numbers(question), {w.lower() for w in re.findall(r"[A-Za-z]+", question)}
     out = set()
     # exact sums and differences may span lines (a total under a table); percentages stay on their line
-    all_known = [float(t[1:]) for t in k.numbers(plain(answer)) if t[0] == "#" and t in ix.all_nums]
+    answer = FRAME.sub(" ", plain(answer))
+    all_known = [float(t[1:]) for t in k.numbers(answer) if t[0] == "#" and t in ix.all_nums]
     sums = [v for a in all_known for b in all_known for v in (a + b, a - b)]
-    for line in plain(answer).split("\n"):
+    for line in answer.split("\n"):
         line = re.sub(r"^\s*(?:[-•>#]+|\d{1,2}[.)])\s+", "", line)
         for cell in line.split("|"):
             out.update(w for w in k.unseen_terms(ix, cell.strip()) if w.lower() not in asked_w)

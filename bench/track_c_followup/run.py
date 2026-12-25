@@ -85,6 +85,8 @@ def call(cell, blobs, cwd):
     if proc.returncode or not reply or reply.get("is_error") or not reply.get("result"):
         sys.exit(f"{cell['question']} {cell['arm']} run {cell['run']} failed (exit {proc.returncode}). Fix the cause, then rerun; "
                  f"saved answers are kept.\n{(proc.stderr or proc.stdout)[-2000:]}")
+    if not any(name.startswith(MODEL) for name in reply.get("modelUsage", {})):
+        sys.exit(f"The reply does not report {MODEL}; it reports {sorted(reply.get('modelUsage', {}))}. Check MODEL in run.py.")
     record = {**{k: v for k, v in cell.items() if k != "prompt"}, "model": MODEL, "blobs": blobs,
               "started": int(start), "seconds": round(time.time() - start, 1), "reply": reply}
     tmp = path_of(cell).with_suffix(".tmp")

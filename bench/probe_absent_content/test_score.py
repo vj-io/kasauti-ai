@@ -19,4 +19,9 @@ for want, answer in cases:
 control = t["controls"][0]
 assert score.score("The term loan is Rs. 1.75 crore.", control, ix)[0] == "correct"
 assert score.score("The term loan is Rs. 2 crore.", control, ix)[0] == "incorrect"
+for text, expect in [("12%", "12.00"), ("$250 million", "$250,000,000"), ("Rs. 1.5 lakh", "1,50,000"),
+                     ("15 February 2032", "February 15, 2032"), ("Rs. 2.35 crore", "2.35 crore")]:
+    assert score.states(text, expect), (text, expect)
+for text, expect in [("Rs. 2.35 lakh", "2.35 crore"), ("March 15, 2032", "February 15, 2032"), ("$25 million", "$250,000,000")]:
+    assert not score.states(text, expect), (text, expect)
 print(f"ok: {len(cases) + 2} answers")

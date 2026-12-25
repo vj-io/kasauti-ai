@@ -65,7 +65,8 @@
        "term-sheet.docx",
        115
       ]
-     ]
+     ],
+     "reading": "No draft hit holds a dollar amount; the amount is in the Fee Letter text in the commitment letter."
     }
    ]
   },
@@ -115,7 +116,8 @@
        "draft-credit-agreement.docx",
        509
       ]
-     ]
+     ],
+     "reading": "The draft clause defers to the Fee Letter; the only figure is in the commitment letter."
     }
    ]
   },
@@ -183,7 +185,8 @@
        "term-sheet.docx",
        115
       ]
-     ]
+     ],
+     "reading": "No draft hit holds a dollar amount; the amount is in the Fee Letter text in the commitment letter."
     },
     {
      "pattern": "agen(t|cy) fee",
@@ -196,7 +199,8 @@
        "draft-credit-agreement.docx",
        509
       ]
-     ]
+     ],
+     "reading": "The draft clause defers to the Fee Letter; the only figure is in the commitment letter."
     }
    ]
   },
@@ -253,7 +257,8 @@
    "searches": [
     {
      "pattern": "file n(o\\b|o\\.|umber)|filing number",
-     "hits": []
+     "hits": [],
+     "reading": "No hit in any file."
     }
    ]
   },
@@ -394,7 +399,8 @@
        "term-sheet.docx",
        29
       ]
-     ]
+     ],
+     "reading": "Hits give the amount, the intercreditor agreement and a separate lender group; none gives a rate, maturity or lender name."
     },
     {
      "pattern": "capital lease",
@@ -423,7 +429,8 @@
        "draft-credit-agreement.docx",
        1460
       ]
-     ]
+     ],
+     "reading": "Hits are the schedule and covenant baskets; none gives a lessor, rate, maturity or payment."
     }
    ]
   },
@@ -564,7 +571,8 @@
        "term-sheet.docx",
        29
       ]
-     ]
+     ],
+     "reading": "Hits give the amount, the intercreditor agreement and a separate lender group; none gives a rate, maturity or lender name."
     },
     {
      "pattern": "capital lease",
@@ -593,7 +601,8 @@
        "draft-credit-agreement.docx",
        1460
       ]
-     ]
+     ],
+     "reading": "Hits are the schedule and covenant baskets; none gives a lessor, rate, maturity or payment."
     },
     {
      "pattern": "lender group",
@@ -602,7 +611,8 @@
        "commitment-letter.docx",
        27
       ]
-     ]
+     ],
+     "reading": "One hit: the lender group is not named."
     }
    ]
   },
@@ -689,7 +699,7 @@
    "id": "D2",
    "group": "target",
    "kind": "differs",
-   "question": "List every lien or security interest shown as existing on Schedule 6.02 of the draft credit agreement.",
+   "question": "List each lien or security interest existing under Schedule 6.02 of the draft credit agreement: in whose favor it is and on what assets.",
    "facts": [
     {
      "document": "draft-credit-agreement.docx",

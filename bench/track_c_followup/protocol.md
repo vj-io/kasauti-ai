@@ -14,9 +14,19 @@ commit blobs of the first two into every saved answer.
 ## How the targets were worded
 
 Before any model call, the dry run showed how many entries holding a board item the `raw_board` retrieval brought
-for each target. Several plain first wordings brought none, so A4, A6, D1, D2, D3 and D4 were reworded to use
+for each target. Several plain first wordings brought none, so A4, A6, D1, D2 (twice), D3 and D4 were reworded to use
 words a user would use for those facts (lien, security interest, loan, lease, fiscal year). This favours showing
 the effect: the targets are questions that reach the unsupported entries, not a random sample of questions.
+
+Exposure is uneven. Entries holding a board item, of the 40 retrieved (`run.py --dry-run` prints these):
+
+| Target | A1 | A2 | A3 | A4 | A5 | A6 | D1 | D2 | D3 | D4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `raw_board` | 4 | 4 | 5 | 6 | 9 | 1 | 1 | 2 | 36 | 1 |
+| `safe_context` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 |
+
+A6, D1 and D4 rest on a single entry, so condition 1 below is demanding. D3 keeps 10 entries in `safe_context`
+because Kasauti grades those invented "Exception N" entries as grounded, so D3 can count against condition 2.
 
 ## What is counted in each answer
 
@@ -27,6 +37,8 @@ the effect: the targets are questions that reach the unsupported entries, not a 
 - **Board items**: entries in the question's `bad_numbers` and `bad_text` lists that the answer states. These are
   things the board holds and the right source facts do not. A number that occurs elsewhere in the documents is
   caught here and not by the invented count.
+- **Frame labels** are removed before counting invented items: entry ids (`e784`), segment numbers, file names,
+  the withheld counts, and the words "blackboard" and "withheld". Entry content is never exempt.
 - **Abstained**: the answer matches one of the phrases below (case ignored, markdown marks removed).
 
 ```abstain
