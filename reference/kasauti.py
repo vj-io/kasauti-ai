@@ -245,18 +245,18 @@ def assay(board: dict, docs: dict[str, list[str]]) -> dict:
                     if c not in r['tainted_by']: r['tainted_by'].append(c)
         r['tainted_by'].sort()
         if r['tainted_by']: r['verdict'] = 'tainted'
-    # a conclusion that rests on a tainted conclusion inherits the same unsupported observations
-    changed = True
-    while changed:
-        changed = False
+    # a conclusion that rests on a tainted conclusion is tainted too; it names one cause, the first. Round by round.
+    cause = lambda c: c if c in ungrounded_idx else res[c]['tainted_by'][0]
+    bad = lambda c: c in ungrounded_idx or res[c]['verdict'] == 'tainted'
+    while True:
+        found = {}
         for i, e in enumerate(ents):
-            if e.get('type') == 'observation' or res[i]['verdict'] == 'tainted': continue
-            by = set()
-            for sid in (e.get('supports') or e.get('supports_entries') or []):
-                cands = id_to_idx.get(sid, [])
-                if cands and all(c in ungrounded_idx or res[c]['verdict'] == 'tainted' for c in cands):
-                    for c in cands: by |= {c} if c in ungrounded_idx else set(res[c]['tainted_by'])
-            if by: res[i]['tainted_by'] = sorted(by); res[i]['verdict'] = 'tainted'; changed = True
+            if e.get('type') == 'observation' or bad(i): continue
+            links = [id_to_idx.get(sid, []) for sid in (e.get('supports') or e.get('supports_entries') or [])]
+            firsts = [min(map(cause, cands)) for cands in links if cands and all(map(bad, cands))]
+            if firsts: found[i] = min(firsts)
+        if not found: break
+        for i, first in found.items(): res[i]['tainted_by'] = [first]; res[i]['verdict'] = 'tainted'
     ids = collections.Counter(e['id'] for e in ents)
     obs = [i for i, e in enumerate(ents) if e.get('type') == 'observation']
     vc = collections.Counter(res[i]['verdict'] for i in obs)

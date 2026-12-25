@@ -82,23 +82,26 @@ function traceTaint(entries: Entry[], results: EntryResult[]) {
     if (by.size) tainted.push([results[index]!, [...by].sort((a, b) => a - b)]);
   });
   for (const [r, by] of tainted) { r.tainted_by = by; r.verdict = "tainted"; }
-  // A conclusion that rests on a tainted conclusion inherits the same unsupported observations.
-  for (let changed = tainted.length > 0; changed;) {
-    changed = false;
-    entries.forEach((e, index) => {
-      const r = results[index]!;
-      if (e.type === "observation" || r.verdict === "tainted") return;
-      const by = new Set<number>();
-      for (const id of e.supports) {
-        const targets = byId.get(id) ?? [];
-        if (!targets.length || !targets.every((t) => unsupported.has(t) || results[t]!.verdict === "tainted")) continue;
-        for (const t of targets) for (const root of unsupported.has(t) ? [t] : results[t]!.tainted_by) by.add(root);
-      }
-      if (!by.size) return;
-      r.tainted_by = [...by].sort((a, b) => a - b);
-      r.verdict = "tainted";
-      changed = true;
-    });
+  // A conclusion that rests on a tainted conclusion is tainted too. It names one cause, the first: a chain that copied every cause
+  // would need memory for links times causes. Round by round, so board order does not matter and each link is followed once.
+  const cause = (i: number) => (unsupported.has(i) ? i : results[i]!.tainted_by[0]!), bad = (i: number) => unsupported.has(i) || results[i]!.verdict === "tainted";
+  const citing = new Map<string, number[]>(), open = new Map<string, number>();
+  entries.forEach((e, i) => { if (e.type !== "observation") for (const id of new Set(e.supports)) push(citing, id, i); });
+  for (const [id, targets] of byId) open.set(id, targets.filter((t) => !bad(t)).length);
+  for (let settled = [...byId.keys()].filter((id) => open.get(id) === 0); settled.length;) {
+    const next = new Map<number, number>();
+    for (const id of settled) {
+      const first = byId.get(id)!.reduce((low, t) => Math.min(low, cause(t)), Infinity);
+      for (const i of citing.get(id) ?? []) if (results[i]!.verdict !== "tainted") next.set(i, Math.min(first, next.get(i) ?? Infinity));
+    }
+    settled = [];
+    for (const [i, first] of next) {
+      results[i]!.tainted_by = [first];
+      results[i]!.verdict = "tainted";
+      const id = entries[i]!.id, left = open.get(id)! - 1;
+      open.set(id, left);
+      if (!left) settled.push(id);
+    }
   }
 }
 
