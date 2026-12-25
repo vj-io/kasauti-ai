@@ -33,6 +33,9 @@ line (ADR-11). That rule was fixed by a separate blind study (`bench/grounded_pr
 D3 to 0. The dry run also prints how many retrieved entries hold the answer to each control, so that a safe context that wins by
 being empty would show. Both tables are in `bench/results/track_c_exposure.json`.
 
+A security review added one more rule, also before any model call: `safeContext` withholds conclusions that state a number or section
+found in no source (`unconfirmed`). The dry run was repeated afterwards and both tables stayed the same.
+
 ## What is counted in each answer
 
 - **Invented items**: distinct numbers and capitalised words (four letters or more, not sentence-initial, from

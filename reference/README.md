@@ -46,6 +46,6 @@ computed themselves. The gap was found while writing the upstream patch. No gold
 Four more changes followed a security review. No golden value changed.
 
 - A cited name matches part of a file name by whole words only, and "Side Letter No. 7" no longer matches `letter.txt`.
-- Taint passes on. A conclusion that rests on a tainted conclusion is tainted too, with the same unsupported observations as its cause.
+- Taint passes on. A conclusion that rests on a tainted conclusion is tainted too, and names the first unsupported observation in that chain as its cause.
 - "Cr", "lac", "lacs", "mn", "tn" and "trillion" are read as scales.
 - ".75%" is read as 0.75%.
