@@ -1,23 +1,49 @@
 name: ci
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 22, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "${{ matrix.node }}", cache: npm }
       - run: npm ci
       - run: npm run build
-      - run: npm test
-  reference:
+      - run: npm run typecheck
+      - run: node --test packages/core/test/*.test.mjs packages/extract/test/*.test.mjs packages/cli/test/*.test.mjs packages/mcp/test/*.test.mjs
+  browser:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run build
+      - run: node site/build.mjs
+      - run: node --test packages/report/test/*.test.mjs site/test/*.test.mjs
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
-      - run: pip install python-docx openpyxl
-      - name: Reference still reproduces the golden vectors
+      - run: npm ci
+      - run: npm run build
+      - name: Python reference and TypeScript port agree on random boards
+        run: npm run differential
+      - name: Every link in the documentation resolves
+        run: node scripts/check-links.mjs
+      - run: pip install python-docx==1.2.0 openpyxl==3.1.5
+      - name: Reference still reproduces the golden vectors from the public data
         run: |
           GOLDEN=1 bash scripts/repro.sh
           git diff --exit-code golden/
