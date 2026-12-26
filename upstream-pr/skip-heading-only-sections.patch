@@ -1,4 +1,4 @@
-From 49c14bcc6e14f359668f25f43b917f5a72372dd8 Mon Sep 17 00:00:00 2001
+From a9685b8d0ec0fa1eaa9dd108ad1c2cce8a827613 Mon Sep 17 00:00:00 2001
 From: vj-io <145822955+vj-io@users.noreply.github.com>
 Date: Fri, 25 Dec 2026 11:38:33 +0530
 Subject: [PATCH] swarm: do not send a contents-page line to a reader
