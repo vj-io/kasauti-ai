@@ -49,7 +49,9 @@ This is an association on one document, not a controlled experiment. A small pat
 
 ## Try it
 
-Needs Node 18 or newer.
+**In the browser:** [vj-io.github.io/kasauti-ai](https://vj-io.github.io/kasauti-ai/) checks a memory or an answer against your documents. Your files stay in the browser tab.
+
+**On your machine:** needs Node 18 or newer.
 
 ```bash
 git clone https://github.com/vj-io/kasauti-ai && cd kasauti-ai
