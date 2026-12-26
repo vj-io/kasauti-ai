@@ -26,7 +26,7 @@ reference, because it rewrites files that are otherwise read-only.
 ## Changes after import
 
 The reference was imported from the planning package unchanged, then one line of `_fmt` was changed in commit
-`18aaa85`. The original truncated scaled amounts with `int()`. Because `4.1 * 1e6` is `4099999.9999999995`,
+`80741d2`. The original truncated scaled amounts with `int()`. Because `4.1 * 1e6` is `4099999.9999999995`,
 that made "$4.1 million" differ from "$4,100,000". The line now uses `round()`, so both forms give the same
 canonical number. No golden value changed.
 

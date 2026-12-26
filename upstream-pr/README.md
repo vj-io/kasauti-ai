@@ -1,6 +1,6 @@
 # Upstream patches
 
-Patches for `dl1683/irys-stateful-swarms`, each based on `df4904836f9132288ecc110192798d59ab00f943` (upstream head when they were made). The first is open as [dl1683/irys-stateful-swarms#61](https://github.com/dl1683/irys-stateful-swarms/pull/61) since 26 December 2026. The second has not been opened. The two are independent and apply together.
+Patches for `dl1683/irys-stateful-swarms`, each based on `df4904836f9132288ecc110192798d59ab00f943` (upstream head when they were made). The first is open as [dl1683/irys-stateful-swarms#62](https://github.com/dl1683/irys-stateful-swarms/pull/62) since 26 December 2026. The second has not been opened. The two are independent and apply together.
 
 ## Sent first: skip-heading-only-sections.patch
 
