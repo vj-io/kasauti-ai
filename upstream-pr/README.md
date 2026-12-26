@@ -1,10 +1,10 @@
 # Upstream patches
 
-Patches for `dl1683/irys-stateful-swarms`, each based on `df4904836f9132288ecc110192798d59ab00f943` (upstream head when they were made). Nothing has been pushed or opened. The two are independent and apply together.
+Patches for `dl1683/irys-stateful-swarms`, each based on `df4904836f9132288ecc110192798d59ab00f943` (upstream head when they were made). The first is open as [dl1683/irys-stateful-swarms#61](https://github.com/dl1683/irys-stateful-swarms/pull/61) since 26 December 2026. The second has not been opened. The two are independent and apply together.
 
-## Send first: skip-heading-only-sections.patch
+## Sent first: skip-heading-only-sections.patch
 
-It addresses a likely cause of unsupported findings, where the other patch detects some of them afterwards. It is also the smaller of the two, adds no field and changes no interface, and conflicts with one open PR (#49) where `grounding-field.patch` does not apply over four (#51, #52, #56, #57). Its effect on scores has not been measured.
+It addresses a likely cause of unsupported findings, where the other patch detects some of them afterwards. It is also the smaller of the two, adds no field and changes no interface, and merges without a conflict with the one open PR that edits the same file (#49), where `grounding-field.patch` does not apply over four (#51, #52, #56, #57). Its effect on scores has not been measured.
 
 ## skip-heading-only-sections.patch
 
