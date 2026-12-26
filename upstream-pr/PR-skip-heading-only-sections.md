@@ -56,4 +56,4 @@ Both runs used `mcp<2`. `pyproject.toml` allows `mcp>=1.0.0`, which now installs
 
 ## Related open pull requests
 
-#60 changes `section_index.py` and section lookup; this PR touches neither, and #60's diff applies on top of this branch. #49 also edits `src/swarm/__init__.py`; git merges the two without a conflict, but I have not run the tests on the two together.
+#60 changes `section_index.py` and section lookup; this PR touches neither, and #60's diff applies on top of this branch. #49 also edits `src/swarm/__init__.py`; git merges the two without a conflict, and the tests pass on the two together (622 passed, 3 skipped).
